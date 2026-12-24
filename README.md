@@ -2,11 +2,15 @@
 
 Site institucional do delta – Design, Educação Linguística e Tecnologias Digitais, laboratório de pesquisa da Faculdade de Letras da UFMG. Português e inglês, fundo claro e escuro, publicado no GitHub Pages.
 
-## Como atualizar
+## Quem mantém
 
-Peça a mudança ao Claude em linguagem comum: "adicione a publicação com este DOI", "a Fulana entrou no grupo", "troque o destaque da página inicial". Ele prepara a alteração, mostra o resultado e, com a aprovação, publica.
+O site é mantido pela equipe do delta. Só pessoas autorizadas pelo laboratório alteram o conteúdo, e toda mudança é revisada antes de ir ao ar. Sugestões e correções podem ser enviadas para gpdeltaufmg@gmail.com.
 
-Para editar diretamente, os textos e dados ficam em `conteudo/`, sem código. O passo a passo está em [CONTENT.md](CONTENT.md).
+O desenvolvimento e a manutenção contam com o apoio do Claude, ferramenta de inteligência artificial da Anthropic, sob a supervisão da equipe.
+
+## Conteúdo
+
+Os textos e dados ficam em `conteudo/`, separados do código. As orientações para a equipe estão em [CONTENT.md](CONTENT.md).
 
 ## Como o site é organizado
 

@@ -1,5 +1,7 @@
 # Conteúdo
 
+Orientações para a equipe do delta autorizada a atualizar o site.
+
 Cada pessoa, projeto, publicação ou recurso é um arquivo em `conteudo/`. Um arquivo novo aparece sozinho nas páginas certas, nos dois idiomas. O nome do arquivo vira o endereço: letras minúsculas, sem acento, com hífens.
 
 ## Pessoa: `conteudo/pessoas/nome-completo.yaml`
