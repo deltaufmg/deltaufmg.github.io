@@ -22,6 +22,8 @@ export const htmlLang = (idioma: string) => (idioma === 'pt' ? 'pt-BR' : idioma)
 export const site = parse(siteYaml) as {
   nome: string;
   email: string;
+  /** Perfis do delta mostrados no rodapé. */
+  redes?: { nome: string; url: string }[];
   endereco: string[];
   licenca: { nome: string; url: string };
   /** Primeiro ano das publicações mostradas no site. */
