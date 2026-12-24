@@ -14,7 +14,7 @@ const local = (d: Publicacao['data']) =>
     const link = d.doi ? `https://doi.org/${d.doi}` : d.url;
     const lang = d.idioma === idioma ? undefined : htmlLang(d.idioma);
     return (
-      <li id={id}>
+      <li id={comAno ? undefined : id}>
         <p class="titulo">{link ? <Externo idioma={idioma} href={link} lang={lang} texto={d.titulo} /> : <span lang={lang}>{d.titulo}</span>}</p>
         <p>{d.autores.map((a, i) => {
           const p = pessoaPorNome(a);

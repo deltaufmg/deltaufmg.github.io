@@ -43,6 +43,9 @@ export const secoes = ['laboratorio', 'pessoas', 'projetos', 'publicacoes', 'rec
 export type Secao = (typeof secoes)[number];
 export type Pagina = 'inicio' | Secao;
 
+/** Endereço de um projeto: a página projetos, com o item já aberto. */
+export const enderecoProjeto = (idioma: string, id: string) => `${endereco(idioma, 'projetos')}#${id}`;
+
 /** Endereço de uma página, já com o idioma e a base do GitHub Pages. */
 export function endereco(idioma: string, pagina: Pagina, item?: string): string {
   const partes = [

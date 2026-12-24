@@ -7,10 +7,9 @@ import Pessoas from '../telas/Pessoas.astro';
 import Projetos from '../telas/Projetos.astro';
 import Publicacoes from '../telas/Publicacoes.astro';
 import Recursos from '../telas/Recursos.astro';
-import Projeto from '../telas/Projeto.astro';
 import Pessoa from '../telas/Pessoa.astro';
-import { pessoas, projetos, temPagina } from '../lib/acervo';
-import { PADRAO, idiomas, secoes, textos, traduz, type Pagina } from '../lib/idiomas';
+import { pessoas, temPagina } from '../lib/acervo';
+import { PADRAO, idiomas, secoes, textos, type Pagina } from '../lib/idiomas';
 
 interface Props { idioma: string; pagina: Pagina; item?: string }
 
@@ -19,7 +18,6 @@ export function getStaticPaths() {
     const paginas: { pagina: Pagina; item?: string }[] = [
       { pagina: 'inicio' },
       ...secoes.map((pagina) => ({ pagina })),
-      ...projetos.map((p) => ({ pagina: 'projetos' as const, item: p.id })),
       ...pessoas.filter(temPagina).map((p) => ({ pagina: 'pessoas' as const, item: p.id })),
     ];
     return paginas.map(({ pagina, item }) => ({
@@ -33,16 +31,13 @@ export function getStaticPaths() {
 
 const { idioma, pagina, item } = Astro.props as Props;
 const t = textos(idioma);
-const projeto = pagina === 'projetos' && item ? projetos.find((p) => p.id === item) : undefined;
 const pessoa = pagina === 'pessoas' && item ? pessoas.find((p) => p.id === item) : undefined;
-const titulo = projeto ? traduz(projeto.data.titulo, idioma).texto : pessoa ? pessoa.data.nome : pagina === 'inicio' ? undefined : t[pagina].titulo;
-const descricao = projeto ? traduz(projeto.data.resumo, idioma).texto
-  : pessoa ? `${pessoa.data.nome}, delta – ${t.subtitulo.toLowerCase()}`
+const titulo = pessoa ? pessoa.data.nome : pagina === 'inicio' ? undefined : t[pagina].titulo;
+const descricao = pessoa ? `${pessoa.data.nome}, delta – ${t.subtitulo.toLowerCase()}`
   : t[pagina].texto;
 ---
 <Base idioma={idioma} pagina={pagina} item={item} titulo={titulo} descricao={descricao}>
-  {projeto ? <Projeto idioma={idioma} projeto={projeto} />
-    : pessoa ? <Pessoa idioma={idioma} pessoa={pessoa} />
+  {pessoa ? <Pessoa idioma={idioma} pessoa={pessoa} />
     : pagina === 'laboratorio' ? <Laboratorio idioma={idioma} />
     : pagina === 'pessoas' ? <Pessoas idioma={idioma} />
     : pagina === 'projetos' ? <Projetos idioma={idioma} />
