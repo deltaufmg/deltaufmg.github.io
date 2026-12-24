@@ -64,12 +64,11 @@ publicacoes:
   titulo: publicações
   texto: Produção científica de integrantes do laboratório a partir de 2024, organizada por ano.
   nota: Esta lista está em organização e ainda não reúne toda a produção do laboratório.
+  conexoes_texto: Os temas são as palavras-chave dos trabalhos. Toque em um deles para ver as publicações ligadas a ele.
 recursos:
   titulo: recursos
-  texto: Ferramentas, zines e materiais para aprender e ensinar línguas.
-  filtro: Filtrar por tema
-  filtro_todos: Todos
-  filtro_resultado: "{n} em {tema}"
+  texto: Ferramentas, zines, materiais de ensino e instrumentos de pesquisa em educação linguística.
+  conexoes_texto: Toque em um tema para ver os recursos ligados a ele.
 ficha:
   coordenacao: Coordenação
   participantes: Participantes

@@ -1,9 +1,11 @@
 ---
 import Cena from '../components/Cena.astro';
 import Bloco from '../components/Bloco.astro';
+import Explore from '../components/Explore.astro';
 import Publicacoes from '../components/Publicacoes.astro';
 import { publicacoes } from '../lib/acervo';
 import { textos } from '../lib/idiomas';
+import { mapaDePublicacoes } from '../lib/mapas';
 const { idioma } = Astro.props as { idioma: string };
 const t = textos(idioma).publicacoes;
 const anos = [...new Set(publicacoes.map((p) => p.data.ano))];
@@ -11,4 +13,5 @@ const anos = [...new Set(publicacoes.map((p) => p.data.ano))];
 <Cena idioma={idioma} secao="publicacoes" semente="Publicações" titulo={t.titulo} texto={t.texto} />
 {t.nota && <p class="caixa apoio">{t.nota}</p>}
 {anos.map((ano) => <Bloco denso titulo={String(ano)} id={`ano-${ano}`}><Publicacoes idioma={idioma} itens={publicacoes.filter((p) => p.data.ano === ano)} /></Bloco>)}
+<Explore idioma={idioma} texto={t.conexoes_texto} {...mapaDePublicacoes(idioma)} />
 <style>p { margin-bottom: 1rem; }</style>

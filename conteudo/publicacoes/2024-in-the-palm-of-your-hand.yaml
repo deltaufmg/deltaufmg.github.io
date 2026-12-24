@@ -9,4 +9,10 @@ veiculo: "Texto Livre: Linguagem e Tecnologia"
 volume: "17"
 paginas: "e47924"
 doi: 10.1590/1983-3652.2024.47924
+palavras_chave:
+  - { pt: Formação de professores, en: Teacher education }
+  - { pt: Tecnologias móveis, en: Mobile technologies }
+  - { pt: Agência, en: Agency }
+  - { pt: Complexidade, en: Complexity }
+  - { pt: Perspectiva ecológica, en: Ecological perspective }
 temas: [agencia, complexidade, formacao, tecnologias]

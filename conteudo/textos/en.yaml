@@ -64,12 +64,11 @@ publicacoes:
   titulo: publications
   texto: Academic work by members of the laboratory from 2024 onwards, listed by year.
   nota: This list is being compiled and does not yet cover all of the laboratory’s output.
+  conexoes_texto: The themes are the keywords of each work. Select one to see the publications linked to it.
 recursos:
   titulo: resources
-  texto: Tools, zines and materials for learning and teaching languages.
-  filtro: Filter by theme
-  filtro_todos: All
-  filtro_resultado: "{n} on {tema}"
+  texto: Tools, zines, teaching materials and research instruments for language education.
+  conexoes_texto: Select a theme to see the resources linked to it.
 ficha:
   coordenacao: Coordination
   participantes: Participants

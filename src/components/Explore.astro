@@ -1,0 +1,10 @@
+---
+/** Seção "Explore por tema". Só aparece quando há temas. */
+import type { ComponentProps } from 'astro/types';
+import Conexoes from './Conexoes.astro';
+import { textos } from '../lib/idiomas';
+type Props = ComponentProps<typeof Conexoes>;
+const { idioma, temas } = Astro.props;
+---
+{temas.length > 0 && <section class="caixa" id="conexoes"><h2>{textos(idioma).pesquisa.conexoes}</h2><Conexoes {...Astro.props} /></section>}
+<style>section { padding-block: var(--e5); } h2 { margin-bottom: 0.5rem; }</style>
