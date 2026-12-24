@@ -13,7 +13,7 @@ const destaques = recursos.filter((r) => r.data.destaque).map((r) => ({ ...itemR
 <Cena idioma={idioma} secao="inicio" semente="Design, educação linguística e tecnologias digitais" titulo={t.inicio.titulo} texto={t.inicio.texto} />
 <Bloco titulo={t.inicio.projetos}>
   <Itens idioma={idioma} itens={projetos.slice(0, 2).map((p) => itemProjeto(p, idioma))} />
-  {projetos.length > 2 && <p class="mais"><a href={endereco(idioma, 'pesquisa')}>{t.interface.ver_todos_projetos}</a></p>}
+  {projetos.length > 2 && <p class="mais"><a href={endereco(idioma, 'projetos')}>{t.interface.ver_todos_projetos}</a></p>}
 </Bloco>
 <Bloco titulo={t.inicio.recursos}>
   <Itens idioma={idioma} itens={destaques.slice(0, 3)} />

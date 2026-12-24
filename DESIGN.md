@@ -54,7 +54,7 @@ O código está em `src/arte/arte.js`. Cada página principal tem a sua família
 | Início | Emergência | Peças soltas que se organizam em flor, anel e onda e se desfazem |
 | Laboratório | Interseções | Círculos cujo encontro tem cor própria |
 | Pessoas | Redes | Núcleos que se aproximam, se ligam e se soltam |
-| Pesquisas | Conexões | Fitas que se cruzam e se refazem |
+| Projetos | Conexões | Fitas que se cruzam e se refazem |
 | Publicações | Camadas | Folhas que deslizam umas sobre as outras e criam outra cor onde se cruzam |
 | Recursos | Encaixes | Peças iguais que formam uma figura, se soltam, giram e se encaixam de outro modo |
 

@@ -5,13 +5,13 @@ menu:
   inicio: home
   laboratorio: laboratory
   pessoas: people
-  pesquisa: research
+  projetos: projects
   publicacoes: publications
   recursos: resources
 rotas:
   laboratorio: laboratory
   pessoas: people
-  pesquisa: research
+  projetos: projects
   publicacoes: publications
   recursos: resources
 interface:
@@ -56,10 +56,9 @@ laboratorio:
 pessoas:
   titulo: people
   texto: The laboratory’s academic staff, graduate and undergraduate students, and external collaborators.
-pesquisa:
-  titulo: research
-  texto: The laboratory’s research, teaching and outreach projects.
-  projetos: Projects
+projetos:
+  titulo: projects
+  texto: The laboratory’s research, outreach and internationalisation projects.
 publicacoes:
   titulo: publications
   texto: Academic work by members of the laboratory from 2024 onwards, listed by year.
@@ -92,6 +91,7 @@ tipos:
   ensino: Teaching
   extensao: Outreach
   ensino-extensao: Teaching and outreach
+  internacionalizacao: Internationalisation
   artigo: Article
   capitulo: Chapter
   livro: Book

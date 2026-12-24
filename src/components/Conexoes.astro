@@ -11,7 +11,7 @@ const t = textos(idioma);
 const visiveis = temasEm(idioma).filter((x) => Object.values(doTema(x.id)).flat().length > 0);
 const l = (x: string) => (x === idioma ? undefined : htmlLang(x));
 const grupos = [
-  { titulo: t.ficha.projetos, itens: projetos.map((p) => ({ ...traduz(p.data.titulo, idioma), href: endereco(idioma, 'pesquisa', p.id), temas: p.data.temas })) },
+  { titulo: t.ficha.projetos, itens: projetos.map((p) => ({ ...traduz(p.data.titulo, idioma), href: endereco(idioma, 'projetos', p.id), temas: p.data.temas })) },
   { titulo: t.ficha.publicacoes, itens: publicacoes.map((p) => ({ texto: p.data.titulo, lang: l(p.data.idioma), href: `${endereco(idioma, 'publicacoes')}#${p.id}`, temas: p.data.temas })) },
   { titulo: t.ficha.recursos, itens: recursos.map((r) => ({ texto: r.data.titulo, lang: l(r.data.idioma), href: `${endereco(idioma, 'recursos')}#${r.id}`, temas: r.data.temas })) },
 ].filter((g) => g.itens.length);

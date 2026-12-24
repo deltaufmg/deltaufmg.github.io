@@ -6,12 +6,12 @@ export default interface Textos {
   subtitulo: string;
   instituicao: string;
   menu: Grupo;
-  rotas: Record<'laboratorio' | 'pessoas' | 'pesquisa' | 'publicacoes' | 'recursos', string>;
+  rotas: Record<'laboratorio' | 'pessoas' | 'projetos' | 'publicacoes' | 'recursos', string>;
   interface: Grupo;
   inicio: Grupo;
   laboratorio: Record<'titulo' | 'texto' | 'sobre' | 'conexoes' | 'conexoes_texto' | 'conexoes_resultado' | 'interesses' | 'pessoas' | 'parcerias' | 'contato', string> & { sobre_texto: string[] };
   pessoas: Grupo;
-  pesquisa: Grupo;
+  projetos: Grupo;
   publicacoes: Grupo;
   recursos: Grupo;
   ficha: Grupo;

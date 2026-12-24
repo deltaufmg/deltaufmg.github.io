@@ -1,7 +1,7 @@
 ---
 /** Lista de projetos e recursos, em letra grande. */
 import Externo from './Externo.astro';
-export interface Item { titulo: string; lang?: string; href: string; externo?: boolean; tipo: string; texto?: string; textoLang?: string; id?: string }
+export interface Item { titulo: string; lang?: string; href: string; externo?: boolean; tipo?: string; texto?: string; textoLang?: string; id?: string }
 interface Props { idioma: string; itens: Item[]; compacta?: boolean }
 const { idioma, itens, compacta = false } = Astro.props;
 ---
@@ -11,7 +11,7 @@ const { idioma, itens, compacta = false } = Astro.props;
       {i.externo
         ? <Externo idioma={idioma} href={i.href} lang={i.lang} class="titulo" texto={i.titulo} />
         : <a href={i.href} lang={i.lang} class="titulo">{i.titulo}</a>}
-      <p class="apoio">{i.tipo}{i.texto && <Fragment>. <span lang={i.textoLang}>{i.texto}</span></Fragment>}</p>
+      {(i.tipo || i.texto) && <p class="apoio">{i.tipo}{i.tipo && i.texto && ". "}{i.texto && <span lang={i.textoLang}>{i.texto}</span>}</p>}
     </li>
   ))}
 </ul>

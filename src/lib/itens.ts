@@ -8,7 +8,7 @@ export function itemProjeto(p: Projeto, idioma: string, comTexto = false): Item 
   return {
     titulo: titulo.texto,
     lang: titulo.lang,
-    href: endereco(idioma, 'pesquisa', p.id),
+    href: endereco(idioma, 'projetos', p.id),
     tipo: textos(idioma).tipos[p.data.tipo],
     ...(comTexto && { texto: resumo.texto, textoLang: resumo.lang }),
   };

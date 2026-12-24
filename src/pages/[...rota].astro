@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Inicio from '../telas/Inicio.astro';
 import Laboratorio from '../telas/Laboratorio.astro';
 import Pessoas from '../telas/Pessoas.astro';
-import Pesquisa from '../telas/Pesquisa.astro';
+import Projetos from '../telas/Projetos.astro';
 import Publicacoes from '../telas/Publicacoes.astro';
 import Recursos from '../telas/Recursos.astro';
 import Projeto from '../telas/Projeto.astro';
@@ -19,7 +19,7 @@ export function getStaticPaths() {
     const paginas: { pagina: Pagina; item?: string }[] = [
       { pagina: 'inicio' },
       ...secoes.map((pagina) => ({ pagina })),
-      ...projetos.map((p) => ({ pagina: 'pesquisa' as const, item: p.id })),
+      ...projetos.map((p) => ({ pagina: 'projetos' as const, item: p.id })),
       ...pessoas.filter(temPagina).map((p) => ({ pagina: 'pessoas' as const, item: p.id })),
     ];
     return paginas.map(({ pagina, item }) => ({
@@ -33,7 +33,7 @@ export function getStaticPaths() {
 
 const { idioma, pagina, item } = Astro.props as Props;
 const t = textos(idioma);
-const projeto = pagina === 'pesquisa' && item ? projetos.find((p) => p.id === item) : undefined;
+const projeto = pagina === 'projetos' && item ? projetos.find((p) => p.id === item) : undefined;
 const pessoa = pagina === 'pessoas' && item ? pessoas.find((p) => p.id === item) : undefined;
 const titulo = projeto ? traduz(projeto.data.titulo, idioma).texto : pessoa ? pessoa.data.nome : pagina === 'inicio' ? undefined : t[pagina].titulo;
 const descricao = projeto ? traduz(projeto.data.resumo, idioma).texto
@@ -45,7 +45,7 @@ const descricao = projeto ? traduz(projeto.data.resumo, idioma).texto
     : pessoa ? <Pessoa idioma={idioma} pessoa={pessoa} />
     : pagina === 'laboratorio' ? <Laboratorio idioma={idioma} />
     : pagina === 'pessoas' ? <Pessoas idioma={idioma} />
-    : pagina === 'pesquisa' ? <Pesquisa idioma={idioma} />
+    : pagina === 'projetos' ? <Projetos idioma={idioma} />
     : pagina === 'publicacoes' ? <Publicacoes idioma={idioma} />
     : pagina === 'recursos' ? <Recursos idioma={idioma} />
     : <Inicio idioma={idioma} />}
