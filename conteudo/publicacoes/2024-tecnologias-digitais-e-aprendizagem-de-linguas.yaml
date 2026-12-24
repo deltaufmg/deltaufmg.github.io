@@ -1,0 +1,12 @@
+tipo: organizacao
+titulo: "Tecnologias digitais e aprendizagem de línguas além da sala de aula"
+idioma: pt
+autores:
+  - Ronaldo Corrêa Gomes Junior
+ano: 2024
+editora: Mercado de Letras
+local: Campinas
+isbn: 978-85-7591-871-5
+# Acesso aberto, no link que a editora oferece.
+texto_integral: https://drive.google.com/file/d/10tD1pr7s2T_w4nfW3VV1H1FxI5ZkVVJJ/view
+temas: [tecnologias, educacao-linguistica, formacao]

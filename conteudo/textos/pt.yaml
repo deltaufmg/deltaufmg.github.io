@@ -63,6 +63,11 @@ publicacoes:
   titulo: publicações
   texto: Produção científica de integrantes do laboratório a partir de 2024, organizada por ano.
   nota: Esta lista está em organização e ainda não reúne toda a produção do laboratório.
+  em: "Em:"
+  organizado_por: organização de
+  texto_integral: Ler o livro (acesso aberto)
+  acesso_aberto: Acesso aberto
+  capitulos: Capítulos de integrantes do delta
 recursos:
   titulo: recursos
   texto: Ferramentas, zines, materiais de ensino e instrumentos de pesquisa em educação linguística.

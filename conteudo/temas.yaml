@@ -5,6 +5,7 @@ educacao-linguistica: { nome: { pt: Educação linguística, en: Language educat
 tecnologias: { nome: { pt: Tecnologias digitais, en: Digital technologies } }
 ia-educacao: { nome: { pt: Inteligência artificial na educação, en: Artificial intelligence in education } }
 letramentos-ia: { nome: { pt: Letramentos críticos em inteligência artificial, en: Critical AI literacies } }
+multimodalidade: { nome: { pt: Multimodalidade, en: Multimodality } }
 agencia: { nome: { pt: Affordances e agência, en: Affordances and agency } }
 complexidade: { nome: { pt: Complexidade e pensamento ecológico, en: Complexity and ecological thinking } }
 justica: { nome: { pt: "Justiça social, linguística e Design Justice", en: "Social justice, linguistic justice and Design Justice" } }
