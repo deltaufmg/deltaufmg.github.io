@@ -14,12 +14,13 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       DOIS: ${{ inputs.dois }}
-      RESUMO: ${{ runner.temp }}/resumo.md
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
+      # "runner" não existe no env do job; por isso o caminho é definido aqui.
+      - run: echo "RESUMO=$RUNNER_TEMP/resumo.md" >> "$GITHUB_ENV"
       - name: Importar metadados
         run: |
           if [ -n "$DOIS" ]; then read -ra lista <<< "$DOIS"; npm run importar -- "${lista[@]}"; else npm run importar -- --novidades; fi
