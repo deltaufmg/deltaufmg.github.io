@@ -1,0 +1,51 @@
+import { parse } from 'yaml';
+import siteYaml from '../../conteudo/site.yaml?raw';
+import type pt from './textos-tipo';
+
+/**
+ * Um idioma novo exige apenas um arquivo em conteudo/textos/ (por exemplo, es.yaml).
+ * As páginas e os endereços são gerados a partir dele.
+ */
+const arquivos = import.meta.glob<string>('../../conteudo/textos/*.yaml', { query: '?raw', import: 'default', eager: true });
+
+export type Textos = pt;
+export const PADRAO = 'pt';
+
+const dicionario: Record<string, Textos> = Object.fromEntries(
+  Object.entries(arquivos).map(([caminho, bruto]) => [caminho.match(/([\w-]+)\.yaml$/)![1], parse(bruto) as Textos]),
+);
+
+export const idiomas = Object.keys(dicionario).sort((a, b) => Number(b === PADRAO) - Number(a === PADRAO));
+export const textos = (idioma: string): Textos => dicionario[idioma];
+export const htmlLang = (idioma: string) => (idioma === 'pt' ? 'pt-BR' : idioma);
+
+export const site = parse(siteYaml) as {
+  nome: string;
+  email: string;
+  endereco: string[];
+  licenca: { nome: string; url: string };
+  parcerias: { nome: Traduzivel; url: string }[];
+};
+
+export type Traduzivel = { pt: string; [idioma: string]: string };
+
+/** Devolve o texto no idioma pedido ou, na falta de tradução, em português, com o `lang` correto. */
+export function traduz(valor: Traduzivel, idioma: string): { texto: string; lang?: string } {
+  if (valor[idioma]) return { texto: valor[idioma] };
+  return { texto: valor.pt, lang: idioma === 'pt' ? undefined : 'pt-BR' };
+}
+
+export const secoes = ['laboratorio', 'pessoas', 'pesquisa', 'publicacoes', 'recursos'] as const;
+export type Secao = (typeof secoes)[number];
+export type Pagina = 'inicio' | Secao;
+
+/** Endereço de uma página, já com o idioma e a base do GitHub Pages. */
+export function endereco(idioma: string, pagina: Pagina, item?: string): string {
+  const partes = [
+    idioma === PADRAO ? '' : idioma,
+    pagina === 'inicio' ? '' : textos(idioma).rotas[pagina],
+    item ?? '',
+  ].filter(Boolean);
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return `${base}/${partes.map((p) => `${p}/`).join('')}`;
+}

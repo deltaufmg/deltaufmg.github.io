@@ -1,0 +1,31 @@
+---
+import Cena from '../components/Cena.astro';
+import Bloco from '../components/Bloco.astro';
+import Externo from '../components/Externo.astro';
+import { grupos, temasEm } from '../lib/acervo';
+import { endereco, site, textos, traduz } from '../lib/idiomas';
+const { idioma } = Astro.props as { idioma: string };
+const t = textos(idioma);
+---
+<Cena idioma={idioma} receita="laboratorio" semente="Laboratório" titulo={t.laboratorio.titulo} texto={t.laboratorio.texto} />
+<Bloco titulo={t.laboratorio.sobre}><div class="prosa">{t.laboratorio.sobre_texto.map((p) => <p>{p}</p>)}</div></Bloco>
+<Bloco titulo={t.laboratorio.pessoas}>
+  <ul class="grupos">{grupos.map((g) => <li><a href={`${endereco(idioma, 'pessoas')}#${g.categoria}`}>{t.categorias[g.categoria]}</a></li>)}</ul>
+</Bloco>
+<Bloco titulo={t.laboratorio.interesses}>
+  <ul class="temas">{temasEm(idioma).map((x) => { const n = traduz(x.data.nome, idioma); return <li lang={n.lang}>{n.texto}</li>; })}</ul>
+</Bloco>
+<Bloco titulo={t.laboratorio.parcerias}>
+  <ul>{site.parcerias.map((p) => <li><Externo idioma={idioma} href={p.url} texto={traduz(p.nome, idioma).texto} /></li>)}</ul>
+</Bloco>
+<Bloco titulo={t.laboratorio.contato} id="contato">
+  <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <address lang={idioma === 'pt' ? undefined : 'pt-BR'}>{site.endereco.map((l) => <Fragment>{l}<br /></Fragment>)}</address>
+</Bloco>
+<style>
+  .prosa { display: grid; gap: 1.1rem; max-width: 36em; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
+  .grupos { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; font-size: var(--t-item); letter-spacing: -0.015em; }
+  .temas { font-weight: 300; font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.3; letter-spacing: -0.025em; display: grid; gap: 0.35rem; }
+  .email { font-weight: 300; font-size: var(--t-destaque); letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1rem; }
+  address { font-style: normal; }
+</style>

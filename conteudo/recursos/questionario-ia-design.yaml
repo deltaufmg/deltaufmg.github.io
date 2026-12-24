@@ -1,0 +1,14 @@
+titulo: "IA, design e educação linguística: questionário sobre experiências, agência e justiça sociotécnica na formação de professores de línguas"
+idioma: pt
+tipo: instrumento
+descricao:
+  pt: Questionário com 37 questões sobre experiências e percepções de professores de línguas acerca do uso da inteligência artificial generativa em atividades de design pedagógico.
+  en: A 37-item questionnaire (in Portuguese) on language teachers’ experiences with and perceptions of generative artificial intelligence in pedagogical design activities.
+url: https://doi.org/10.5281/zenodo.25430697
+autores:
+  - Ronaldo Corrêa Gomes Junior
+ano: 2026
+licenca: CC BY 4.0
+temas: [ia-educacao, letramentos-ia, agencia, justica, formacao, rea]
+projetos: [tecnologias-e-design]
+ordem: 2

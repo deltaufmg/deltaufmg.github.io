@@ -1,0 +1,15 @@
+# Dados gerais do site. Textos das páginas ficam em conteudo/textos/.
+nome: delta
+email: gpdeltaufmg@gmail.com
+endereco:
+  - Faculdade de Letras da UFMG, sala 3004
+  - Av. Pres. Antônio Carlos, 6627, Pampulha
+  - 31270-901, Belo Horizonte, MG
+licenca:
+  nome: CC BY-NC-ND 4.0
+  url: https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br
+parcerias:
+  - nome: { pt: Área de Linguagem e Tecnologia da Faculdade de Letras, en: Language and Technology Area at the School of Letters }
+    url: https://sites.google.com/view/lingtec-ufmg
+# Comunidade do delta no Zenodo, de onde vêm os recursos novos.
+zenodo_comunidade: deltaufmg

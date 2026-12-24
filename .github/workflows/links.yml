@@ -1,0 +1,17 @@
+# Verifica os links externos toda segunda-feira. Em caso de falha, o GitHub avisa por e-mail.
+name: Verificar links externos
+on:
+  schedule: [{ cron: '0 11 * * 1' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run links -- --externos

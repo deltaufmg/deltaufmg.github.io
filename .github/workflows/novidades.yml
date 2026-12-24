@@ -1,0 +1,37 @@
+# Busca publicações novas uma vez por mês e abre um pull request. Nada entra no site sem aprovação.
+name: Buscar novidades
+on:
+  schedule: [{ cron: '0 12 1 * *' }]
+  workflow_dispatch:
+    inputs:
+      dois: { description: 'DOIs separados por espaço (vazio: busca em ORCID e Zenodo)', required: false }
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DOIS: ${{ inputs.dois }}
+      RESUMO: ${{ runner.temp }}/resumo.md
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Importar metadados
+        run: |
+          if [ -n "$DOIS" ]; then read -ra lista <<< "$DOIS"; npm run importar -- "${lista[@]}"; else npm run importar -- --novidades; fi
+      - name: Conferir e abrir pull request
+        run: |
+          if [ -z "$(git status --porcelain conteudo)" ]; then echo "Nada novo."; exit 0; fi
+          npm run teste
+          ramo="novidades/${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$ramo"
+          git add conteudo
+          git commit -m "Acrescenta publicações encontradas na busca automática"
+          git push origin "$ramo"
+          gh pr create --base main --head "$ramo" --title "Publicações novas para revisão" --body-file "$RESUMO"

@@ -1,0 +1,34 @@
+---
+import { htmlLang, endereco, textos } from '../lib/idiomas';
+import { pessoaPorNome, temPagina, type Publicacao } from '../lib/acervo';
+import Externo from './Externo.astro';
+interface Props { idioma: string; itens: Publicacao[]; comAno?: boolean }
+const { idioma, itens, comAno = false } = Astro.props;
+const t = textos(idioma);
+const separador = (i: number, n: number) => (i === n - 1 ? '' : '; ');
+const local = (d: Publicacao['data']) =>
+  [d.volume && `v. ${d.volume}`, d.numero && `n. ${d.numero}`, d.paginas && `p. ${d.paginas}`, comAno && d.ano].filter(Boolean).join(', ');
+---
+<ul>
+  {itens.map(({ id, data: d }) => {
+    const link = d.doi ? `https://doi.org/${d.doi}` : d.url;
+    const lang = d.idioma === idioma ? undefined : htmlLang(d.idioma);
+    return (
+      <li id={id}>
+        <p class="titulo">{link ? <Externo idioma={idioma} href={link} lang={lang} texto={d.titulo} /> : <span lang={lang}>{d.titulo}</span>}</p>
+        <p>{d.autores.map((a, i) => {
+          const p = pessoaPorNome(a);
+          return <Fragment>{p && temPagina(p) ? <a href={endereco(idioma, 'pessoas', p.id)}>{a}</a> : a}{separador(i, d.autores.length)}</Fragment>;
+        })}</p>
+        <p class="apoio">{t.tipos[d.tipo]}{d.veiculo && <Fragment>. <cite>{d.veiculo}</cite></Fragment>}{local(d) && `, ${local(d)}`}</p>
+      </li>
+    );
+  })}
+</ul>
+<style>
+  li { padding-block: 1.1rem; border-top: 1px solid var(--linha); }
+  li:first-child { border-top: 0; padding-top: 0; }
+  .titulo { font-size: var(--t-item); line-height: 1.3; letter-spacing: -0.015em; margin-bottom: 0.3rem; max-width: 34em; text-wrap: pretty; }
+  .titulo :global(a) { color: inherit; text-decoration-color: transparent; transition: text-decoration-color var(--rapido); }
+  .titulo :global(a:hover) { text-decoration-color: var(--acento); }
+</style>

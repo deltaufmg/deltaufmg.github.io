@@ -1,0 +1,14 @@
+# Temas do delta. O código (à esquerda) é o que se usa nas fichas de projetos, publicações e recursos.
+design-aprendizagem: { nome: { pt: Design para a aprendizagem, en: Design for learning } }
+design-sistemico: { nome: { pt: Design sistêmico, en: Systemic design } }
+educacao-linguistica: { nome: { pt: Educação linguística, en: Language education } }
+tecnologias: { nome: { pt: Tecnologias digitais, en: Digital technologies } }
+ia-educacao: { nome: { pt: Inteligência artificial na educação, en: Artificial intelligence in education } }
+letramentos-ia: { nome: { pt: Letramentos críticos em inteligência artificial, en: Critical AI literacies } }
+agencia: { nome: { pt: Affordances e agência, en: Affordances and agency } }
+complexidade: { nome: { pt: Complexidade e pensamento ecológico, en: Complexity and ecological thinking } }
+justica: { nome: { pt: "Justiça social, linguística e Design Justice", en: "Social justice, linguistic justice and Design Justice" } }
+formacao: { nome: { pt: Formação de professores, en: Teacher education } }
+rea: { nome: { pt: Recursos Educacionais Abertos, en: Open Educational Resources } }
+ciencia-aberta: { nome: { pt: Ciência aberta, en: Open science } }
+internacionalizacao: { nome: { pt: Internacionalização e colaboração científica, en: Internationalisation and scientific collaboration } }

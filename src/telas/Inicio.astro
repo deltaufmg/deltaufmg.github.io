@@ -1,0 +1,25 @@
+---
+import Cena from '../components/Cena.astro';
+import Bloco from '../components/Bloco.astro';
+import Itens from '../components/Itens.astro';
+import Publicacoes from '../components/Publicacoes.astro';
+import { projetos, publicacoes, recursos } from '../lib/acervo';
+import { endereco, textos } from '../lib/idiomas';
+import { itemProjeto, itemRecurso } from '../lib/itens';
+const { idioma } = Astro.props as { idioma: string };
+const t = textos(idioma);
+const destaques = recursos.filter((r) => r.data.destaque).map((r) => ({ ...itemRecurso(r, idioma), id: undefined }));
+---
+<Cena idioma={idioma} receita="inicio" semente="Design, educação linguística e tecnologias digitais" titulo={t.inicio.titulo} texto={t.inicio.texto} />
+<Bloco titulo={t.inicio.projetos}>
+  <Itens idioma={idioma} itens={projetos.slice(0, 2).map((p) => itemProjeto(p, idioma))} />
+  {projetos.length > 2 && <p class="mais"><a href={endereco(idioma, 'pesquisa')}>{t.interface.ver_todos_projetos}</a></p>}
+</Bloco>
+<Bloco titulo={t.inicio.recursos}>
+  <Itens idioma={idioma} itens={destaques.slice(0, 3)} />
+  <p class="mais"><a href={endereco(idioma, 'recursos')}>{t.interface.ver_todos_recursos}</a></p>
+</Bloco>
+{publicacoes.length > 0 && (
+  <Bloco titulo={t.inicio.publicacoes}><Publicacoes idioma={idioma} itens={publicacoes.slice(0, 3)} comAno /></Bloco>
+)}
+<style>.mais { margin-top: 1rem; } .mais a { display: inline-flex; min-height: 44px; align-items: center; }</style>

@@ -1,0 +1,9 @@
+titulo: sabIA
+tipo: ferramenta
+descricao:
+  pt: Aplicativo voltado a aprendizes de línguas, com curadoria de ferramentas baseadas em inteligência artificial e outros Recursos Educacionais Abertos.
+  en: An app for language learners that curates AI-based tools and other Open Educational Resources.
+url: https://sabia-ufmg.vercel.app/
+temas: [ia-educacao, rea, educacao-linguistica]
+destaque: true
+ordem: 1

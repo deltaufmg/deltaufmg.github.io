@@ -1,0 +1,87 @@
+import { defineCollection, reference } from 'astro:content';
+import { file, glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/** Texto por idioma. O português é obrigatório; os demais entram quando houver tradução. */
+const texto = z.object({ pt: z.string() }).catchall(z.string());
+const temas = z.array(reference('temas')).default([]);
+const fichas = (pasta: string) => glob({ pattern: '*.yaml', base: `./conteudo/${pasta}` });
+
+const pessoas = defineCollection({
+  loader: fichas('pessoas'),
+  schema: ({ image }) =>
+    z.object({
+      nome: z.string(),
+      categoria: z.enum(['docente', 'pos-graduacao', 'graduacao', 'colaboracao', 'egresso']),
+      lider: z.boolean().default(false),
+      /** Outras formas do nome usadas em publicações, para ligar autoria e pessoa. */
+      variantes: z.array(z.string()).default([]),
+      lattes: z.url().optional(),
+      orcid: z.string().regex(/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/).optional(),
+      pagina: z.url().optional(),
+      foto: z.object({ arquivo: image(), alt: texto }).optional(),
+      bio: texto.optional(),
+    }),
+});
+
+const projetos = defineCollection({
+  loader: fichas('projetos'),
+  schema: z.object({
+    titulo: texto,
+    tipo: z.enum(['pesquisa', 'ensino', 'extensao', 'ensino-extensao']),
+    resumo: texto,
+    coordenacao: z.array(reference('pessoas')).default([]),
+    participantes: z.array(reference('pessoas')).default([]),
+    inicio: z.number().int().optional(),
+    fim: z.number().int().optional(),
+    financiamento: z.string().optional(),
+    url: z.url().optional(),
+    temas,
+    ordem: z.number().default(99),
+  }),
+});
+
+const publicacoes = defineCollection({
+  loader: fichas('publicacoes'),
+  schema: z.object({
+    tipo: z.enum(['artigo', 'capitulo', 'livro', 'organizacao', 'tese', 'dissertacao', 'anais', 'preprint', 'outro']),
+    titulo: z.string(),
+    /** Idioma do título, para leitores de tela. */
+    idioma: z.string().default('pt'),
+    autores: z.array(z.string()).min(1),
+    ano: z.number().int(),
+    veiculo: z.string().optional(),
+    volume: z.string().optional(),
+    numero: z.string().optional(),
+    paginas: z.string().optional(),
+    doi: z.string().regex(/^10\.\d{4,9}\/\S+$/).optional(),
+    url: z.url().optional(),
+    projetos: z.array(reference('projetos')).default([]),
+    temas,
+  }),
+});
+
+const recursos = defineCollection({
+  loader: fichas('recursos'),
+  schema: z.object({
+    titulo: z.string(),
+    idioma: z.string().default('pt'),
+    tipo: z.enum(['ferramenta', 'zine', 'formacao', 'material', 'acervo', 'divulgacao', 'dados', 'instrumento', 'video', 'livro']),
+    descricao: texto,
+    url: z.url(),
+    autores: z.array(z.string()).default([]),
+    ano: z.number().int().optional(),
+    licenca: z.string().optional(),
+    projetos: z.array(reference('projetos')).default([]),
+    temas,
+    destaque: z.boolean().default(false),
+    ordem: z.number().default(99),
+  }),
+});
+
+const listaDeTemas = defineCollection({
+  loader: file('./conteudo/temas.yaml'),
+  schema: z.object({ nome: texto }),
+});
+
+export const collections = { pessoas, projetos, publicacoes, recursos, temas: listaDeTemas };

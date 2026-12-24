@@ -1,0 +1,28 @@
+---
+/** Lista de projetos e recursos, em letra grande. */
+import Externo from './Externo.astro';
+export interface Item { titulo: string; lang?: string; href: string; externo?: boolean; tipo: string; texto?: string; textoLang?: string; id?: string }
+interface Props { idioma: string; itens: Item[]; compacta?: boolean }
+const { idioma, itens, compacta = false } = Astro.props;
+---
+<ul class:list={{ compacta }}>
+  {itens.map((i) => (
+    <li id={i.id}>
+      {i.externo
+        ? <Externo idioma={idioma} href={i.href} lang={i.lang} class="titulo" texto={i.titulo} />
+        : <a href={i.href} lang={i.lang} class="titulo">{i.titulo}</a>}
+      <p class="apoio">{i.tipo}{i.texto && <Fragment>. <span lang={i.textoLang}>{i.texto}</span></Fragment>}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  li { padding-block: 1.4rem; border-top: 1px solid var(--linha); }
+  li:first-child { border-top: 0; padding-top: 0; }
+  li :global(.titulo) { display: inline-block; color: inherit; font-weight: 300; font-size: var(--t-destaque); line-height: 1.14; letter-spacing: -0.03em; text-wrap: balance; text-decoration-color: transparent; transition: text-decoration-color var(--rapido); }
+  li :global(.titulo:hover) { text-decoration-color: var(--acento); }
+  p { margin-top: 0.5rem; max-width: 44em; }
+  .compacta li { padding-block: 0.9rem; }
+  .compacta li :global(.titulo) { font-weight: 400; font-size: var(--t-item); line-height: 1.3; letter-spacing: -0.015em; }
+  .compacta li:first-child { padding-top: 0; }
+  .compacta p { margin-top: 0.2rem; }
+</style>

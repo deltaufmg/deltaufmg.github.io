@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Cena from '../components/Cena.astro';
+import Bloco from '../components/Bloco.astro';
+import Externo from '../components/Externo.astro';
+import Itens from '../components/Itens.astro';
+import Publicacoes from '../components/Publicacoes.astro';
+import { daPessoa, type Pessoa } from '../lib/acervo';
+import { endereco, textos, traduz } from '../lib/idiomas';
+import { itemProjeto, itemRecurso } from '../lib/itens';
+interface Props { idioma: string; pessoa: Pessoa }
+const { idioma, pessoa } = Astro.props;
+const { data } = pessoa;
+const t = textos(idioma);
+const bio = data.bio && traduz(data.bio, idioma);
+const ligados = daPessoa(pessoa);
+const links = [
+  [t.ficha.curriculo, data.lattes],
+  ['ORCID', data.orcid && `https://orcid.org/${data.orcid}`],
+  [data.pagina?.replace(/^https?:\/\/(www\.)?|\/$/g, ''), data.pagina],
+].filter((l): l is [string, string] => Boolean(l[1]));
+---
+<Cena idioma={idioma} titulo={data.nome} semente={data.nome}><p class="caminho"><a href={endereco(idioma, 'pessoas')}>{t.pessoas.titulo}</a></p></Cena>
+<Bloco titulo={t.categorias[data.categoria]}>
+  {data.foto && <Image src={data.foto.arquivo} alt={traduz(data.foto.alt, idioma).texto} width={480} class="foto" />}
+  {bio && <p class="medida bio" lang={bio.lang}>{bio.texto}</p>}
+  <ul class="links">{links.map(([nome, href]) => <li><Externo idioma={idioma} href={href} texto={nome} /></li>)}</ul>
+</Bloco>
+{ligados.projetos.length > 0 && <Bloco titulo={t.ficha.projetos} id="projetos"><Itens compacta idioma={idioma} itens={ligados.projetos.map((p) => itemProjeto(p, idioma))} /></Bloco>}
+{ligados.publicacoes.length > 0 && <Bloco titulo={t.ficha.publicacoes} id="publicacoes"><Publicacoes idioma={idioma} itens={ligados.publicacoes} comAno /></Bloco>}
+{ligados.recursos.length > 0 && <Bloco titulo={t.ficha.recursos} id="recursos"><Itens compacta idioma={idioma} itens={ligados.recursos.map((r) => itemRecurso(r, idioma))} /></Bloco>}
+<style>
+  .caminho { margin-bottom: 1.25rem; }
+  .foto { width: min(320px, 100%); height: auto; margin-bottom: 1.5rem; }
+  .bio { margin-bottom: 1.25rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+</style>

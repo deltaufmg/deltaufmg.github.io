@@ -1,0 +1,45 @@
+---
+import Cena from '../components/Cena.astro';
+import Bloco from '../components/Bloco.astro';
+import Externo from '../components/Externo.astro';
+import Itens from '../components/Itens.astro';
+import Publicacoes from '../components/Publicacoes.astro';
+import { doProjeto, pessoas, temPagina, temas, type Projeto } from '../lib/acervo';
+import { endereco, textos, traduz } from '../lib/idiomas';
+import { itemRecurso } from '../lib/itens';
+interface Props { idioma: string; projeto: Projeto }
+const { idioma, projeto } = Astro.props;
+const { data } = projeto;
+const t = textos(idioma);
+const titulo = traduz(data.titulo, idioma);
+const resumo = traduz(data.resumo, idioma);
+const ligados = doProjeto(projeto);
+const gente = (refs: { id: string }[]) => refs.map((r) => pessoas.find((p) => p.id === r.id)!);
+const equipes = [[t.ficha.coordenacao, gente(data.coordenacao)], [t.ficha.participantes, gente(data.participantes)]] as const;
+const periodo = data.inicio && `${data.inicio}–${data.fim ?? ''}`;
+---
+<Cena idioma={idioma} titulo={titulo.texto} lang={titulo.lang} semente={data.titulo.pt}><p class="caminho"><a href={endereco(idioma, 'pesquisa')}>{t.menu.pesquisa}</a></p></Cena>
+<Bloco titulo={t.tipos[data.tipo]}>
+  <p class="resumo" lang={resumo.lang}>{resumo.texto}</p>
+  <dl>
+    {equipes.filter(([, l]) => l.length).map(([nome, l]) => (
+      <div><dt>{nome}</dt>{l.map((p) => <dd>{temPagina(p) ? <a href={endereco(idioma, 'pessoas', p.id)}>{p.data.nome}</a> : p.data.nome}</dd>)}</div>
+    ))}
+    {periodo && <div><dt>{t.ficha.periodo}</dt><dd>{periodo}</dd></div>}
+    {data.financiamento && <div><dt>{t.ficha.financiamento}</dt><dd>{data.financiamento}</dd></div>}
+    {data.temas.length > 0 && (
+      <div><dt>{t.ficha.temas}</dt>{data.temas.map((r) => { const n = traduz(temas.find((x) => x.id === r.id)!.data.nome, idioma); return <dd><a href={`${endereco(idioma, 'pesquisa')}#tema-${r.id}`} lang={n.lang}>{n.texto}</a></dd>; })}</div>
+    )}
+  </dl>
+  {data.url && <p><Externo idioma={idioma} href={data.url} texto={data.url.replace(/^https?:\/\//, '')} /></p>}
+</Bloco>
+{ligados.publicacoes.length > 0 && <Bloco titulo={t.ficha.publicacoes}><Publicacoes idioma={idioma} itens={ligados.publicacoes} comAno /></Bloco>}
+{ligados.recursos.length > 0 && <Bloco titulo={t.ficha.recursos}><Itens compacta idioma={idioma} itens={ligados.recursos.map((r) => itemRecurso(r, idioma))} /></Bloco>}
+<style>
+  .caminho { margin-bottom: 1.25rem; }
+  .resumo { font-size: clamp(1.125rem, 1.4vw, 1.25rem); max-width: 36em; }
+  dl { display: grid; gap: 1.5rem 2.5rem; margin-top: var(--e4); }
+  @media (min-width: 700px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  dt { font-weight: 500; margin-bottom: 0.25rem; }
+  dd { padding-block: 0.2rem; }
+</style>
