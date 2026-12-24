@@ -31,7 +31,6 @@ const projetos = defineCollection({
     tipo: z.enum(['pesquisa', 'ensino', 'extensao', 'ensino-extensao', 'internacionalizacao']),
     resumo: texto,
     coordenacao: z.array(reference('pessoas')).default([]),
-    cocoordenacao: z.array(reference('pessoas')).default([]),
     participantes: z.array(reference('pessoas')).default([]),
     /** Registro institucional, como SIEX/UFMG e o número. */
     registro: z.string().optional(),
