@@ -2,6 +2,7 @@
  * Arte do delta: conexões, interseções, redes e emergência.
  *
  * Cada família recebe um título e uma receita opcional e devolve { html, anima }.
+ * Nenhuma forma toca a borda da área: todas aparecem inteiras, paradas ou em movimento.
  * O fundo é transparente: a arte fica direto sobre a página, clara ou escura.
  * - html: o desenho inicial, gerado na compilação; aparece mesmo sem JavaScript.
  * - anima(g, laco): põe em movimento o desenho que já está na página.
@@ -33,13 +34,16 @@ function sorteio(texto) {
 const escolhePaleta = (r, k) => PALETAS[k.paleta ?? Math.floor(r() * PALETAS.length)];
 const n1 = (v) => v.toFixed(1);
 
-/** 1. Conexões: fitas contínuas que se cruzam. Peças giram, e as ligações se refazem. */
+/** 1. Conexões: fitas contínuas que se cruzam e voltam na margem, sem pontas. Peças giram, e as ligações se refazem. */
 export function conexoes(titulo, k = {}) {
   const r = sorteio('x' + titulo);
   const p = escolhePaleta(r, k);
-  const S = k.lado || [120, 137.2, 160][Math.floor(r() * 3)];
-  const colunas = Math.ceil(LARGURA / S);
-  const linhas = Math.ceil(ALTURA / S);
+  const lado = k.lado || [120, 137.2, 160][Math.floor(r() * 3)];
+  // O lado se ajusta para que as peças e as voltas da margem (0,71 lado) caibam inteiras.
+  const volta = 1.42;
+  const linhas = Math.round(ALTURA / lado - volta);
+  const S = (ALTURA - 8) / (linhas + volta);
+  const colunas = Math.floor((LARGURA - 8) / S - volta);
   const cruzamentos = k.cruzamentos ?? 0.3 + r() * 0.35;
   const w = S * 0.42;
   const h = S / 2;
@@ -52,6 +56,20 @@ export function conexoes(titulo, k = {}) {
 
   // Lados: 0 cima, 1 direita, 2 baixo, 3 esquerda.
   const aresta = (i, j, s) => (s === 0 ? `h${i},${j}` : s === 2 ? `h${i},${j + 1}` : s === 3 ? `v${i},${j}` : `v${i + 1},${j}`);
+  // Na margem, um arco une cada dupla de fitas vizinhas: meia-volta nos lados, três quartos nos cantos.
+  const contorno = [
+    ...Array.from({ length: colunas }, (_, i) => [i, 0, 0]),
+    ...Array.from({ length: linhas }, (_, j) => [colunas - 1, j, 1]),
+    ...Array.from({ length: colunas }, (_, i) => [colunas - 1 - i, linhas - 1, 2]),
+    ...Array.from({ length: linhas }, (_, j) => [0, linhas - 1 - j, 3]),
+  ];
+  const meio = ([i, j, s]) => [ox + i * S + [h, S, h, 0][s], oy + j * S + [0, h, S, h][s]];
+  for (let q = 0; q < contorno.length; q += 2) {
+    const a = contorno[q];
+    const b = contorno[q + 1];
+    pecas.push({ margem: [aresta(...a), aresta(...b)], d: `M${meio(a).map(n1).join(' ')}A${n1(h)} ${n1(h)} 0 ${a[2] === b[2] ? 0 : 1} 1 ${meio(b).map(n1).join(' ')}`, cor: null });
+  }
+
   const pares = (c) => (c.cruz ? [[3, 1], [0, 2]] : c.o ? [[0, 1], [2, 3]] : [[0, 3], [1, 2]]);
 
   /** Cada fita contínua recebe uma cor e, sempre que possível, conserva a que já tinha. */
@@ -59,9 +77,8 @@ export function conexoes(titulo, k = {}) {
     const pai = {};
     const raiz = (x) => (pai[x] === undefined || pai[x] === x ? (pai[x] = x) : (pai[x] = raiz(pai[x])));
     const trechos = [];
-    for (const c of pecas) pares(c).forEach((s, n) => {
-      const a = aresta(c.i, c.j, s[0]);
-      pai[raiz(a)] = raiz(aresta(c.i, c.j, s[1]));
+    for (const c of pecas) (c.margem ? [c.margem] : pares(c).map((s) => s.map((l) => aresta(c.i, c.j, l)))).forEach(([a, b], n) => {
+      pai[raiz(a)] = raiz(b);
       trechos.push([c, n, a]);
     });
     const grupos = {};
@@ -81,6 +98,7 @@ export function conexoes(titulo, k = {}) {
   const respiro = (d) => `<path d="${d}" fill="none" stroke-width="${w * 1.42}" style="stroke:var(--fundo)"/>`;
   const arco = (x, y, u, v, s) => `M${x * 1.02} ${y * 1.02}L${x} ${y}A${h} ${h} 0 0 ${s} ${u} ${v}L${u * 1.02} ${v * 1.02}`;
   function desenha(c) {
+    if (c.margem) return fita(c.d, c.cor[0], 0);
     if (c.cruz) {
       const e = h * 1.02;
       const m = h * 0.72;
@@ -94,11 +112,11 @@ export function conexoes(titulo, k = {}) {
   }
 
   colore();
-  const html = pecas.map((c) => `<g transform="translate(${n1(ox + c.i * S + h)} ${n1(oy + c.j * S + h)})"><g>${desenha(c)}</g></g>`).join('');
+  const html = pecas.map((c) => `<g${c.margem ? '' : ` transform="translate(${n1(ox + c.i * S + h)} ${n1(oy + c.j * S + h)})"`}><g>${desenha(c)}</g></g>`).join('');
 
   function anima(g, laco) {
     const nos = [...g.children].map((x) => x.firstElementChild);
-    const giram = pecas.map((_, i) => i).filter((i) => !pecas[i].cruz && pecas[i].i > 0 && pecas[i].i < colunas - 1);
+    const giram = pecas.map((_, i) => i).filter((i) => !pecas[i].cruz && !pecas[i].margem);
     let proximo = 900;
     let giro = null;
     if (giram.length) laco((z) => {
@@ -143,8 +161,10 @@ export function intersecoes(titulo, k = {}) {
   for (let j = -9; j <= 9; j++) for (let i = -9; i <= 9; i++) {
     const x = LARGURA / 2 + (diagonal ? (i - j) * S * 0.7071 : (i + 0.5) * S);
     const y = ALTURA / 2 + (diagonal ? (i + j) * S * 0.7071 : (j + 0.5) * S);
-    if (x > -S && x < LARGURA + S && y > -S && y < ALTURA + S)
-      circulos.push({ x, y, cor: p[(r() < 0.16 ? 2 : (i + j) & 1)], fase: r() * 6.28, q: r() < cheios ? 1 : 0.5 + r() * 0.2 });
+    // Perto da margem o círculo encolhe até caber; onde ficaria pequeno demais, não entra.
+    const cabe = Math.min(x, LARGURA - x, y, ALTURA - y) - 4;
+    if (cabe > S * 0.26)
+      circulos.push({ x, y, cor: p[(r() < 0.16 ? 2 : (i + j) & 1)], fase: r() * 6.28, q: Math.min(cabe / (S * 0.7), r() < cheios ? 1 : 0.5 + r() * 0.2) });
   }
   const pares = [];
   circulos.forEach((a, m) => circulos.forEach((b, n) => { if (n > m && Math.hypot(a.x - b.x, a.y - b.y) < S * 1.02) pares.push([a, b]); }));
@@ -161,7 +181,7 @@ export function intersecoes(titulo, k = {}) {
     const inicio = `${n1(X - uy * q)} ${n1(Y + ux * q)}`;
     return `M${inicio}A${n1(a.r)} ${n1(a.r)} 0 0 0 ${n1(X + uy * q)} ${n1(Y - ux * q)}A${n1(b.r)} ${n1(b.r)} 0 0 0 ${inicio}Z`;
   }
-  const move = (z) => { for (const c of circulos) c.r = S * Math.min(0.7, (0.625 + 0.075 * Math.sin(z / 1700 + c.fase)) * c.q); };
+  const move = (z) => { for (const c of circulos) c.r = S * (0.625 + 0.075 * Math.sin(z / 1700 + c.fase)) * c.q; };
   const encontros = () => pares.map(([a, b]) => lente(a, b)).join('');
 
   move(0);
@@ -186,10 +206,12 @@ export function redes(titulo, k = {}) {
   const nucleos = [];
   for (let q = 0, tentativa = 0; q < total && tentativa < 4000; tentativa++) {
     const R = q < 2 ? 70 + r() * 16 : q < 7 ? 42 + r() * 18 : 20 + r() * 14;
-    const x0 = 40 + r() * (LARGURA - 80);
-    const y0 = 40 + r() * (ALTURA - 80);
+    // A folga cobre o raio e o balanço de 30: o núcleo nunca chega à borda.
+    const folga = R + 34;
+    const x0 = folga + r() * (LARGURA - 2 * folga);
+    const y0 = folga + r() * (ALTURA - 2 * folga);
     if (!nucleos.every((o) => Math.hypot(o.x0 - x0, o.y0 - y0) > o.R + R + 26)) continue;
-    // A ordem dos sorteios define o desenho aprovado: não alterar.
+    // A ordem dos sorteios define o desenho: não alterar.
     nucleos.push({ x0, y0, R, f: r() * 6.28, f2: r() * 6.28, miolo: p[q % 3 === 0 ? 3 : q % 3 === 1 ? 1 : 2], aberto: q < 7 || r() > 0.25 });
     q++;
   }
@@ -240,8 +262,7 @@ export function redes(titulo, k = {}) {
       fios.setAttribute('d', pontes());
     });
   };
-  // Sem área de fundo, um corte à esquerda pareceria erro: a rede se alinha por ali e só sai pela borda direita.
-  return { html, anima, alinha: 'xMinYMid' };
+  return { html, anima };
 }
 
 /**
@@ -256,8 +277,8 @@ export function emergencia(titulo, { total = 230 } = {}) {
   // A ordem dos sorteios define o desenho: não alterar.
   const pecas = Array.from({ length: total }, (_, i) => {
     const cor = cores[Math.floor((i / total) * 5.999)];
-    const x = ((i * 0.754877 + r() * 0.03) % 1) * (LARGURA + 80) - 40;
-    const y = ((i * 0.56984 + r() * 0.03) % 1) * (ALTURA + 80) - 40;
+    const x = ((i * 0.754877 + r() * 0.03) % 1) * LARGURA;
+    const y = ((i * 0.56984 + r() * 0.03) % 1) * ALTURA;
     return { i, cor, x, y, giro: r() * 360, f: r() * 6.28, f2: r() * 6.28, atraso: r() * 2200 };
   });
 
@@ -265,7 +286,7 @@ export function emergencia(titulo, { total = 230 } = {}) {
   const flor = (p, z) => {
     const q = Math.sqrt((p.i + 0.6) / total);
     const a = p.i * 2.399963 + z / 9000; // ângulo áureo
-    return [LARGURA / 2 + Math.cos(a) * q * 292, ALTURA / 2 + Math.sin(a) * q * 292, a * GRAUS, 0.34 + q * 0.95];
+    return [LARGURA / 2 + Math.cos(a) * q * 286, ALTURA / 2 + Math.sin(a) * q * 286, a * GRAUS, 0.34 + q * 0.95];
   };
   const anel = (p, z) => {
     const faixa = p.i % 5;
@@ -275,7 +296,7 @@ export function emergencia(titulo, { total = 230 } = {}) {
   };
   const onda = (p, z) => {
     const linha = p.i % 8;
-    const x = ((Math.floor(p.i / 8) + 0.5) / Math.ceil(total / 8)) * 1020 - 30;
+    const x = ((Math.floor(p.i / 8) + 0.5) / Math.ceil(total / 8)) * 900 + 30;
     const w = x / 150 + z / 2600 + linha * 0.16;
     return [x, ALTURA / 2 + (linha - 3.5) * 44 + Math.sin(w) * 70, Math.atan(Math.cos(w) * 0.47) * GRAUS, 0.92];
   };
@@ -293,7 +314,16 @@ export function emergencia(titulo, { total = 230 } = {}) {
     const y0 = p.y + Math.cos(z / 2700 + p.f2) * 34;
     const a0 = 70 * Math.sin(x0 / 210 + z / 4200) + 70 * Math.cos(y0 / 170 - z / 5200) + (p.giro - 180) * 0.1;
     const volta = ((((a - a0) % 360) + 540) % 360) - 180;
-    return `translate(${n1(x0 + (x - x0) * m)} ${n1(y0 + (y - y0) * m)}) rotate(${n1(a0 + volta * m)}) scale(${(0.78 + (s - 0.78) * m).toFixed(2)})`;
+    const px = x0 + (x - x0) * m;
+    const py = y0 + (y - y0) * m;
+    const angulo = a0 + volta * m;
+    const tamanho = 0.78 + (s - 0.78) * m;
+    // Perto da borda, a peça solta encolhe até sumir, sempre inteira; ao se afastar, cresce de novo.
+    const c = Math.abs(Math.cos(angulo / GRAUS));
+    const e = Math.abs(Math.sin(angulo / GRAUS));
+    const folga = Math.min(Math.min(px, LARGURA - px) - Math.hypot(24 * c, 13 * e) * tamanho, Math.min(py, ALTURA - py) - Math.hypot(24 * e, 13 * c) * tamanho);
+    const presenca = suave(folga / (1 + 45 * (1 - m)));
+    return `translate(${n1(px)} ${n1(py)}) rotate(${n1(angulo)}) scale(${(tamanho * presenca).toFixed(2)})`;
   }
 
   const petala = 'M-22 0C-22 -9 -8 -13 4 -12C16 -11 24 -5 24 0C24 5 16 11 4 12C-8 13 -22 9 -22 0Z';

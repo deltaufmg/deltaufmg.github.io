@@ -39,7 +39,7 @@ Largura máxima de 77,5rem. Duas colunas na proporção 4:8 a partir de 860–90
 
 ## Componentes
 
-- `Cena`: abertura de todas as páginas, com texto e arte até a borda da tela.
+- `Cena`: abertura de todas as páginas, com texto e arte lado a lado.
 - `Bloco`: seção com título à esquerda.
 - `Itens` e `Publicacoes`: listas.
 - `Conexoes`: seção Explore por tema, que abre com um tema escolhido e diz em uma frase o que está à mostra; as linhas usam as cores da logo e só aparecem para o tema escolhido.
@@ -61,6 +61,7 @@ O código está em `src/arte/arte.js`. Há quatro famílias:
 - O desenho inicial é gerado na compilação e aparece sem JavaScript.
 - O fundo é transparente: a arte fica direto sobre a página, clara ou escura. Cor nova precisa aparecer bem nos dois.
 - Cinco paletas na constante `PALETAS`; as páginas principais têm receita própria em `receitas`.
+- Nenhuma forma aparece cortada. Cada uma surge e some aos poucos, já inteira, antes de tocar a borda. Vale também para a arte parada, no celular e no computador. Nas conexões, as fitas voltam na margem em curvas.
 - A arte é decorativa: a informação fica no texto.
 
 ## Movimento
