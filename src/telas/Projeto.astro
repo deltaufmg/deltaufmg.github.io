@@ -15,7 +15,7 @@ const titulo = traduz(data.titulo, idioma);
 const resumo = traduz(data.resumo, idioma);
 const ligados = doProjeto(projeto);
 const gente = (refs: { id: string }[]) => refs.map((r) => pessoas.find((p) => p.id === r.id)!);
-const equipes = [[t.ficha.coordenacao, gente(data.coordenacao)], [t.ficha.participantes, gente(data.participantes)]] as const;
+const equipes = [[t.ficha.coordenacao, gente(data.coordenacao)], [t.ficha.cocoordenacao, gente(data.cocoordenacao)], [t.ficha.participantes, gente(data.participantes)]] as const;
 const periodo = data.inicio && `${data.inicio}–${data.fim ?? ''}`;
 ---
 <Cena idioma={idioma} secao="projetos" ficha titulo={titulo.texto} lang={titulo.lang} semente={data.titulo.pt}><p class="caminho"><a href={endereco(idioma, 'projetos')}>{t.menu.projetos}</a></p></Cena>
@@ -26,6 +26,7 @@ const periodo = data.inicio && `${data.inicio}–${data.fim ?? ''}`;
       <div><dt>{nome}</dt>{l.map((p) => <dd>{temPagina(p) ? <a href={endereco(idioma, 'pessoas', p.id)}>{p.data.nome}</a> : p.data.nome}</dd>)}</div>
     ))}
     {periodo && <div><dt>{t.ficha.periodo}</dt><dd>{periodo}</dd></div>}
+    {data.registro && <div><dt>{t.ficha.registro}</dt><dd>{data.registro}</dd></div>}
     {data.financiamento && <div><dt>{t.ficha.financiamento}</dt><dd>{data.financiamento}</dd></div>}
     {data.temas.length > 0 && (
       <div><dt>{t.ficha.temas}</dt>{data.temas.map((r) => { const n = traduz(temas.find((x) => x.id === r.id)!.data.nome, idioma); return <dd><a href={`${endereco(idioma, 'laboratorio')}#tema-${r.id}`} lang={n.lang}>{n.texto}</a></dd>; })}</div>

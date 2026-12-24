@@ -38,7 +38,7 @@ const inclui = (refs: { id: string }[], id: string) => refs.some((r) => r.id ===
 const assina = (autores: string[], pessoa: Pessoa) => autores.some((a) => pessoaPorNome(a)?.id === pessoa.id);
 
 export const daPessoa = (p: Pessoa) => ({
-  projetos: projetos.filter((x) => inclui(x.data.coordenacao, p.id) || inclui(x.data.participantes, p.id)),
+  projetos: projetos.filter((x) => inclui([...x.data.coordenacao, ...x.data.cocoordenacao, ...x.data.participantes], p.id)),
   publicacoes: publicacoes.filter((x) => assina(x.data.autores, p)),
   recursos: recursos.filter((x) => assina(x.data.autores, p)),
 });

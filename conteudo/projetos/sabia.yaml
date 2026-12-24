@@ -1,0 +1,16 @@
+titulo:
+  pt: "sabIA: Saberes sobre Inteligência Artificial para Aprendizagem de Línguas"
+  en: "sabIA: Knowledge about Artificial Intelligence for Language Learning"
+tipo: extensao
+registro: SIEX/UFMG 405410
+coordenacao: [ronaldo-correa-gomes-junior]
+cocoordenacao: [carlos-henrique-rodrigues-valadares]
+participantes: [alice-brandao-azevedo-alves, elaine-teixeira-da-silva]
+inicio: 2025
+fim: 2030
+resumo:
+  pt: Desenvolve uma plataforma digital aberta e colaborativa, voltada à curadoria crítica de ferramentas de inteligência artificial e à produção de Recursos Educacionais Abertos para a aprendizagem de línguas. As ferramentas são analisadas com base no modelo L.I.V.R.E. (Letramento, Intencionalidade, Validação, Responsabilidade e Engajamento). O projeto articula ensino, pesquisa e extensão, com a participação de estudantes, professores e aprendizes de línguas.
+  en: This project develops an open and collaborative digital platform for the critical curation of artificial intelligence tools and the production of Open Educational Resources for language learning. The tools are analysed using the L.I.V.R.E. model (in Portuguese, Letramento, Intencionalidade, Validação, Responsabilidade and Engajamento – literacy, intentionality, validation, responsibility and engagement). The project brings together teaching, research and outreach, with the participation of university students, language teachers and language learners.
+url: https://sabia-ufmg.vercel.app/
+temas: [ia-educacao, letramentos-ia, educacao-linguistica, rea, formacao]
+ordem: 2
