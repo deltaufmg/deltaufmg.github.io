@@ -51,7 +51,7 @@ tipo: organizacao   # em `autores`, quem organizou
 editora: Nome da editora
 local: Cidade
 isbn: 978-...
-url: página do livro na editora
+url: página do livro na editora (sem ela, o título leva ao texto_integral)
 texto_integral: link para ler, se houver acesso aberto
 
 # 2024-nome-do-capitulo.yaml

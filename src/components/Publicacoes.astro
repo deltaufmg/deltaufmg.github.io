@@ -14,7 +14,7 @@ const visiveis = dentroDoLivro ? itens : itens.filter((p) => !itens.some((x) => 
 const livro = ({ data: d }: Publicacao) => {
   if (d.tipo !== 'capitulo') return undefined;
   const l = livroDe(d)?.data;
-  return l ? { titulo: l.titulo, org: l.autores, editora: l.editora, local: l.local, url: l.url } : { titulo: d.veiculo, org: d.organizadores, editora: d.editora, local: d.local, url: d.livro_url };
+  return l ? { titulo: l.titulo, org: l.autores, editora: l.editora, local: l.local, url: l.url ?? l.texto_integral } : { titulo: d.veiculo, org: d.organizadores, editora: d.editora, local: d.local, url: d.livro_url };
 };
 const local = (d: Publicacao['data'], editora: (string | undefined)[]) =>
   [...editora, d.volume && `v. ${d.volume}`, d.numero && `n. ${d.numero}`, d.paginas && `p. ${d.paginas}`, comAno && !dentroDoLivro && d.ano].filter(Boolean).join(', ');
@@ -22,11 +22,12 @@ const local = (d: Publicacao['data'], editora: (string | undefined)[]) =>
 <ul class:list={{ capitulos: dentroDoLivro }}>
   {visiveis.map((p) => {
     const { id, data: d } = p;
-    const link = d.doi ? `https://doi.org/${d.doi}` : d.url;
+    const link = d.doi ? `https://doi.org/${d.doi}` : (d.url ?? d.texto_integral);
     const lang = d.idioma === idioma ? undefined : htmlLang(d.idioma);
     const l = livro(p);
     const capitulos = capitulosDe(id);
     const resto = local(d, l ? [l.editora, l.local] : [d.editora, d.local]);
+    const aberto = d.texto_integral && link === d.texto_integral ? `. ${t.publicacoes.acesso_aberto}` : '';
     return (
       <li id={comAno ? undefined : id}>
         <p class="titulo">{link ? <Externo idioma={idioma} href={link} lang={lang} texto={d.titulo} /> : <span lang={lang}>{d.titulo}</span>}</p>
@@ -36,8 +37,8 @@ const local = (d: Publicacao['data'], editora: (string | undefined)[]) =>
         })}</p>
         {dentroDoLivro ? d.paginas && <p class="apoio">p. {d.paginas}</p>
           : l ? <p class="apoio">{t.tipos[d.tipo]}. {t.publicacoes.em} <cite>{l.url && l.titulo ? <Externo idioma={idioma} href={l.url} texto={l.titulo} /> : l.titulo}</cite>{l.org.length > 0 && `, ${t.publicacoes.organizado_por} ${lista.format(l.org)}`}{resto && `. ${resto}`}</p>
-          : <p class="apoio">{t.tipos[d.tipo]}{d.veiculo && <Fragment>. <cite>{d.veiculo}</cite></Fragment>}{resto && (d.veiculo ? `, ${resto}` : `. ${resto}`)}</p>}
-        {d.texto_integral && <p><Externo idioma={idioma} href={d.texto_integral} texto={t.publicacoes.texto_integral} /></p>}
+          : <p class="apoio">{t.tipos[d.tipo]}{d.veiculo && <Fragment>. <cite>{d.veiculo}</cite></Fragment>}{resto && (d.veiculo ? `, ${resto}` : `. ${resto}`)}{aberto}</p>}
+        {d.texto_integral && !aberto && <p><Externo idioma={idioma} href={d.texto_integral} texto={t.publicacoes.texto_integral} /></p>}
         {capitulos.length > 0 && <div class="livro"><p class="apoio">{t.publicacoes.capitulos}</p><Astro.self idioma={idioma} itens={capitulos} comAno={comAno} dentroDoLivro /></div>}
       </li>
     );
