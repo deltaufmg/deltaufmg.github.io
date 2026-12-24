@@ -1,18 +1,26 @@
 ---
 /**
- * Mapa de conexões: temas à esquerda, conteúdos à direita, ligados por linhas.
- * As ligações vêm das fichas; nada é desenhado à mão. Um mapa por página.
+ * Mapa de conexões: temas à esquerda, projetos, publicações e recursos à direita.
+ * As ligações vêm do campo "temas" de cada ficha; nada é desenhado à mão.
  */
-import { textos } from '../lib/idiomas';
-import type { GrupoDoMapa, TemaDoMapa } from '../lib/mapas';
+import { doTema, projetos, publicacoes, recursos, temasEm } from '../lib/acervo';
+import { endereco, htmlLang, textos, traduz } from '../lib/idiomas';
 
-interface Props { idioma: string; texto: string; temas: TemaDoMapa[]; grupos: GrupoDoMapa[] }
-const { idioma, texto, temas, grupos } = Astro.props;
+const { idioma } = Astro.props as { idioma: string };
+const t = textos(idioma);
+const visiveis = temasEm(idioma).filter((x) => Object.values(doTema(x.id)).flat().length > 0);
+const l = (x: string) => (x === idioma ? undefined : htmlLang(x));
+const grupos = [
+  { titulo: t.ficha.projetos, itens: projetos.map((p) => ({ ...traduz(p.data.titulo, idioma), href: endereco(idioma, 'pesquisa', p.id), temas: p.data.temas })) },
+  { titulo: t.ficha.publicacoes, itens: publicacoes.map((p) => ({ texto: p.data.titulo, lang: l(p.data.idioma), href: `${endereco(idioma, 'publicacoes')}#${p.id}`, temas: p.data.temas })) },
+  { titulo: t.ficha.recursos, itens: recursos.map((r) => ({ texto: r.data.titulo, lang: l(r.data.idioma), href: `${endereco(idioma, 'recursos')}#${r.id}`, temas: r.data.temas })) },
+].filter((g) => g.itens.length);
 // A seção já abre com o primeiro tema escolhido, para mostrar como funciona.
-const inicial = temas[0];
-const [antes, depois] = textos(idioma).pesquisa.conexoes_resultado.split('{tema}');
+const inicial = visiveis[0];
+const [antes, depois] = t.laboratorio.conexoes_resultado.split('{tema}');
+const ligada = (refs: { id: string }[]) => refs.some((r) => r.id === inicial?.id);
 ---
-<p class="medida apoio">{texto}</p>
+<p class="medida apoio">{t.laboratorio.conexoes_texto}</p>
 <div class="mapa ativo" id="mapa">
   <svg aria-hidden="true">
     <defs>
@@ -23,14 +31,14 @@ const [antes, depois] = textos(idioma).pesquisa.conexoes_resultado.split('{tema}
     <g fill="none" stroke="url(#fio)" stroke-width="1.5"></g>
   </svg>
   <ul class="temas">
-    {temas.map((x) => <li><button type="button" data-tema={x.id} aria-pressed={x === inicial ? 'true' : 'false'} lang={x.lang}><span>{x.texto}</span></button></li>)}
+    {visiveis.map((x) => { const n = traduz(x.data.nome, idioma); return <li><button type="button" data-tema={x.id} aria-pressed={x === inicial ? 'true' : 'false'} lang={n.lang}><span>{n.texto}</span></button></li>; })}
   </ul>
   <div class="obras">
-    <p class="resultado" aria-live="polite">{antes}<strong lang={inicial?.lang}>{inicial?.texto}</strong>{depois}</p>
+    <p class="resultado" aria-live="polite">{antes}<strong>{inicial && traduz(inicial.data.nome, idioma).texto}</strong>{depois}</p>
     {grupos.map((g) => (
       <div class="grupo">
-        {g.titulo && <h3>{g.titulo}</h3>}
-        <ul>{g.itens.map((i) => <li class:list={{ ligada: i.temas.includes(inicial?.id) }} data-temas={i.temas.join(' ')}><a href={i.href} lang={i.lang}>{i.texto}</a></li>)}</ul>
+        <h3>{g.titulo}</h3>
+        <ul>{g.itens.map((i) => <li class:list={{ ligada: ligada(i.temas) }} data-temas={i.temas.map((x) => x.id).join(' ')}><a href={i.href} lang={i.lang}>{i.texto}</a></li>)}</ul>
       </div>
     ))}
   </div>
@@ -62,9 +70,7 @@ const [antes, depois] = textos(idioma).pesquisa.conexoes_resultado.split('{tema}
   @media (min-width: 900px) {
     svg { display: block; }
     .mapa { grid-template-columns: 4fr 5fr; column-gap: clamp(5rem, 11vw, 10rem); }
-    .temas { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; }
-    /* A coluna mais curta acompanha a rolagem: o tema e o que ele liga ficam à vista juntos. */
-    .temas, .obras { position: sticky; top: var(--e4); align-self: start; }
+    .temas { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; position: sticky; top: var(--e4); align-self: start; }
   }
 </style>
 
@@ -111,12 +117,8 @@ const [antes, depois] = textos(idioma).pesquisa.conexoes_resultado.split('{tema}
     if (!botoes.some((b) => b.dataset.tema === tema)) return;
     atual = tema;
     botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === tema)));
-    const escolhido = botoes.find((b) => b.dataset.tema === tema)!;
-    const nome = resultado.querySelector('strong')!;
-    if (nome.textContent !== escolhido.textContent) {
-      nome.textContent = escolhido.textContent;
-      nome.lang = escolhido.lang;
-    }
+    const nome = botoes.find((b) => b.dataset.tema === tema)!.textContent;
+    if (resultado.querySelector('strong')!.textContent !== nome) resultado.querySelector('strong')!.textContent = nome;
     obras.forEach((o) => o.classList.toggle('ligada', o.dataset.temas!.split(' ').includes(tema)));
     desenha(true);
   }

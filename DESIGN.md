@@ -42,7 +42,7 @@ Largura máxima de 77,5rem. Duas colunas na proporção 4:8 a partir de 860–90
 - `Cena`: abertura de todas as páginas, com texto e arte lado a lado.
 - `Bloco`: seção com título à esquerda.
 - `Itens` e `Publicacoes`: listas.
-- `Explore` e `Conexoes`: seção Explore por tema, igual em Pesquisas, Publicações e Recursos; abre com um tema escolhido e diz em uma frase o que está à mostra; as linhas usam as cores da logo e só aparecem para o tema escolhido.
+- `Conexoes`: seção Explore por tema, só na página Laboratório; abre com um tema escolhido e diz em uma frase o que está à mostra; as linhas usam as cores da logo e só aparecem para o tema escolhido.
 - `Externo`: link para outro site, com seta e aviso para leitores de tela.
 
 ## Arte

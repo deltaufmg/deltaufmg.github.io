@@ -1,6 +1,7 @@
 ---
 import Cena from '../components/Cena.astro';
 import Bloco from '../components/Bloco.astro';
+import Conexoes from '../components/Conexoes.astro';
 import Externo from '../components/Externo.astro';
 import { grupos, temasEm } from '../lib/acervo';
 import { endereco, site, textos, traduz } from '../lib/idiomas';
@@ -9,6 +10,7 @@ const t = textos(idioma);
 ---
 <Cena idioma={idioma} secao="laboratorio" semente="Laboratório" titulo={t.laboratorio.titulo} texto={t.laboratorio.texto} />
 <Bloco titulo={t.laboratorio.sobre}><div class="prosa">{t.laboratorio.sobre_texto.map((p) => <p>{p}</p>)}</div></Bloco>
+<section class="caixa" id="conexoes"><h2>{t.laboratorio.conexoes}</h2><Conexoes idioma={idioma} /></section>
 <Bloco titulo={t.laboratorio.pessoas}>
   <ul class="grupos">{grupos.map((g) => <li><a href={`${endereco(idioma, 'pessoas')}#${g.categoria}`}>{t.categorias[g.categoria]}</a></li>)}</ul>
 </Bloco>
@@ -23,6 +25,8 @@ const t = textos(idioma);
   <address lang={idioma === 'pt' ? undefined : 'pt-BR'}>{site.endereco.map((l) => <Fragment>{l}<br /></Fragment>)}</address>
 </Bloco>
 <style>
+  section { padding-block: var(--e5); }
+  h2 { margin-bottom: 0.5rem; }
   .prosa { display: grid; gap: 1.1rem; max-width: 36em; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
   .grupos { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; font-size: var(--t-item); letter-spacing: -0.015em; }
   .temas { font-weight: 300; font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.3; letter-spacing: -0.025em; display: grid; gap: 0.35rem; }

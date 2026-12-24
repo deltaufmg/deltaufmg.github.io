@@ -46,6 +46,9 @@ laboratorio:
     - Ao refletir sobre a integração do design nas práticas educacionais, buscamos promover uma formação linguística crítica e engajada, valorizando a autonomia e a criatividade de todos os envolvidos. Esse laboratório visa congregar docentes e estudantes de graduação e pós-graduação, criando um espaço colaborativo onde o design atua como um recurso transformador para a educação linguística.
     - Com foco na análise de modelos, ferramentas e experiências em atividades de design para a integração de tecnologias na aprendizagem de línguas, o laboratório pretende contribuir para a formulação de práticas pedagógicas inovadoras e alinhadas às demandas tecnológicas contemporâneas.
     - Nossa sede está localizada na sala 3004 da Faculdade de Letras da UFMG, onde funciona o Laboratório de Projetos Especiais. O espaço conta com infraestrutura tecnológica que inclui computadores, recursos multimídia e ambiente adequado para reuniões e atividades colaborativas. É um ambiente dedicado ao desenvolvimento de projetos, à atuação de grupos de pesquisa e à realização de ações formativas voltadas à cultura digital, à criatividade e à inovação educacional.
+  conexoes: Explore por tema
+  conexoes_texto: Toque em um tema para ver os projetos, as publicações e os recursos do laboratório ligados a ele.
+  conexoes_resultado: Conteúdos ligados a {tema}
   interesses: Temas de interesse
   pessoas: Pessoas
   parcerias: Parcerias
@@ -55,20 +58,15 @@ pessoas:
   texto: Docentes, estudantes de graduação e de pós-graduação e colaboração externa do laboratório.
 pesquisa:
   titulo: pesquisas
-  texto: Projetos de pesquisa, ensino e extensão do laboratório e os temas que os atravessam.
+  texto: Projetos de pesquisa, ensino e extensão do laboratório.
   projetos: Projetos
-  conexoes: Explore por tema
-  conexoes_texto: Toque em um tema para ver os projetos, as publicações e os recursos do laboratório ligados a ele.
-  conexoes_resultado: Conteúdos ligados a {tema}
 publicacoes:
   titulo: publicações
   texto: Produção científica de integrantes do laboratório a partir de 2024, organizada por ano.
   nota: Esta lista está em organização e ainda não reúne toda a produção do laboratório.
-  conexoes_texto: Os temas são as palavras-chave dos trabalhos. Toque em um deles para ver as publicações ligadas a ele.
 recursos:
   titulo: recursos
   texto: Ferramentas, zines, materiais de ensino e instrumentos de pesquisa em educação linguística.
-  conexoes_texto: Toque em um tema para ver os recursos ligados a ele.
 ficha:
   coordenacao: Coordenação
   participantes: Participantes
