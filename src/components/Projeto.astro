@@ -43,7 +43,7 @@ const periodo = data.inicio && `${data.inicio}–${data.fim ?? ''}`;
         <div><dt>{t.ficha.temas}</dt>{data.temas.map((r) => { const n = traduz(temas.find((x) => x.id === r.id)!.data.nome, idioma); return <dd><a href={`${endereco(idioma, 'laboratorio')}#tema-${r.id}`} lang={n.lang}>{n.texto}</a></dd>; })}</div>
       )}
     </dl>
-    {data.url && <p class="site"><Externo idioma={idioma} href={data.url} texto={data.url.replace(/^https?:\/\/|\/$/g, '')} /></p>}
+    {data.url && <p class="site"><Externo idioma={idioma} href={data.url} texto={new URL(data.url).hostname.replace(/^www\./, '')} /></p>}
     {ligados.publicacoes.length > 0 && <section><h4>{t.ficha.publicacoes}</h4><Publicacoes idioma={idioma} itens={ligados.publicacoes} comAno /></section>}
     {ligados.recursos.length > 0 && <section><h4>{t.ficha.recursos}</h4><Itens compacta idioma={idioma} itens={ligados.recursos.map((r) => ({ ...itemRecurso(r, idioma), id: undefined }))} /></section>}
   </div>

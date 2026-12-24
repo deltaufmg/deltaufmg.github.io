@@ -1,0 +1,25 @@
+# Título original em inglês, mantido nos dois idiomas. Dados da página da WUN; as pesquisadoras de Sousse foram informadas pelo laboratório.
+titulo:
+  en: "Critical AI Literacies in Language Education: Building with Design Justice"
+tipo: pesquisa
+equipe:
+  - instituicao: UFMG
+    coordenacao: [Ronaldo Corrêa Gomes Junior]
+    participantes:
+      - Junia de Carvalho Fidelis Braga
+      - Fabricio Bertini Pasquot Polido
+      - Cristiano dos Santos Rodrigues
+      - Bárbara Neves Salviano de Paula
+  - instituicao: University of Leeds
+    participantes: [Antonio Martinez-Arboleda, Sofia Martinho, Richard de Blacquiere-Clarkson]
+  - instituicao: Tecnológico de Monterrey
+    participantes: [Inés Alvarez-Icaza Longoria, Leonardo Glasserman]
+  - instituicao: Université de Sousse
+    participantes: [Lilia Cheniti Belcadhi, Asma Hadyaoui]
+financiamento: Worldwide Universities Network (WUN)
+resumo:
+  pt: Analisa como estudantes e docentes usam e percebem ferramentas de inteligência artificial na educação linguística no Brasil, no México, na Tunísia e no Reino Unido. Com base nos princípios do Design Justice, o projeto aborda a IA como um sistema sociotécnico, atravessado por relações de poder, condições institucionais e normas culturais, e discute como os letramentos críticos em IA podem apoiar usos éticos, equitativos e inclusivos. A pesquisa é qualitativa e comparativa, com questionários, entrevistas e grupos focais conduzidos pelas equipes de cada país. Estão previstos um simpósio internacional, um artigo de posicionamento em acesso aberto, com princípios e recomendações, e uma publicação científica.
+  en: This project analyses how students and teachers use and perceive artificial intelligence tools in language education in Brazil, Mexico, Tunisia and the UK. Drawing on the principles of Design Justice, it approaches AI as a sociotechnical system shaped by power relations, institutional conditions and cultural norms, and discusses how critical AI literacies can support ethical, equitable and inclusive uses. The research is qualitative and comparative, with questionnaires, interviews and focus groups conducted by the teams in each country. Planned outcomes include an international symposium, an open access position paper with principles and recommendations, and a peer-reviewed publication.
+url: https://wun.ac.uk/research/critical-ai-literacies-in-language-education-building-with-design-justice/
+temas: [letramentos-ia, justica, ia-educacao, educacao-linguistica, internacionalizacao]
+ordem: 5
