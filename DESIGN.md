@@ -54,7 +54,7 @@ O código está em `src/arte/arte.js`. Há quatro famílias:
 | --- | --- | --- |
 | Redes | Núcleos que se aproximam, se ligam e se soltam | Pessoas |
 | Interseções | Círculos cujo encontro tem cor própria | Laboratório e Publicações |
-| Conexões | Fitas que se cruzam e se refazem | Pesquisa e Recursos |
+| Conexões | Fitas que se cruzam e se refazem | Pesquisas e Recursos |
 | Emergência | Peças soltas que se organizam em flor, anel e onda e se desfazem | Só o Início |
 
 - Nas demais páginas, uma das três primeiras famílias, com cores e desenho, sai do título. O mesmo título gera sempre o mesmo desenho, igual em português e inglês.
