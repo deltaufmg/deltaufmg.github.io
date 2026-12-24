@@ -8,11 +8,10 @@ concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   verificar:
     uses: ./.github/workflows/verificar.yml
-  publicar:
+  montar:
     needs: verificar
     runs-on: ubuntu-latest
-    permissions: { contents: read, pages: write, id-token: write }
-    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
+    permissions: { contents: read, pages: write }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -26,5 +25,19 @@ jobs:
           BASE_PATH: ${{ steps.config.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
+  # Etapa separada: se falhar, pode ser repetida sem montar o site de novo nem duplicar o arquivo enviado.
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url || steps.outra.outputs.page_url }}' }
+    steps:
       - id: pages
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # Às vezes o GitHub demora a encontrar o arquivo recém-enviado; a segunda tentativa resolve.
+      - if: steps.pages.outcome == 'failure'
+        run: sleep 30
+      - id: outra
+        if: steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@v5
