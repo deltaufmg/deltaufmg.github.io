@@ -31,12 +31,13 @@ export const site = parse(siteYaml) as {
   parcerias: { nome: Traduzivel; url: string }[];
 };
 
-export type Traduzivel = { pt: string; [idioma: string]: string };
+export type Traduzivel = { [idioma: string]: string };
 
-/** Devolve o texto no idioma pedido ou, na falta de tradução, em português, com o `lang` correto. */
+/** Devolve o texto no idioma pedido ou, na falta dele, em português ou no idioma original, com o `lang` correto. */
 export function traduz(valor: Traduzivel, idioma: string): { texto: string; lang?: string } {
   if (valor[idioma]) return { texto: valor[idioma] };
-  return { texto: valor.pt, lang: idioma === 'pt' ? undefined : 'pt-BR' };
+  const original = valor.pt ? 'pt' : Object.keys(valor)[0];
+  return { texto: valor[original], lang: htmlLang(original) };
 }
 
 export const secoes = ['laboratorio', 'pessoas', 'projetos', 'publicacoes', 'recursos'] as const;

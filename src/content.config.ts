@@ -27,7 +27,8 @@ const pessoas = defineCollection({
 const projetos = defineCollection({
   loader: fichas('projetos'),
   schema: z.object({
-    titulo: texto,
+    /** Pode ficar só no idioma original, quando o título não se traduz. */
+    titulo: z.record(z.string(), z.string()).refine((t) => Object.keys(t).length > 0, 'Falta o título.'),
     tipo: z.enum(['pesquisa', 'ensino', 'extensao', 'ensino-extensao', 'internacionalizacao']),
     resumo: texto,
     coordenacao: z.array(reference('pessoas')).default([]),
