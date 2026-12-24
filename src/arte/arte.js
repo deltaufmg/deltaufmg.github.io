@@ -445,7 +445,7 @@ const receitas = {
   inicio: ['emergencia', {}],
   laboratorio: ['intersecoes', { paleta: 1, lado: 128, diagonal: true, cheios: 0.9 }],
   pessoas: ['redes', { paleta: 4, nucleos: 21 }],
-  pesquisa: ['conexoes', { paleta: 2, lado: 137.2, cruzamentos: 0.6 }],
+  projetos: ['conexoes', { paleta: 2, lado: 137.2, cruzamentos: 0.6 }],
   publicacoes: ['camadas', { paleta: 3 }],
   recursos: ['encaixes', { paleta: 4 }],
 };

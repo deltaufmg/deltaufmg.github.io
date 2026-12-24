@@ -39,7 +39,7 @@ export function traduz(valor: Traduzivel, idioma: string): { texto: string; lang
   return { texto: valor.pt, lang: idioma === 'pt' ? undefined : 'pt-BR' };
 }
 
-export const secoes = ['laboratorio', 'pessoas', 'pesquisa', 'publicacoes', 'recursos'] as const;
+export const secoes = ['laboratorio', 'pessoas', 'projetos', 'publicacoes', 'recursos'] as const;
 export type Secao = (typeof secoes)[number];
 export type Pagina = 'inicio' | Secao;
 

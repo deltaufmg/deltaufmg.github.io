@@ -51,7 +51,9 @@ O site mostra só publicações a partir do ano em `publicacoes_desde`, em `cont
 
 ## Projeto: `conteudo/projetos/nome.yaml`
 
-`titulo` e `resumo` (pt e en), `tipo` (pesquisa, ensino, extensao ou ensino-extensao), `coordenacao` e `participantes` (nomes dos arquivos de pessoas), `inicio`, `fim`, `financiamento`, `url`, `temas` e `ordem`.
+`titulo` e `resumo` (pt e en), `tipo` (pesquisa, extensao, internacionalizacao, ensino ou ensino-extensao), `coordenacao` e `participantes` (nomes dos arquivos de pessoas), `inicio`, `fim`, `financiamento`, `url`, `temas` e `ordem`.
+
+A página projetos agrupa as fichas pelo `tipo`. O grupo aparece sozinho quando recebe o primeiro projeto.
 
 ## Recurso: `conteudo/recursos/nome.yaml`
 

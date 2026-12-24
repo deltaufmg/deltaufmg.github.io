@@ -5,13 +5,13 @@ menu:
   inicio: início
   laboratorio: laboratório
   pessoas: pessoas
-  pesquisa: pesquisas
+  projetos: projetos
   publicacoes: publicações
   recursos: recursos
 rotas:
   laboratorio: laboratorio
   pessoas: pessoas
-  pesquisa: pesquisas
+  projetos: projetos
   publicacoes: publicacoes
   recursos: recursos
 interface:
@@ -56,10 +56,9 @@ laboratorio:
 pessoas:
   titulo: pessoas
   texto: Docentes, estudantes de graduação e de pós-graduação e colaboração externa do laboratório.
-pesquisa:
-  titulo: pesquisas
-  texto: Projetos de pesquisa, ensino e extensão do laboratório.
-  projetos: Projetos
+projetos:
+  titulo: projetos
+  texto: Projetos de pesquisa, extensão e internacionalização do laboratório.
 publicacoes:
   titulo: publicações
   texto: Produção científica de integrantes do laboratório a partir de 2024, organizada por ano.
@@ -92,6 +91,7 @@ tipos:
   ensino: Ensino
   extensao: Extensão
   ensino-extensao: Ensino e extensão
+  internacionalizacao: Internacionalização
   artigo: Artigo
   capitulo: Capítulo
   livro: Livro

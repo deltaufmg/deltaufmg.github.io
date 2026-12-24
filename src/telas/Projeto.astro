@@ -18,7 +18,7 @@ const gente = (refs: { id: string }[]) => refs.map((r) => pessoas.find((p) => p.
 const equipes = [[t.ficha.coordenacao, gente(data.coordenacao)], [t.ficha.participantes, gente(data.participantes)]] as const;
 const periodo = data.inicio && `${data.inicio}–${data.fim ?? ''}`;
 ---
-<Cena idioma={idioma} secao="pesquisa" ficha titulo={titulo.texto} lang={titulo.lang} semente={data.titulo.pt}><p class="caminho"><a href={endereco(idioma, 'pesquisa')}>{t.menu.pesquisa}</a></p></Cena>
+<Cena idioma={idioma} secao="projetos" ficha titulo={titulo.texto} lang={titulo.lang} semente={data.titulo.pt}><p class="caminho"><a href={endereco(idioma, 'projetos')}>{t.menu.projetos}</a></p></Cena>
 <Bloco titulo={t.tipos[data.tipo]}>
   <p class="resumo" lang={resumo.lang}>{resumo.texto}</p>
   <dl>

@@ -28,7 +28,7 @@ const projetos = defineCollection({
   loader: fichas('projetos'),
   schema: z.object({
     titulo: texto,
-    tipo: z.enum(['pesquisa', 'ensino', 'extensao', 'ensino-extensao']),
+    tipo: z.enum(['pesquisa', 'ensino', 'extensao', 'ensino-extensao', 'internacionalizacao']),
     resumo: texto,
     coordenacao: z.array(reference('pessoas')).default([]),
     participantes: z.array(reference('pessoas')).default([]),
