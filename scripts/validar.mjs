@@ -37,6 +37,7 @@ const confere = (f, campo, tipo) => {
 };
 for (const f of projetos) {
   confere(f, 'coordenacao', 'pessoas');
+  confere(f, 'cocoordenacao', 'pessoas');
   confere(f, 'participantes', 'pessoas');
 }
 for (const f of [...publicacoes, ...recursos]) confere(f, 'projetos', 'projetos');
