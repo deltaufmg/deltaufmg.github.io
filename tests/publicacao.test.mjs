@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parse } from 'yaml';
-import { deCrossref, deDatacite, deZenodo, ficha, limpaDoi, nomeFicha } from '../scripts/publicacao.mjs';
+import { deCrossref, deDatacite, deZenodo, ficha, limpaDoi, nomeFicha, palavrasDaPagina } from '../scripts/publicacao.mjs';
 
 test('aceita DOI em diferentes formatos', () => {
   for (const d of ['10.1590/ABC.1', 'https://doi.org/10.1590/abc.1', 'doi: 10.1590/abc.1', 'http://dx.doi.org/10.1590/abc.1']) assert.equal(limpaDoi(d), '10.1590/abc.1');
@@ -28,4 +28,14 @@ test('converte um registro do DataCite', () => {
 test('converte um registro do Zenodo', () => {
   const p = deZenodo({ doi: '10.5281/zenodo.2', metadata: { title: 'Guia', creators: [{ name: 'Souza, Ana' }], publication_date: '2026-01-02', resource_type: { type: 'publication', subtype: 'book' }, language: 'por', doi: '10.5281/zenodo.2' } });
   assert.deepEqual(p, { tipo: 'livro', titulo: 'Guia', idioma: 'pt', autores: ['Ana Souza'], ano: 2026, veiculo: 'Zenodo', doi: '10.5281/zenodo.2' });
+});
+
+test('lê as palavras-chave da página da revista e junta os idiomas', () => {
+  const meta = (nome, idioma, texto) => `<meta name="${nome}" xml:lang="${idioma}" content="${texto}"/>`;
+  const pagina = meta('citation_keywords', 'en', 'Agency') + meta('citation_keywords', 'en', 'Education')
+    + meta('DC.Subject', 'pt', 'Ag&ecirc;ncia') + meta('DC.Subject', 'pt', 'Educação') + meta('DC.Subject', 'en', 'Agency') + meta('DC.Subject', 'en', 'Education');
+  assert.deepEqual(palavrasDaPagina(pagina), [{ en: 'Agency', pt: 'Agência' }, { en: 'Education', pt: 'Educação' }]);
+  // Listas de tamanhos diferentes não formam pares: nada é adivinhado.
+  assert.deepEqual(palavrasDaPagina(meta('citation_keywords', 'en', 'a; b') + meta('citation_keywords', 'pt', 'c')), [{ en: 'a' }, { en: 'b' }]);
+  assert.equal(palavrasDaPagina('<html></html>'), undefined);
 });

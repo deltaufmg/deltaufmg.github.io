@@ -2,13 +2,11 @@
 import Cena from '../components/Cena.astro';
 import Bloco from '../components/Bloco.astro';
 import Itens from '../components/Itens.astro';
-import Filtro from '../components/Filtro.astro';
 import { recursos } from '../lib/acervo';
 import { textos } from '../lib/idiomas';
 import { itemRecurso } from '../lib/itens';
 const { idioma } = Astro.props as { idioma: string };
 const t = textos(idioma);
-const itens = recursos.map((r) => itemRecurso(r, idioma));
 ---
 <Cena idioma={idioma} secao="recursos" semente="Recursos" titulo={t.recursos.titulo} texto={t.recursos.texto} />
-<Bloco titulo={t.pesquisa.conexoes}><Filtro idioma={idioma} itens={itens}><Itens idioma={idioma} itens={itens} /></Filtro></Bloco>
+<Bloco titulo={t.ficha.recursos}><Itens idioma={idioma} itens={recursos.map((r) => itemRecurso(r, idioma))} /></Bloco>

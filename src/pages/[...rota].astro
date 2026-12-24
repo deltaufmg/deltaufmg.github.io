@@ -37,7 +37,7 @@ const projeto = pagina === 'pesquisa' && item ? projetos.find((p) => p.id === it
 const pessoa = pagina === 'pessoas' && item ? pessoas.find((p) => p.id === item) : undefined;
 const titulo = projeto ? traduz(projeto.data.titulo, idioma).texto : pessoa ? pessoa.data.nome : pagina === 'inicio' ? undefined : t[pagina].titulo;
 const descricao = projeto ? traduz(projeto.data.resumo, idioma).texto
-  : pessoa ? `${pessoa.data.nome}, delta – ${t.subtitulo}`
+  : pessoa ? `${pessoa.data.nome}, delta – ${t.subtitulo.toLowerCase()}`
   : t[pagina].texto;
 ---
 <Base idioma={idioma} pagina={pagina} item={item} titulo={titulo} descricao={descricao}>

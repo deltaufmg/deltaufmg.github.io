@@ -37,9 +37,13 @@ ano: 2026
 veiculo: "Nome da revista"
 volume: "1"
 doi: 10.xxxx/yyyy
+palavras_chave:  # como estão no trabalho, em cada idioma
+  - { pt: agência, en: agency }
 temas: [formacao]
 projetos: [tecnologias-e-design]
 ```
+
+As palavras-chave vêm da página da revista, quando ela as informa. Elas ficam guardadas na ficha e ainda não aparecem no site. O que a revista não informar fica em branco; nunca invente palavras-chave.
 
 A busca mensal consulta o ORCID das pessoas (publicações) e a comunidade do delta no Zenodo (recursos) e reúne as sugestões em um pull request. Para não receber de novo a sugestão de um trabalho, inclua o DOI em `conteudo/ignorar.yaml`.
 
@@ -55,7 +59,7 @@ O site mostra só publicações a partir do ano em `publicacoes_desde`, em `cont
 
 ## Temas
 
-Os códigos dos temas estão em `conteudo/temas.yaml`. A seção Explore por tema, em Pesquisas, é gerada a partir do campo `temas` de cada ficha. O filtro da página Recursos usa o mesmo campo.
+Os códigos dos temas estão em `conteudo/temas.yaml`. A seção Explore por tema, na página Laboratório, é gerada a partir do campo `temas` de cada ficha.
 
 ## Textos e idiomas
 

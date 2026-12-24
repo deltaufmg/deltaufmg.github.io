@@ -8,4 +8,9 @@ veiculo: Domínios de Lingu@gem
 volume: "18"
 paginas: e1824
 doi: 10.14393/dlv18a2024-24
+palavras_chave:
+  - { pt: Tecnologias digitais, en: Digital technologies }
+  - { pt: Narrativas, en: Narratives }
+  - { pt: Affordances, en: Affordances }
+  - { pt: Aprendizagem de PLA, en: PAL learning }
 temas: [agencia, tecnologias, educacao-linguistica]

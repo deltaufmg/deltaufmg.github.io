@@ -9,7 +9,7 @@ import { PADRAO, endereco, htmlLang, idiomas, site, textos, type Pagina } from '
 interface Props { idioma: string; pagina?: Pagina; item?: string; titulo?: string; descricao: string }
 const { idioma, pagina, item, titulo, descricao } = Astro.props;
 const t = textos(idioma);
-const nome = `delta – ${t.subtitulo}`;
+const nome = `delta – ${t.subtitulo.toLowerCase()}`;
 const tituloCompleto = titulo ? `${titulo} | delta` : nome;
 const icone = await getImage({ src: logo, width: 64, format: 'png' });
 const imagem = await getImage({ src: logo, width: 630, format: 'png' });

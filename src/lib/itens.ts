@@ -18,7 +18,6 @@ export function itemRecurso(r: Recurso, idioma: string): Item {
   const descricao = traduz(r.data.descricao, idioma);
   return {
     id: r.id,
-    temas: r.data.temas.map((t) => t.id),
     titulo: r.data.titulo,
     lang: r.data.idioma === idioma ? undefined : htmlLang(r.data.idioma),
     href: r.data.url,

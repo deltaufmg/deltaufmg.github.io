@@ -56,6 +56,8 @@ const publicacoes = defineCollection({
     paginas: z.string().optional(),
     doi: z.string().regex(/^10\.\d{4,9}\/\S+$/).optional(),
     url: z.url().optional(),
+    /** Palavras-chave como aparecem no trabalho: [{ pt: agência, en: agency }]. */
+    palavras_chave: z.array(z.record(z.string(), z.string()).refine((p) => Object.keys(p).length > 0)).default([]),
     projetos: z.array(reference('projetos')).default([]),
     temas,
   }),

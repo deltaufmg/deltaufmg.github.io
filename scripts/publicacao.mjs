@@ -12,6 +12,32 @@ const limpa = (t) => t?.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').replace
 const semVazios = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== ''));
 const idioma = (i) => ({ por: 'pt', eng: 'en', spa: 'es' })[i] ?? i?.slice(0, 2);
 
+/**
+ * Reúne palavras-chave em pares por idioma: [{ pt: agência, en: agency }].
+ * Só forma pares quando as listas têm o mesmo tamanho; do contrário, usa a primeira lista, sem adivinhar.
+ */
+export function palavras(entradas) {
+  const listas = {};
+  for (const [i, bruto] of entradas) {
+    for (const p of String(bruto ?? '').split(/[;,]/)) {
+      const palavra = limpa(p)?.replace(/\.$/, '');
+      if (palavra && !listas[i]?.includes(palavra)) (listas[i] ??= []).push(palavra);
+    }
+  }
+  const [primeira, ...outras] = Object.entries(listas);
+  if (!primeira) return undefined;
+  const pares = outras.filter(([, l]) => l.length === primeira[1].length);
+  return primeira[1].map((p, n) => Object.fromEntries([[primeira[0], p], ...pares.map(([i, l]) => [i, l[n]])]));
+}
+
+/** Palavras-chave declaradas na página da publicação, na etiqueta que as revistas usam para o Google Acadêmico. */
+export function palavrasDaPagina(html, padrao = 'pt') {
+  const etiquetas = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([m]) => Object.fromEntries([...m.matchAll(/([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map((a) => [a[1].toLowerCase(), semHtml(a[2] ?? a[3])])));
+  const de = (nome) => etiquetas.filter((e) => e.name?.toLowerCase() === nome && e.content).map((e) => [idioma(e['xml:lang'] ?? e.lang) ?? padrao, e.content]);
+  // Algumas revistas só trazem todos os idiomas na segunda etiqueta; as repetições são descartadas.
+  return palavras([...de('citation_keywords'), ...de('dc.subject')]);
+}
+
 export function limpaDoi(entrada) {
   const doi = entrada.trim().replace(/^(https?:\/\/)?(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').toLowerCase();
   if (!/^10\.\d{4,9}\/\S+$/.test(doi)) throw new Error(`"${entrada}" não é um DOI válido.`);
@@ -43,6 +69,7 @@ export function deDatacite(d) {
     ano: a.publicationYear,
     veiculo: limpa(a.container?.title ?? (typeof a.publisher === 'string' ? a.publisher : a.publisher?.name)),
     doi: a.doi.toLowerCase(),
+    palavras_chave: palavras((a.subjects ?? []).filter((s) => !s.subjectScheme).map((s) => [idioma(s.lang ?? a.language) ?? 'pt', s.subject])),
   });
 }
 
@@ -58,11 +85,13 @@ export function deZenodo(r) {
     ano: Number(m.publication_date?.slice(0, 4)) || undefined,
     veiculo: limpa(m.journal?.title ?? m.imprint?.publisher) ?? 'Zenodo',
     doi: (m.doi ?? r.doi).toLowerCase(),
+    palavras_chave: palavras((m.keywords ?? []).map((k) => [idioma(m.language) ?? 'pt', k])),
   });
 }
 
+const AGENTE = 'Mozilla/5.0 (compatible; importador-de-metadados)';
 async function json(url, tentativa = 1) {
-  const r = await fetch(url, { headers: { accept: 'application/json', 'user-agent': 'Mozilla/5.0 (compatible; importador-de-metadados)' }, signal: AbortSignal.timeout(30000) });
+  const r = await fetch(url, { headers: { accept: 'application/json', 'user-agent': AGENTE }, signal: AbortSignal.timeout(30000) });
   // 429: o serviço pediu para ir mais devagar.
   if (r.status === 429 && tentativa < 5) {
     await new Promise((ok) => setTimeout(ok, 2000 * tentativa));
@@ -80,7 +109,13 @@ export async function buscaDoi(doi) {
     if (registro) return deZenodo(registro);
   }
   const crossref = await json(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
-  if (crossref) return deCrossref(crossref.message);
+  if (crossref) {
+    // O Crossref não traz palavras-chave; elas vêm da página da revista. Se a página não abrir, a ficha segue sem elas.
+    const p = deCrossref(crossref.message);
+    const pagina = await fetch(`https://doi.org/${doi}`, { headers: { accept: 'text/html', 'user-agent': AGENTE }, signal: AbortSignal.timeout(30000) })
+      .then((r) => (r.ok ? r.text() : ''), () => '');
+    return semVazios({ ...p, palavras_chave: palavrasDaPagina(pagina, p.idioma) });
+  }
   const datacite = await json(`https://api.datacite.org/dois/${encodeURIComponent(doi)}`);
   if (datacite) return deDatacite(datacite.data);
   throw new Error(`DOI não encontrado no Crossref nem no DataCite: ${doi}`);

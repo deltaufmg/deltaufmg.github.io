@@ -28,7 +28,7 @@ const periodo = data.inicio && `${data.inicio}–${data.fim ?? ''}`;
     {periodo && <div><dt>{t.ficha.periodo}</dt><dd>{periodo}</dd></div>}
     {data.financiamento && <div><dt>{t.ficha.financiamento}</dt><dd>{data.financiamento}</dd></div>}
     {data.temas.length > 0 && (
-      <div><dt>{t.ficha.temas}</dt>{data.temas.map((r) => { const n = traduz(temas.find((x) => x.id === r.id)!.data.nome, idioma); return <dd><a href={`${endereco(idioma, 'pesquisa')}#tema-${r.id}`} lang={n.lang}>{n.texto}</a></dd>; })}</div>
+      <div><dt>{t.ficha.temas}</dt>{data.temas.map((r) => { const n = traduz(temas.find((x) => x.id === r.id)!.data.nome, idioma); return <dd><a href={`${endereco(idioma, 'laboratorio')}#tema-${r.id}`} lang={n.lang}>{n.texto}</a></dd>; })}</div>
     )}
   </dl>
   {data.url && <p><Externo idioma={idioma} href={data.url} texto={data.url.replace(/^https?:\/\//, '')} /></p>}

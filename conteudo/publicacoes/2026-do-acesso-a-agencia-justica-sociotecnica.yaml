@@ -8,4 +8,10 @@ veiculo: Veredas - Revista de Estudos Linguísticos
 volume: "30"
 numero: "2"
 doi: 10.34019/1982-2243.2026.v30.53099
+palavras_chave:
+  - { pt: Inteligência Artificial Generativa, en: Generative artificial intelligence }
+  - { pt: Educação linguística, en: Language education }
+  - { pt: Design Justice, en: Design Justice }
+  - { pt: Justiça sociotécnica, en: Sociotechnical justice }
+  - { pt: Formação docente, en: Teacher education }
 temas: [ia-educacao, agencia, justica, educacao-linguistica]

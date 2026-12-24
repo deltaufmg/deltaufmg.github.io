@@ -17,10 +17,10 @@ const grupos = [
 ].filter((g) => g.itens.length);
 // A seção já abre com o primeiro tema escolhido, para mostrar como funciona.
 const inicial = visiveis[0];
-const [antes, depois] = t.pesquisa.conexoes_resultado.split('{tema}');
+const [antes, depois] = t.laboratorio.conexoes_resultado.split('{tema}');
 const ligada = (refs: { id: string }[]) => refs.some((r) => r.id === inicial?.id);
 ---
-<p class="medida apoio">{t.pesquisa.conexoes_texto}</p>
+<p class="medida apoio">{t.laboratorio.conexoes_texto}</p>
 <div class="mapa ativo" id="mapa">
   <svg aria-hidden="true">
     <defs>
