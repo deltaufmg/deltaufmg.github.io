@@ -49,7 +49,7 @@ for (const f of [...projetos, ...publicacoes, ...recursos]) {
 const traducao = (arquivo, campo, valor) => {
   for (const i of idiomas) if (valor && !valor[i]) avisos.push(`${arquivo}: falta ${campo} em "${i}"; o site mostra o texto em português.`);
 };
-for (const f of projetos) { traducao(f.arquivo, 'titulo', f.dados.titulo); traducao(f.arquivo, 'resumo', f.dados.resumo); }
+for (const f of projetos) { if (f.dados.titulo?.pt) traducao(f.arquivo, 'titulo', f.dados.titulo); traducao(f.arquivo, 'resumo', f.dados.resumo); }
 for (const f of recursos) traducao(f.arquivo, 'descricao', f.dados.descricao);
 for (const f of pessoas) traducao(f.arquivo, 'bio', f.dados.bio);
 

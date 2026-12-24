@@ -62,6 +62,8 @@ equipe:
     participantes: [Nome Completo, Nome Completo]
 ```
 
+Projeto com título só em outro idioma: preencha apenas esse idioma em `titulo` (por exemplo, `en`), e ele aparece igual em todas as páginas.
+
 A página projetos agrupa as fichas pelo `tipo`. O grupo aparece sozinho quando recebe o primeiro projeto. Projeto não tem página própria: as informações abrem em menu sanfona, e o link direto é `/projetos/#nome-do-arquivo`.
 
 ## Recurso: `conteudo/recursos/nome.yaml`
