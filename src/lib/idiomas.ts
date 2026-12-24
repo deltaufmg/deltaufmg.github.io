@@ -24,6 +24,8 @@ export const site = parse(siteYaml) as {
   email: string;
   endereco: string[];
   licenca: { nome: string; url: string };
+  /** Primeiro ano das publicações mostradas no site. */
+  publicacoes_desde?: number;
   parcerias: { nome: Traduzivel; url: string }[];
 };
 

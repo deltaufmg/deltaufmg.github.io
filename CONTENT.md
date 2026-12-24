@@ -43,6 +43,8 @@ projetos: [tecnologias-e-design]
 
 A busca mensal consulta o ORCID das pessoas (publicações) e a comunidade do delta no Zenodo (recursos) e reúne as sugestões em um pull request. Para não receber de novo a sugestão de um trabalho, inclua o DOI em `conteudo/ignorar.yaml`.
 
+O site mostra só publicações a partir do ano em `publicacoes_desde`, em `conteudo/site.yaml`. As fichas anteriores ficam guardadas em `conteudo/publicacoes/`, fora das páginas, e a busca mensal não sugere trabalhos mais antigos.
+
 ## Projeto: `conteudo/projetos/nome.yaml`
 
 `titulo` e `resumo` (pt e en), `tipo` (pesquisa, ensino, extensao ou ensino-extensao), `coordenacao` e `participantes` (nomes dos arquivos de pessoas), `inicio`, `fim`, `financiamento`, `url`, `temas` e `ordem`.
@@ -53,7 +55,7 @@ A busca mensal consulta o ORCID das pessoas (publicações) e a comunidade do de
 
 ## Temas
 
-Os códigos dos temas estão em `conteudo/temas.yaml`. A seção Explore por tema, em Pesquisa, é gerada a partir do campo `temas` de cada ficha.
+Os códigos dos temas estão em `conteudo/temas.yaml`. A seção Explore por tema, em Pesquisa, é gerada a partir do campo `temas` de cada ficha. O filtro da página Recursos usa o mesmo campo.
 
 ## Textos e idiomas
 
@@ -62,6 +64,7 @@ Os textos das páginas estão em `conteudo/textos/pt.yaml` e `en.yaml`; contato 
 ## Cuidados de redação
 
 - Menu e títulos das páginas em minúsculas, em todos os idiomas ("laboratório", "people"). Nomes de pessoas, siglas e títulos de projetos, publicações e recursos mantêm a própria grafia.
+- Em inglês, a Faculdade de Letras é "Faculty of Letters".
 - "delta" sempre em minúsculas; "sabIA" com esta grafia; "Design Justice" em inglês.
 - Não publicar dado sem fonte. Campo desconhecido fica em branco, e `npm run validar` lista o que falta.
 - Não incluir dados pessoais além dos que a pessoa autorizou.

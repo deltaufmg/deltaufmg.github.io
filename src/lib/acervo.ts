@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { traduz } from './idiomas';
+import { site, traduz } from './idiomas';
 
 export type Pessoa = CollectionEntry<'pessoas'>;
 export type Projeto = CollectionEntry<'projetos'>;
@@ -17,7 +17,7 @@ export const grupos = (['docente', 'pos-graduacao', 'graduacao', 'colaboracao', 
   .map((categoria) => ({ categoria, lista: pessoas.filter((p) => p.data.categoria === categoria) }))
   .filter((g) => g.lista.length);
 export const projetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
-export const publicacoes = (await getCollection('publicacoes')).sort(
+export const publicacoes = (await getCollection('publicacoes', (p) => p.data.ano >= (site.publicacoes_desde ?? 0))).sort(
   (a, b) => b.data.ano - a.data.ano || alfabetica(a.data.titulo, b.data.titulo),
 );
 export const recursos = (await getCollection('recursos')).sort((a, b) => a.data.ordem - b.data.ordem);

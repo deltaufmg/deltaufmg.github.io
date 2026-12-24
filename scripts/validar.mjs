@@ -40,9 +40,10 @@ for (const f of projetos) {
   confere(f, 'participantes', 'pessoas');
 }
 for (const f of [...publicacoes, ...recursos]) confere(f, 'projetos', 'projetos');
+const desde = lerYaml('site.yaml').publicacoes_desde ?? 0;
 for (const f of [...projetos, ...publicacoes, ...recursos]) {
   confere(f, 'temas', 'temas');
-  if (!f.dados.temas?.length) avisos.push(`${f.arquivo}: sem temas, não aparece em Explore por tema.`);
+  if (!(publicacoes.includes(f) && f.dados.ano < desde) && !f.dados.temas?.length) avisos.push(`${f.arquivo}: sem temas, não aparece em Explore por tema.`);
 }
 
 const traducao = (arquivo, campo, valor) => {
@@ -63,7 +64,7 @@ for (const f of pessoas) if (!f.dados.lattes && !f.dados.orcid) avisos.push(`${f
 for (const f of publicacoes) if (!f.dados.doi && !f.dados.url) avisos.push(`${f.arquivo}: sem DOI nem link.`);
 for (const f of projetos) if (!f.dados.coordenacao?.length) avisos.push(`${f.arquivo}: sem coordenação informada.`);
 
-console.log(`${pessoas.length} pessoas, ${projetos.length} projetos, ${publicacoes.length} publicações, ${recursos.length} recursos.`);
+console.log(`${pessoas.length} pessoas, ${projetos.length} projetos, ${publicacoes.filter((p) => p.dados.ano >= desde).length} publicações a partir de ${desde} (${publicacoes.length} fichas), ${recursos.length} recursos.`);
 if (avisos.length) console.log(`\nA completar (${avisos.length}):\n${avisos.map((a) => `  - ${a}`).join('\n')}`);
 if (erros.length) {
   console.error(`\nErros (${erros.length}):\n${erros.map((e) => `  - ${e}`).join('\n')}`);

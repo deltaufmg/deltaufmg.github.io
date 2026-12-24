@@ -9,7 +9,10 @@ licenca:
   nome: CC BY-NC-ND 4.0
   url: https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br
 parcerias:
-  - nome: { pt: Área de Linguagem e Tecnologia da Faculdade de Letras, en: Language and Technology Area at the School of Letters }
+  - nome: { pt: Área de Linguagem e Tecnologia da Faculdade de Letras, en: Language and Technology Area at the Faculty of Letters }
     url: https://sites.google.com/view/lingtec-ufmg
 # Comunidade do delta no Zenodo, de onde vêm os recursos novos.
 zenodo_comunidade: deltaufmg
+# O site mostra só publicações a partir deste ano. As fichas anteriores ficam guardadas, e a busca mensal não as sugere.
+# Ao mudar o ano, ajuste também o texto da página em conteudo/textos/.
+publicacoes_desde: 2024

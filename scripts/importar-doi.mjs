@@ -15,6 +15,7 @@ const existentes = fichas('publicacoes').map((p) => p.dados);
 const conhecidos = new Set(existentes.map((p) => p.doi?.toLowerCase()).filter(Boolean));
 const titulos = new Set(existentes.map((p) => chaveTitulo(p.titulo)));
 const ignorados = new Set((lerYaml('ignorar.yaml').dois ?? []).map((d) => limpaDoi(d)));
+const desde = lerYaml('site.yaml').publicacoes_desde ?? 0;
 const falhas = [];
 const novas = [];
 let entradas = argumentos.filter((a) => !a.startsWith('--'));
@@ -50,6 +51,7 @@ for (const entrada of new Set(entradas)) {
     if (conhecidos.has(doi) || (novidades && ignorados.has(doi))) continue;
     const p = await buscaDoi(doi);
     if (!p.titulo || !p.autores?.length || !p.ano) throw new Error(`metadados incompletos para ${doi}`);
+    if (novidades && p.ano < desde) continue;
     if (titulos.has(chaveTitulo(p.titulo))) { console.log(`Já existe uma ficha com este título: ${p.titulo}`); continue; }
     let nome = nomeFicha(p);
     for (let n = 2; existsSync(path.join(conteudo, 'publicacoes', `${nome}.yaml`)); n++) nome = `${nomeFicha(p)}-${n}`;
