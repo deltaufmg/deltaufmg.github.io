@@ -9,7 +9,7 @@ import { itemProjeto } from '../lib/itens';
 const { idioma } = Astro.props as { idioma: string };
 const t = textos(idioma).pesquisa;
 ---
-<Cena idioma={idioma} receita="pesquisa" semente="Pesquisa" titulo={t.titulo} texto={t.texto} />
+<Cena idioma={idioma} secao="pesquisa" semente="Pesquisa" titulo={t.titulo} texto={t.texto} />
 <Bloco titulo={t.projetos}><Itens idioma={idioma} itens={projetos.map((p) => itemProjeto(p, idioma))} /></Bloco>
 <section class="caixa" id="conexoes"><h2>{t.conexoes}</h2><Conexoes idioma={idioma} /></section>
 <style>section { padding-block: var(--e5); } h2 { margin-bottom: 0.5rem; }</style>

@@ -48,16 +48,19 @@ Largura máxima de 77,5rem. Duas colunas na proporção 4:8 a partir de 860–90
 
 ## Arte
 
-O código está em `src/arte/arte.js`. Há quatro famílias:
+O código está em `src/arte/arte.js`. Cada página principal tem a sua família, sem repetição:
 
-| Família | Desenho | Páginas |
+| Página | Família | Desenho |
 | --- | --- | --- |
-| Redes | Núcleos que se aproximam, se ligam e se soltam | Pessoas |
-| Interseções | Círculos cujo encontro tem cor própria | Laboratório e Publicações |
-| Conexões | Fitas que se cruzam e se refazem | Pesquisas e Recursos |
-| Emergência | Peças soltas que se organizam em flor, anel e onda e se desfazem | Só o Início |
+| Início | Emergência | Peças soltas que se organizam em flor, anel e onda e se desfazem |
+| Laboratório | Interseções | Círculos cujo encontro tem cor própria |
+| Pessoas | Redes | Núcleos que se aproximam, se ligam e se soltam |
+| Pesquisas | Conexões | Fitas que se cruzam e se refazem |
+| Publicações | Camadas | Folhas que deslizam umas sobre as outras e criam outra cor onde se cruzam |
+| Recursos | Encaixes | Peças iguais que formam uma figura, se soltam, giram e se encaixam de outro modo |
 
-- Nas demais páginas, uma das três primeiras famílias, com cores e desenho, sai do título. O mesmo título gera sempre o mesmo desenho, igual em português e inglês.
+- A página de uma pessoa ou de um projeto herda a família da seção. As cores e o desenho saem do título, iguais em português e inglês.
+- Seção nova: enquanto não tiver família própria, o título escolhe uma das cinco famílias das páginas internas, e nada quebra. Para manter uma família por página, crie outra em `arte.js` e registre-a em `receitas`.
 - O desenho inicial é gerado na compilação e aparece sem JavaScript.
 - O fundo é transparente: a arte fica direto sobre a página, clara ou escura. Cor nova precisa aparecer bem nos dois.
 - Cinco paletas na constante `PALETAS`; as páginas principais têm receita própria em `receitas`.

@@ -9,20 +9,22 @@ interface Props {
   texto?: string;
   /** Texto de onde sai o desenho. Nas páginas principais é fixo: mudar o título não muda a arte. Nas fichas, é o título em português. */
   semente: string;
-  /** Página principal, quando houver receita própria em src/arte/arte.js. */
-  receita?: string;
+  /** Seção da página: define a família da arte, em src/arte/arte.js. */
+  secao?: string;
+  /** Página de uma pessoa ou de um projeto: herda a família da seção, com desenho próprio. */
+  ficha?: boolean;
 }
-const { idioma, titulo, lang, texto, semente, receita = '' } = Astro.props;
-const { html } = arte(semente, receita);
+const { idioma, titulo, lang, texto, semente, secao = '', ficha = false } = Astro.props;
+const { html } = arte(semente, secao, ficha);
 const t = textos(idioma).interface;
 ---
-<div class:list={['caixa cena', { capa: receita === 'inicio', ficha: !receita }]}>
+<div class:list={['caixa cena', { capa: secao === 'inicio', ficha: ficha || !secao }]}>
   <div class="texto">
     <slot />
     <h1 lang={lang}>{titulo}</h1>
     {texto && <p>{texto}</p>}
   </div>
-  <div class="arte" data-semente={semente} data-receita={receita}>
+  <div class="arte" data-semente={semente} data-secao={secao} data-ficha={ficha ? '' : undefined}>
     <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <g set:html={html} />
     </svg>
@@ -85,7 +87,7 @@ const t = textos(idioma).interface;
       botao.querySelector('span')!.textContent = (parada ? botao.dataset.mover : botao.dataset.pausar) ?? '';
     };
 
-    arte(area.dataset.semente!, area.dataset.receita).anima(g, (f: (t: number) => void) => { quadro = f; });
+    arte(area.dataset.semente!, area.dataset.secao, 'ficha' in area.dataset).anima(g, (f: (t: number) => void) => { quadro = f; });
     if (quadro) {
       botao.hidden = false;
       rotula();

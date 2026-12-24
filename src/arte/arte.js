@@ -1,5 +1,5 @@
 /**
- * Arte do delta: conexões, interseções, redes e emergência.
+ * Arte do delta: emergência, interseções, redes, conexões, camadas e encaixes.
  *
  * Cada família recebe um título e uma receita opcional e devolve { html, anima }.
  * Nenhuma forma toca a borda da área: todas aparecem inteiras, paradas ou em movimento.
@@ -335,22 +335,128 @@ export function emergencia(titulo, { total = 230 } = {}) {
   return { html, anima };
 }
 
-const familias = { conexoes, intersecoes, redes, emergencia };
-/** Famílias das páginas sem receita própria; emergencia fica reservada ao Início. */
-const automaticas = ['conexoes', 'intersecoes', 'redes'];
+/** 5. Camadas: folhas que deslizam umas sobre as outras; onde duas se cruzam, surge outra cor, e onde três, mais uma. */
+export function camadas(titulo, k = {}) {
+  const r = sorteio('c' + titulo);
+  const p = escolhePaleta(r, k);
+  const total = k.folhas || 6 + Math.floor(r() * 3);
+  const TOMBO = 0.2; // inclinação máxima, em radianos
+  const folhas = Array.from({ length: total }, (_, i) => {
+    const w = 120 + r() * 90;
+    const h = Math.min(ALTURA - 8 - w * Math.sin(TOMBO), 330 + r() * 290);
+    // Limites do centro para que a folha caiba inteira em qualquer inclinação e posição.
+    const mx = (w + h * Math.sin(TOMBO)) / 2 + 4;
+    const my = (h + w * Math.sin(TOMBO)) / 2 + 4;
+    const x = mx + ((i + 0.5) / total) * (LARGURA - 2 * mx);
+    const y = my + r() * (ALTURA - 2 * my);
+    return { w, h, x, y, vai: Math.min(95, x - mx, LARGURA - mx - x), cor: p[i % 3], f: r() * 6.28, f2: r() * 6.28, v: 3600 + r() * 1800 };
+  });
+  const cantos = (o, z) => {
+    const a = TOMBO * Math.sin(z / (o.v * 1.3) + o.f2);
+    const x = o.x + o.vai * Math.sin(z / o.v + o.f);
+    const c = Math.cos(a);
+    const e = Math.sin(a);
+    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + (u * o.w * c - v * o.h * e) / 2, o.y + (u * o.w * e + v * o.h * c) / 2]);
+  };
+  /** Parte comum a dois polígonos convexos. */
+  function comum(a, b) {
+    let saida = a;
+    for (let i = 0; i < b.length && saida.length; i++) {
+      const [x1, y1] = b[i];
+      const [x2, y2] = b[(i + 1) % b.length];
+      const lado = ([x, y]) => (x2 - x1) * (y - y1) - (y2 - y1) * (x - x1);
+      saida = saida.flatMap((q, n) => {
+        const o = saida[(n + 1) % saida.length];
+        const m = lado(q);
+        const l = lado(o);
+        const corte = m < 0 !== l < 0 ? [[q[0] + ((o[0] - q[0]) * m) / (m - l), q[1] + ((o[1] - q[1]) * m) / (m - l)]] : [];
+        return m >= 0 ? [q, ...corte] : corte;
+      });
+    }
+    return saida;
+  }
+  const traca = (q) => (q.length > 2 ? `M${q.map((c) => c.map(n1).join(' ')).join('L')}Z` : '');
+  function quadro(z) {
+    const formas = folhas.map((o) => cantos(o, z));
+    const duplas = [];
+    formas.forEach((a, i) => formas.forEach((b, j) => { if (j > i) { const q = comum(a, b); if (q.length > 2) duplas.push([j, q]); } }));
+    const triplas = duplas.flatMap(([j, q]) => formas.slice(j + 1).map((c) => comum(q, c)));
+    return [...formas.map(traca), duplas.map(([, q]) => traca(q)).join(''), triplas.map(traca).join('')];
+  }
+  const cores = [...folhas.map((o) => o.cor), p[3], k.tripla || p[2]];
+  const html = quadro(0).map((d, i) => `<path fill="${cores[i]}" d="${d}"/>`).join('');
+  const anima = (g, laco) => {
+    const nos = [...g.children];
+    laco((z) => quadro(z).forEach((d, i) => nos[i].setAttribute('d', d)));
+  };
+  return { html, anima };
+}
 
-/** Família e receita aprovadas para as páginas principais. */
+/** 6. Encaixes: quatro peças iguais formam uma figura, se soltam, giram e se encaixam de outro modo. */
+export function encaixes(titulo, k = {}) {
+  const r = sorteio('e' + titulo);
+  const p = escolhePaleta(r, k);
+  // Peças num quadrado de lado 2, com o centro na origem.
+  const PECAS = {
+    quarto: 'M-1 1V-1A2 2 0 0 1 1 1Z',
+    folha: 'M-1 1V0A1 1 0 0 1 0 -1H1V0A1 1 0 0 1 0 1Z',
+    triangulo: 'M-1 1V-1L1 1Z',
+    arco: 'M-1 1V-1A2 2 0 0 1 1 1H0A1 1 0 0 0 -1 0Z',
+  };
+  const nomes = Object.keys(PECAS);
+  // Centro das seis figuras; m é o meio lado de cada peça.
+  const m = 61;
+  const figuras = [176, 464].flatMap((y) => [196, 480, 764].map((x) => [x, y]));
+  const inicio = Math.floor(r() * nomes.length);
+  const CICLO = 7200;
+  const pecas = figuras.flatMap(([x, y], n) => {
+    const d = PECAS[nomes[(inicio + n) % nomes.length]];
+    const troca = r() > 0.5 ? 1 : 0;
+    const modo = Math.floor(r() * 4);
+    return [0, 1, 2, 3].map((q) => ({ x, y, d, q, modo, atraso: (n * CICLO) / figuras.length + 400, cor: p[(n + (q & 1 ? 1 + troca : 0)) % (n % 2 ? 4 : 3)] }));
+  });
+  const suave = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u ** 3 * (u * (u * 6 - 15) + 10));
+  function posicao(o, z) {
+    const t = z - o.atraso;
+    const vez = Math.max(0, Math.floor(t / CICLO));
+    const u = t < 0 ? 0 : (t % CICLO) / 3000;
+    // Solta-se em um terço do tempo, gira solta e volta a se encaixar.
+    const solta = suave(u * 3) * (1 - suave(u * 3 - 2));
+    const giro = o.modo + vez + suave(u * 2 - 0.5);
+    // Quadrantes em ordem horária.
+    const sx = [1, 1, -1, -1][o.q];
+    const sy = [-1, 1, 1, -1][o.q];
+    const longe = m * (1 + 0.3 * solta);
+    const angulo = o.q * 90 + 90 * giro;
+    return `translate(${n1(o.x + sx * longe)} ${n1(o.y + sy * longe)}) rotate(${n1(angulo % 360)}) scale(${(m * (1 - 0.26 * solta)).toFixed(2)})`;
+  }
+  const html = pecas.map((o) => `<path fill="${o.cor}" d="${o.d}" transform="${posicao(o, 0)}"/>`).join('');
+  const anima = (g, laco) => {
+    const nos = [...g.children];
+    laco((z) => pecas.forEach((o, i) => nos[i].setAttribute('transform', posicao(o, z))));
+  };
+  return { html, anima };
+}
+
+const familias = { conexoes, intersecoes, redes, emergencia, camadas, encaixes };
+
+/** Cada página principal tem a sua família, sem repetição. */
 const receitas = {
   inicio: ['emergencia', {}],
   laboratorio: ['intersecoes', { paleta: 1, lado: 128, diagonal: true, cheios: 0.9 }],
   pessoas: ['redes', { paleta: 4, nucleos: 21 }],
   pesquisa: ['conexoes', { paleta: 2, lado: 137.2, cruzamentos: 0.6 }],
-  publicacoes: ['intersecoes', { paleta: 3, lado: 240, diagonal: true, cheios: 0.8 }],
-  recursos: ['conexoes', { paleta: 4, lado: 120, cruzamentos: 0.4 }],
+  publicacoes: ['camadas', { paleta: 3 }],
+  recursos: ['encaixes', { paleta: 4 }],
 };
+/** Página sem família definida: o título escolhe uma destas. */
+const automaticas = ['conexoes', 'intersecoes', 'redes', 'camadas', 'encaixes'];
 
-/** Nas demais páginas, família, cores e desenho saem do próprio título. */
-export function arte(titulo, pagina = '') {
-  const [familia, receita] = receitas[pagina] ?? [automaticas[[...titulo].length % 3], {}];
-  return familias[familia](titulo, receita);
+/**
+ * A página principal usa a receita da sua seção. Numa ficha (de pessoa ou de projeto), a família é a da seção,
+ * e as cores e o desenho saem do título.
+ */
+export function arte(titulo, secao = '', ficha = false) {
+  const [familia, receita] = receitas[secao] ?? [automaticas[[...titulo].length % automaticas.length], {}];
+  return familias[familia](titulo, ficha ? {} : receita);
 }

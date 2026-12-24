@@ -15,7 +15,7 @@ const ligacoes = (p: Pessoa) => {
     .map((k) => ({ href: `${endereco(idioma, 'pessoas', p.id)}#${k}`, texto: `${d[k].length} ${t.contagem[k][d[k].length === 1 ? 0 : 1]}` }));
 };
 ---
-<Cena idioma={idioma} receita="pessoas" semente="Pessoas" titulo={t.pessoas.titulo} texto={t.pessoas.texto} />
+<Cena idioma={idioma} secao="pessoas" semente="Pessoas" titulo={t.pessoas.titulo} texto={t.pessoas.texto} />
 {grupos.map(({ categoria, lista }) => (
   <Bloco titulo={t.categorias[categoria]} id={categoria}>
     <ul class="pessoas">
