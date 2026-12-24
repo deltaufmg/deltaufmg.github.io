@@ -1,0 +1,80 @@
+---
+/** Um projeto em menu sanfona: o título abre as informações na própria página. O endereço é /projetos/#nome-do-arquivo. */
+import Externo from './Externo.astro';
+import Itens from './Itens.astro';
+import Publicacoes from './Publicacoes.astro';
+import { doProjeto, pessoas, temPagina, temas, type Projeto } from '../lib/acervo';
+import { endereco, textos, traduz } from '../lib/idiomas';
+import { itemRecurso } from '../lib/itens';
+interface Props { idioma: string; projeto: Projeto }
+const { idioma, projeto } = Astro.props;
+const { data } = projeto;
+const t = textos(idioma);
+const titulo = traduz(data.titulo, idioma);
+const resumo = traduz(data.resumo, idioma);
+const ligados = doProjeto(projeto);
+const gente = (refs: { id: string }[]) => refs.map((r) => pessoas.find((p) => p.id === r.id)!);
+const equipes = [[t.ficha.coordenacao, gente(data.coordenacao)], [t.ficha.cocoordenacao, gente(data.cocoordenacao)], [t.ficha.participantes, gente(data.participantes)]] as const;
+const periodo = data.inicio && `${data.inicio}–${data.fim ?? ''}`;
+---
+<details id={projeto.id} class="projeto">
+  <summary>
+    <h3 lang={titulo.lang}>{titulo.texto}</h3>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h16" /><path class="haste" d="M12 4v16" /></svg>
+  </summary>
+  <div class="corpo">
+    <p class="resumo" lang={resumo.lang}>{resumo.texto}</p>
+    <dl>
+      {equipes.filter(([, l]) => l.length).map(([nome, l]) => (
+        <div><dt>{nome}</dt>{l.map((p) => <dd>{temPagina(p) ? <a href={endereco(idioma, 'pessoas', p.id)}>{p.data.nome}</a> : p.data.nome}</dd>)}</div>
+      ))}
+      {periodo && <div><dt>{t.ficha.periodo}</dt><dd>{periodo}</dd></div>}
+      {data.registro && <div><dt>{t.ficha.registro}</dt><dd>{data.registro}</dd></div>}
+      {data.financiamento && <div><dt>{t.ficha.financiamento}</dt><dd>{data.financiamento}</dd></div>}
+      {data.temas.length > 0 && (
+        <div><dt>{t.ficha.temas}</dt>{data.temas.map((r) => { const n = traduz(temas.find((x) => x.id === r.id)!.data.nome, idioma); return <dd><a href={`${endereco(idioma, 'laboratorio')}#tema-${r.id}`} lang={n.lang}>{n.texto}</a></dd>; })}</div>
+      )}
+    </dl>
+    {data.url && <p class="site"><Externo idioma={idioma} href={data.url} texto={data.url.replace(/^https?:\/\/|\/$/g, '')} /></p>}
+    {ligados.publicacoes.length > 0 && <section><h4>{t.ficha.publicacoes}</h4><Publicacoes idioma={idioma} itens={ligados.publicacoes} comAno /></section>}
+    {ligados.recursos.length > 0 && <section><h4>{t.ficha.recursos}</h4><Itens compacta idioma={idioma} itens={ligados.recursos.map((r) => ({ ...itemRecurso(r, idioma), id: undefined }))} /></section>}
+  </div>
+</details>
+<style>
+  details { border-top: 1px solid var(--linha); scroll-margin-top: var(--e3); }
+  details:first-child { border-top: 0; }
+  summary { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; padding-block: 1.4rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details:first-child summary { padding-top: 0; }
+  h3 { font-weight: 300; font-size: var(--t-destaque); line-height: 1.14; letter-spacing: -0.03em; text-decoration: underline transparent 1px; text-underline-offset: 0.2em; transition: text-decoration-color var(--rapido); }
+  summary:hover h3 { text-decoration-color: var(--acento); }
+  svg { flex: none; margin-top: 0.35rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .haste { transform-origin: center; transition: transform var(--rapido); }
+  [open] .haste { transform: scaleY(0); }
+  .corpo { padding-block: 0.4rem var(--e4); }
+  .resumo { font-size: clamp(1.125rem, 1.4vw, 1.25rem); max-width: 36em; }
+  dl { display: grid; gap: 1.5rem 2.5rem; margin-top: var(--e3); }
+  @media (min-width: 700px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  dt, h4 { font-weight: 500; margin: 0 0 0.25rem; }
+  dd { padding-block: 0.2rem; }
+  .site { margin-top: 1.5rem; }
+  section { margin-top: var(--e3); }
+  h4 { margin-bottom: 0.8rem; font-size: inherit; }
+</style>
+
+<script>
+  /** Abre o projeto indicado no endereço e mantém no endereço o projeto aberto, para que o link possa ser copiado. */
+  const projetos = [...document.querySelectorAll<HTMLDetailsElement>('.projeto')];
+  const abre = () => {
+    const alvo = projetos.find((p) => p.id === decodeURIComponent(location.hash.slice(1)));
+    if (!alvo) return;
+    alvo.open = true;
+    alvo.scrollIntoView({ block: 'start' });
+  };
+  projetos.forEach((p) => p.addEventListener('toggle', () => {
+    if (p.open) history.replaceState(null, '', `#${p.id}`);
+    else if (location.hash === `#${p.id}`) history.replaceState(null, '', location.pathname + location.search);
+  }));
+  addEventListener('hashchange', abre);
+  abre();
+</script>

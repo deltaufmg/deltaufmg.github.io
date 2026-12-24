@@ -19,11 +19,11 @@ const servidor = createServer(async (q, r) => {
 await new Promise((ok) => servidor.listen(0, ok));
 const origem = `http://localhost:${servidor.address().port}${base}`;
 
-// Uma página de cada tipo, em cada idioma.
+// Uma página de cada tipo, em cada idioma; a de projetos também com um item aberto.
 const projeto = fichas('projetos')[0].id;
-const candidatas = ['/', '/laboratorio/', '/projetos/', '/publicacoes/', '/recursos/', `/projetos/${projeto}/`, '/pessoas/', '/pessoas/ronaldo-correa-gomes-junior/',
-  '/en/', '/en/laboratory/', '/en/people/', '/en/projects/', '/en/publications/', '/en/resources/', `/en/projects/${projeto}/`, '/404.html'];
-const paginas = candidatas.filter((p) => existsSync(path.join(dist, p, p.endsWith('/') ? 'index.html' : '')));
+const candidatas = ['/', '/laboratorio/', '/projetos/', '/publicacoes/', '/recursos/', `/projetos/#${projeto}`, '/pessoas/', '/pessoas/ronaldo-correa-gomes-junior/',
+  '/en/', '/en/laboratory/', '/en/people/', '/en/projects/', '/en/publications/', '/en/resources/', `/en/projects/#${projeto}`, '/404.html'];
+const paginas = candidatas.filter((p) => { const c = p.split('#')[0]; return existsSync(path.join(dist, c, c.endsWith('/') ? 'index.html' : '')); });
 
 const navegador = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 const falhas = [];
@@ -32,8 +32,10 @@ await Promise.all(['light', 'dark'].flatMap((tema) => [1280, 360].map(async (lar
   const aba = await contexto.newPage();
   aba.on('pageerror', (e) => falhas.push(`${aba.url()}: erro de script: ${e.message}`));
   for (const p of paginas) {
+    await aba.goto('about:blank');
     await aba.goto(origem + p);
     await aba.evaluate(() => document.fonts.ready);
+    if (p.includes('#') && !(await aba.locator('details[open]').count())) falhas.push(`${p}: o projeto não abriu pelo endereço`);
     const sobra = await aba.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (sobra > 0) falhas.push(`${p} (${tema}, ${largura}px): conteúdo ${sobra}px mais largo que a tela`);
     const { violations } = await new AxeBuilder({ page: aba }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();

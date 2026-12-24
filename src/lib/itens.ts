@@ -1,6 +1,6 @@
 import type { Item } from '../components/Itens.astro';
 import type { Projeto, Recurso } from './acervo';
-import { endereco, htmlLang, textos, traduz } from './idiomas';
+import { enderecoProjeto, htmlLang, textos, traduz } from './idiomas';
 
 export function itemProjeto(p: Projeto, idioma: string, comTexto = false): Item {
   const titulo = traduz(p.data.titulo, idioma);
@@ -8,7 +8,7 @@ export function itemProjeto(p: Projeto, idioma: string, comTexto = false): Item 
   return {
     titulo: titulo.texto,
     lang: titulo.lang,
-    href: endereco(idioma, 'projetos', p.id),
+    href: enderecoProjeto(idioma, p.id),
     tipo: textos(idioma).tipos[p.data.tipo],
     ...(comTexto && { texto: resumo.texto, textoLang: resumo.lang }),
   };

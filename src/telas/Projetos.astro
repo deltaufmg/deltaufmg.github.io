@@ -1,11 +1,10 @@
 ---
-/** Projetos agrupados por tipo. Grupo sem projeto não aparece. */
+/** Projetos agrupados por tipo, cada um em menu sanfona. Grupo sem projeto não aparece. */
 import Cena from '../components/Cena.astro';
 import Bloco from '../components/Bloco.astro';
-import Itens from '../components/Itens.astro';
+import Projeto from '../components/Projeto.astro';
 import { projetos } from '../lib/acervo';
 import { textos } from '../lib/idiomas';
-import { itemProjeto } from '../lib/itens';
 const { idioma } = Astro.props as { idioma: string };
 const t = textos(idioma);
 const grupos = (['pesquisa', 'extensao', 'internacionalizacao', 'ensino', 'ensino-extensao'] as const)
@@ -14,5 +13,5 @@ const grupos = (['pesquisa', 'extensao', 'internacionalizacao', 'ensino', 'ensin
 ---
 <Cena idioma={idioma} secao="projetos" semente="Pesquisa" titulo={t.projetos.titulo} texto={t.projetos.texto} />
 {grupos.map((g) => (
-  <Bloco titulo={t.tipos[g.tipo]} id={g.tipo}><Itens idioma={idioma} itens={g.itens.map((p) => ({ ...itemProjeto(p, idioma), tipo: undefined }))} /></Bloco>
+  <Bloco titulo={t.tipos[g.tipo]} id={g.tipo}>{g.itens.map((p) => <Projeto idioma={idioma} projeto={p} />)}</Bloco>
 ))}

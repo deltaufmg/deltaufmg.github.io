@@ -58,7 +58,7 @@ O código está em `src/arte/arte.js`. Cada página principal tem a sua família
 | Publicações | Camadas | Folhas que deslizam umas sobre as outras e criam outra cor onde se cruzam |
 | Recursos | Encaixes | Peças iguais que formam uma figura, se soltam, giram e se encaixam de outro modo |
 
-- A página de uma pessoa ou de um projeto herda a família da seção. As cores e o desenho saem do título, iguais em português e inglês.
+- A página de uma pessoa herda a família da seção. As cores e o desenho saem do título, iguais em português e inglês.
 - Seção nova: enquanto não tiver família própria, o título escolhe uma das cinco famílias das páginas internas, e nada quebra. Para manter uma família por página, crie outra em `arte.js` e registre-a em `receitas`.
 - O desenho inicial é gerado na compilação e aparece sem JavaScript.
 - O fundo é transparente: a arte fica direto sobre a página, clara ou escura. Cor nova precisa aparecer bem nos dois.

@@ -11,7 +11,7 @@ interface Props {
   semente: string;
   /** Seção da página: define a família da arte, em src/arte/arte.js. */
   secao?: string;
-  /** Página de uma pessoa ou de um projeto: herda a família da seção, com desenho próprio. */
+  /** Página de uma pessoa: herda a família da seção, com desenho próprio. */
   ficha?: boolean;
 }
 const { idioma, titulo, lang, texto, semente, secao = '', ficha = false } = Astro.props;
