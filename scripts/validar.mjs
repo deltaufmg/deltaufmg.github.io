@@ -63,7 +63,7 @@ for (const i of idiomas) {
 for (const f of pessoas) if (!f.dados.lattes && !f.dados.orcid) avisos.push(`${f.arquivo}: sem Lattes nem ORCID.`);
 for (const f of publicacoes) if (!f.dados.doi && !f.dados.url) avisos.push(`${f.arquivo}: sem DOI nem link.`);
 for (const f of publicacoes) if (f.dados.ano >= desde && !f.dados.palavras_chave?.length) avisos.push(`${f.arquivo}: sem palavras-chave.`);
-for (const f of projetos) if (!f.dados.coordenacao?.length) avisos.push(`${f.arquivo}: sem coordenação informada.`);
+for (const f of projetos) if (!f.dados.coordenacao?.length && !f.dados.equipe?.some((e) => e.coordenacao?.length)) avisos.push(`${f.arquivo}: sem coordenação informada.`);
 
 console.log(`${pessoas.length} pessoas, ${projetos.length} projetos, ${publicacoes.filter((p) => p.dados.ano >= desde).length} publicações a partir de ${desde} (${publicacoes.length} fichas), ${recursos.length} recursos.`);
 if (avisos.length) console.log(`\nA completar (${avisos.length}):\n${avisos.map((a) => `  - ${a}`).join('\n')}`);

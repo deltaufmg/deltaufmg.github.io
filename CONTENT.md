@@ -53,6 +53,15 @@ O site mostra só publicações a partir do ano em `publicacoes_desde`, em `cont
 
 `titulo` e `resumo` (pt e en), `tipo` (pesquisa, extensao, internacionalizacao, ensino ou ensino-extensao), `coordenacao` (uma ou mais pessoas, incluída a cocoordenação) e `participantes` (nomes dos arquivos de pessoas), `registro` (por exemplo, SIEX/UFMG e o número), `inicio`, `fim`, `financiamento`, `url`, `temas` e `ordem`.
 
+Em projeto com outras instituições, use `equipe` no lugar de `coordenacao` e `participantes`. Os nomes são escritos por extenso, e quem está em `conteudo/pessoas/` ganha link sozinho:
+
+```yaml
+equipe:
+  - instituicao: University of Leeds
+    coordenacao: [Nome Completo]
+    participantes: [Nome Completo, Nome Completo]
+```
+
 A página projetos agrupa as fichas pelo `tipo`. O grupo aparece sozinho quando recebe o primeiro projeto. Projeto não tem página própria: as informações abrem em menu sanfona, e o link direto é `/projetos/#nome-do-arquivo`.
 
 ## Recurso: `conteudo/recursos/nome.yaml`

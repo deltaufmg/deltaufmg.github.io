@@ -3,7 +3,7 @@
 import Externo from './Externo.astro';
 import Itens from './Itens.astro';
 import Publicacoes from './Publicacoes.astro';
-import { doProjeto, pessoas, temPagina, temas, type Projeto } from '../lib/acervo';
+import { doProjeto, pessoaPorNome, pessoas, temPagina, temas, type Projeto } from '../lib/acervo';
 import { endereco, textos, traduz } from '../lib/idiomas';
 import { itemRecurso } from '../lib/itens';
 interface Props { idioma: string; projeto: Projeto }
@@ -13,8 +13,13 @@ const t = textos(idioma);
 const titulo = traduz(data.titulo, idioma);
 const resumo = traduz(data.resumo, idioma);
 const ligados = doProjeto(projeto);
-const gente = (refs: { id: string }[]) => refs.map((r) => pessoas.find((p) => p.id === r.id)!);
-const equipes = [[t.ficha.coordenacao, gente(data.coordenacao)], [t.ficha.participantes, gente(data.participantes)]] as const;
+const gente = (refs: { id: string }[]) => refs.map((r) => ({ nome: pessoas.find((p) => p.id === r.id)!.data.nome, instituicao: '' }));
+const nomes = (lista: string[], instituicao = '') => lista.map((nome) => ({ nome, instituicao }));
+const equipes = [
+  { titulo: t.ficha.coordenacao, lista: [...gente(data.coordenacao), ...data.equipe.flatMap((e) => nomes(e.coordenacao, e.instituicao))] },
+  { titulo: t.ficha.participantes, lista: gente(data.participantes) },
+  ...data.equipe.map((e) => ({ titulo: e.instituicao, lista: nomes(e.participantes) })),
+].filter((e) => e.lista.length);
 const periodo = data.inicio && `${data.inicio}–${data.fim ?? ''}`;
 ---
 <details id={projeto.id} class="projeto">
@@ -25,8 +30,11 @@ const periodo = data.inicio && `${data.inicio}–${data.fim ?? ''}`;
   <div class="corpo">
     <p class="resumo" lang={resumo.lang}>{resumo.texto}</p>
     <dl>
-      {equipes.filter(([, l]) => l.length).map(([nome, l]) => (
-        <div><dt>{nome}</dt>{l.map((p) => <dd>{temPagina(p) ? <a href={endereco(idioma, 'pessoas', p.id)}>{p.data.nome}</a> : p.data.nome}</dd>)}</div>
+      {equipes.map(({ titulo, lista }) => (
+        <div><dt>{titulo}</dt>{lista.map(({ nome, instituicao }) => {
+          const p = pessoaPorNome(nome);
+          return <dd>{p && temPagina(p) ? <a href={endereco(idioma, 'pessoas', p.id)}>{p.data.nome}</a> : nome}{instituicao && ` (${instituicao})`}</dd>;
+        })}</div>
       ))}
       {periodo && <div><dt>{t.ficha.periodo}</dt><dd>{periodo}</dd></div>}
       {data.registro && <div><dt>{t.ficha.registro}</dt><dd>{data.registro}</dd></div>}

@@ -32,6 +32,12 @@ const projetos = defineCollection({
     resumo: texto,
     coordenacao: z.array(reference('pessoas')).default([]),
     participantes: z.array(reference('pessoas')).default([]),
+    /** Projeto com outras instituições: nomes por instituição. Quem está em pessoas ganha link pelo nome. */
+    equipe: z.array(z.object({
+      instituicao: z.string(),
+      coordenacao: z.array(z.string()).default([]),
+      participantes: z.array(z.string()).default([]),
+    })).default([]),
     /** Registro institucional, como SIEX/UFMG e o número. */
     registro: z.string().optional(),
     inicio: z.number().int().optional(),

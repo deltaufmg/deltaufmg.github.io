@@ -1,0 +1,25 @@
+titulo:
+  pt: "Lingua Connect: IA e Aprendizagem Colaborativa de Línguas para os ODS e a Equidade do Conhecimento"
+  en: "Lingua Connect: AI and Collaborative Language Learning for SDGs and Knowledge Equity"
+tipo: internacionalizacao
+equipe:
+  - instituicao: University of Leeds
+    coordenacao: [Antonio Martinez-Arboleda]
+    participantes: [Sofia Martinho, Richard de Blacquiere-Clarkson]
+  - instituicao: Tecnológico de Monterrey
+    participantes: [Leonardo Glasserman, Jhonattan Miranda]
+  - instituicao: UFMG
+    participantes:
+      - Ronaldo Corrêa Gomes Junior
+      - Luciana de Oliveira Silva
+      - Junia de Carvalho Fidelis Braga
+      - Leonardo Neves Correa
+      - Anelise Scotti Scherer
+      - Isadora Teixeira Moraes
+inicio: 2024
+fim: 2025
+resumo:
+  pt: Reuniu estudantes do Reino Unido, do Brasil e do México por meio de estratégias inovadoras de aprendizagem de línguas, com propósito social, e de experiências educacionais colaborativas. O projeto organizou e ofereceu sessões on-line de aprendizagem colaborativa e utilizou um chatbot de IA para apoiar a aprendizagem de línguas em contexto (CLIC), além de desenvolver o pensamento crítico e complexo no âmbito da economia social e da sustentabilidade. Bots de IA já existentes foram adaptados para integrar uma base de conhecimento aberta, colaborativa e orientada pela ética, sustentável e conduzida pela comunidade. Os estudantes produziram Recursos Educacionais Abertos (REA) voltados a iniciativas alinhadas aos Objetivos de Desenvolvimento Sustentável (ODS), à equidade do conhecimento e aos princípios da Pedagogia Crítica.
+  en: This project brought together students from the UK, Brazil and Mexico through socially purposeful, innovative language learning strategies and collaborative educational experiences. It organised and delivered online collaborative learning sessions and used an AI chatbot to help students learn languages in context (CLIC), while developing critical and complex thinking skills within the context of social economy and sustainability. Existing AI bots were adapted to integrate a collaborative, ethics-driven open knowledge base that is sustainable and community-driven. Students generated Open Educational Resources (OER) focused on initiatives aligned with the Sustainable Development Goals (SDGs), Knowledge Equity and the principles of Critical Pedagogy.
+temas: [internacionalizacao, educacao-linguistica, ia-educacao, rea]
+ordem: 3
