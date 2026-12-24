@@ -60,7 +60,7 @@ livro: 2024-nome-do-livro
 paginas: "213-238"
 ```
 
-Capítulo em livro de outras pessoas não usa `livro`: o título do livro vai em `veiculo`, com `organizadores`, `editora`, `local` e `paginas`.
+Capítulo em livro de outras pessoas não usa `livro`: o título do livro vai em `veiculo`, com `organizadores`, `livro_url` (página do livro na editora), `editora`, `local` e `paginas`.
 
 As palavras-chave vêm da página da revista, quando ela as informa. Elas ficam guardadas na ficha e ainda não aparecem no site. O que a revista não informar fica em branco; nunca invente palavras-chave.
 

@@ -65,6 +65,8 @@ const publicacoes = defineCollection({
     livro: reference('publicacoes').optional(),
     /** Capítulo de livro sem ficha: quem organizou o livro. */
     organizadores: z.array(z.string()).default([]),
+    /** Capítulo de livro sem ficha: página do livro na editora. */
+    livro_url: z.url().optional(),
     editora: z.string().optional(),
     local: z.string().optional(),
     isbn: z.string().optional(),
