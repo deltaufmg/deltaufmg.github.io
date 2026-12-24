@@ -22,6 +22,7 @@ const dados = {
   url: absoluto(endereco(idioma, 'inicio')),
   logo: absoluto(imagem.src),
   email: site.email,
+  sameAs: site.redes?.map((r) => r.url),
   parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Universidade Federal de Minas Gerais' },
 };
 ---

@@ -1,6 +1,12 @@
 # Dados gerais do site. Textos das páginas ficam em conteudo/textos/.
 nome: delta
 email: gpdeltaufmg@gmail.com
+# Aparecem no rodapé, ao lado do e-mail, nesta ordem.
+redes:
+  - nome: Instagram
+    url: https://www.instagram.com/delta.ufmg/
+  - nome: Zenodo
+    url: https://zenodo.org/communities/deltaufmg/
 endereco:
   - Faculdade de Letras da UFMG, sala 3004
   - Av. Pres. Antônio Carlos, 6627, Pampulha

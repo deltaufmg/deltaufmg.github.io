@@ -59,7 +59,7 @@ Os códigos dos temas estão em `conteudo/temas.yaml`. A seção Explore por tem
 
 ## Textos e idiomas
 
-Os textos das páginas estão em `conteudo/textos/pt.yaml` e `en.yaml`; contato e licença, em `conteudo/site.yaml`. Sem tradução, o site mostra o português e identifica o idioma para leitores de tela. Um idioma novo exige um arquivo a mais em `conteudo/textos/`.
+Os textos das páginas estão em `conteudo/textos/pt.yaml` e `en.yaml`; contato, redes do rodapé e licença, em `conteudo/site.yaml`. Sem tradução, o site mostra o português e identifica o idioma para leitores de tela. Um idioma novo exige um arquivo a mais em `conteudo/textos/`.
 
 ## Cuidados de redação
 
