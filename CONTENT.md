@@ -43,6 +43,25 @@ temas: [formacao]
 projetos: [tecnologias-e-design]
 ```
 
+Livro organizado e seus capítulos: uma ficha para o livro e uma para cada capítulo assinado por alguém do delta. O campo `livro` do capítulo põe o capítulo abaixo do livro.
+
+```yaml
+# 2024-nome-do-livro.yaml
+tipo: organizacao   # em `autores`, quem organizou
+editora: Nome da editora
+local: Cidade
+isbn: 978-...
+url: página do livro na editora
+texto_integral: link para ler, se houver acesso aberto
+
+# 2024-nome-do-capitulo.yaml
+tipo: capitulo
+livro: 2024-nome-do-livro
+paginas: "213-238"
+```
+
+Capítulo em livro de outras pessoas não usa `livro`: o título do livro vai em `veiculo`, com `organizadores`, `editora`, `local` e `paginas`.
+
 As palavras-chave vêm da página da revista, quando ela as informa. Elas ficam guardadas na ficha e ainda não aparecem no site. O que a revista não informar fica em branco; nunca invente palavras-chave.
 
 A busca mensal consulta o ORCID das pessoas (publicações) e a comunidade do delta no Zenodo (recursos) e reúne as sugestões em um pull request. Para não receber de novo a sugestão de um trabalho, inclua o DOI em `conteudo/ignorar.yaml`.

@@ -20,6 +20,8 @@ export const projetos = (await getCollection('projetos')).sort((a, b) => a.data.
 export const publicacoes = (await getCollection('publicacoes', (p) => p.data.ano >= (site.publicacoes_desde ?? 0))).sort(
   (a, b) => b.data.ano - a.data.ano || alfabetica(a.data.titulo, b.data.titulo),
 );
+/** Livro de um capítulo, quando o livro também tem ficha. */
+export const livroDe = (d: Publicacao['data']) => publicacoes.find((p) => p.id === d.livro?.id);
 export const recursos = (await getCollection('recursos')).sort((a, b) => a.data.ordem - b.data.ordem);
 export const temas = await getCollection('temas');
 

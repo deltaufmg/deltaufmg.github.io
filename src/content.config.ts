@@ -59,7 +59,17 @@ const publicacoes = defineCollection({
     idioma: z.string().default('pt'),
     autores: z.array(z.string()).min(1),
     ano: z.number().int(),
+    /** Revista, anais ou, em capítulo avulso, título do livro. */
     veiculo: z.string().optional(),
+    /** Capítulo de livro que também tem ficha: nome do arquivo do livro. */
+    livro: reference('publicacoes').optional(),
+    /** Capítulo de livro sem ficha: quem organizou o livro. */
+    organizadores: z.array(z.string()).default([]),
+    editora: z.string().optional(),
+    local: z.string().optional(),
+    isbn: z.string().optional(),
+    /** Link para ler a obra completa, em acesso aberto. */
+    texto_integral: z.url().optional(),
     volume: z.string().optional(),
     numero: z.string().optional(),
     paginas: z.string().optional(),

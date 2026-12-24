@@ -1,26 +1,44 @@
 ---
+/** Lista de publicações. Capítulos de um livro que também está na lista aparecem abaixo dele. */
 import { htmlLang, endereco, textos } from '../lib/idiomas';
-import { pessoaPorNome, temPagina, type Publicacao } from '../lib/acervo';
+import { livroDe, pessoaPorNome, temPagina, type Publicacao } from '../lib/acervo';
 import Externo from './Externo.astro';
-interface Props { idioma: string; itens: Publicacao[]; comAno?: boolean }
-const { idioma, itens, comAno = false } = Astro.props;
+interface Props { idioma: string; itens: Publicacao[]; comAno?: boolean; dentroDoLivro?: boolean }
+const { idioma, itens, comAno = false, dentroDoLivro = false } = Astro.props;
 const t = textos(idioma);
 const separador = (i: number, n: number) => (i === n - 1 ? '' : '; ');
-const local = (d: Publicacao['data']) =>
-  [d.volume && `v. ${d.volume}`, d.numero && `n. ${d.numero}`, d.paginas && `p. ${d.paginas}`, comAno && d.ano].filter(Boolean).join(', ');
+const lista = new Intl.ListFormat(htmlLang(idioma), { type: 'conjunction' });
+const capitulosDe = (id: string) => itens.filter((p) => p.data.livro?.id === id);
+const visiveis = dentroDoLivro ? itens : itens.filter((p) => !itens.some((x) => x.id === p.data.livro?.id));
+/** Livro de um capítulo avulso: vem da ficha do livro, se houver, ou da própria ficha do capítulo. */
+const livro = ({ data: d }: Publicacao) => {
+  if (d.tipo !== 'capitulo') return undefined;
+  const l = livroDe(d)?.data;
+  return l ? { titulo: l.titulo, org: l.autores, editora: l.editora, local: l.local } : { titulo: d.veiculo, org: d.organizadores, editora: d.editora, local: d.local };
+};
+const local = (d: Publicacao['data'], editora: (string | undefined)[]) =>
+  [...editora, d.volume && `v. ${d.volume}`, d.numero && `n. ${d.numero}`, d.paginas && `p. ${d.paginas}`, comAno && !dentroDoLivro && d.ano].filter(Boolean).join(', ');
 ---
-<ul>
-  {itens.map(({ id, data: d }) => {
+<ul class:list={{ capitulos: dentroDoLivro }}>
+  {visiveis.map((p) => {
+    const { id, data: d } = p;
     const link = d.doi ? `https://doi.org/${d.doi}` : d.url;
     const lang = d.idioma === idioma ? undefined : htmlLang(d.idioma);
+    const l = livro(p);
+    const capitulos = capitulosDe(id);
+    const resto = local(d, l ? [l.editora, l.local] : [d.editora, d.local]);
     return (
       <li id={comAno ? undefined : id}>
         <p class="titulo">{link ? <Externo idioma={idioma} href={link} lang={lang} texto={d.titulo} /> : <span lang={lang}>{d.titulo}</span>}</p>
         <p>{d.autores.map((a, i) => {
-          const p = pessoaPorNome(a);
-          return <Fragment>{p && temPagina(p) ? <a href={endereco(idioma, 'pessoas', p.id)}>{a}</a> : a}{separador(i, d.autores.length)}</Fragment>;
+          const pessoa = pessoaPorNome(a);
+          return <Fragment>{pessoa && temPagina(pessoa) ? <a href={endereco(idioma, 'pessoas', pessoa.id)}>{a}</a> : a}{separador(i, d.autores.length)}</Fragment>;
         })}</p>
-        <p class="apoio">{t.tipos[d.tipo]}{d.veiculo && <Fragment>. <cite>{d.veiculo}</cite></Fragment>}{local(d) && `, ${local(d)}`}</p>
+        {dentroDoLivro ? d.paginas && <p class="apoio">p. {d.paginas}</p>
+          : l ? <p class="apoio">{t.tipos[d.tipo]}. {t.publicacoes.em} <cite>{l.titulo}</cite>{l.org.length > 0 && `, ${t.publicacoes.organizado_por} ${lista.format(l.org)}`}{resto && `. ${resto}`}</p>
+          : <p class="apoio">{t.tipos[d.tipo]}{d.veiculo && <Fragment>. <cite>{d.veiculo}</cite></Fragment>}{resto && (d.veiculo ? `, ${resto}` : `. ${resto}`)}</p>}
+        {d.texto_integral && <p><Externo idioma={idioma} href={d.texto_integral} texto={t.publicacoes.texto_integral} /></p>}
+        {capitulos.length > 0 && <div class="livro"><p class="apoio">{t.publicacoes.capitulos}</p><Astro.self idioma={idioma} itens={capitulos} comAno={comAno} dentroDoLivro /></div>}
       </li>
     );
   })}
@@ -31,4 +49,10 @@ const local = (d: Publicacao['data']) =>
   .titulo { font-size: var(--t-item); line-height: 1.3; letter-spacing: -0.015em; margin-bottom: 0.3rem; max-width: 34em; text-wrap: pretty; }
   .titulo :global(a) { color: inherit; text-decoration-color: transparent; transition: text-decoration-color var(--rapido); }
   .titulo :global(a:hover) { text-decoration-color: var(--acento); }
+  .livro { margin-top: 1rem; padding-left: 1.25rem; border-left: 1px solid var(--linha); }
+  .capitulos { margin-top: 0.5rem; }
+  .capitulos li { padding-block: 0.6rem; border-top: 0; }
+  .capitulos li:first-child { padding-top: 0; }
+  .capitulos li:last-child { padding-bottom: 0; }
+  .capitulos .titulo { font-size: inherit; line-height: 1.4; letter-spacing: 0; margin-bottom: 0.1rem; }
 </style>

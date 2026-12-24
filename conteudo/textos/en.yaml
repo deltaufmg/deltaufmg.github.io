@@ -63,6 +63,10 @@ publicacoes:
   titulo: publications
   texto: Academic work by members of the laboratory from 2024 onwards, listed by year.
   nota: This list is being compiled and does not yet cover all of the laboratory’s output.
+  em: "In:"
+  organizado_por: edited by
+  texto_integral: Read the book (open access)
+  capitulos: Chapters by delta members
 recursos:
   titulo: resources
   texto: Tools, zines, teaching materials and research instruments for language education.
