@@ -7,7 +7,7 @@ import { endereco, site, textos, traduz } from '../lib/idiomas';
 const { idioma } = Astro.props as { idioma: string };
 const t = textos(idioma);
 ---
-<Cena idioma={idioma} receita="laboratorio" semente="Laboratório" titulo={t.laboratorio.titulo} texto={t.laboratorio.texto} />
+<Cena idioma={idioma} secao="laboratorio" semente="Laboratório" titulo={t.laboratorio.titulo} texto={t.laboratorio.texto} />
 <Bloco titulo={t.laboratorio.sobre}><div class="prosa">{t.laboratorio.sobre_texto.map((p) => <p>{p}</p>)}</div></Bloco>
 <Bloco titulo={t.laboratorio.pessoas}>
   <ul class="grupos">{grupos.map((g) => <li><a href={`${endereco(idioma, 'pessoas')}#${g.categoria}`}>{t.categorias[g.categoria]}</a></li>)}</ul>

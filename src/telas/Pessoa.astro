@@ -20,7 +20,7 @@ const links = [
   [data.pagina?.replace(/^https?:\/\/(www\.)?|\/$/g, ''), data.pagina],
 ].filter((l): l is [string, string] => Boolean(l[1]));
 ---
-<Cena idioma={idioma} titulo={data.nome} semente={data.nome}><p class="caminho"><a href={endereco(idioma, 'pessoas')}>{t.pessoas.titulo}</a></p></Cena>
+<Cena idioma={idioma} secao="pessoas" ficha titulo={data.nome} semente={data.nome}><p class="caminho"><a href={endereco(idioma, 'pessoas')}>{t.pessoas.titulo}</a></p></Cena>
 <Bloco titulo={t.categorias[data.categoria]}>
   {data.foto && <Image src={data.foto.arquivo} alt={traduz(data.foto.alt, idioma).texto} width={480} class="foto" />}
   {bio && <p class="medida bio" lang={bio.lang}>{bio.texto}</p>}

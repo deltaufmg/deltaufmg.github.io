@@ -8,7 +8,7 @@ const { idioma } = Astro.props as { idioma: string };
 const t = textos(idioma).publicacoes;
 const anos = [...new Set(publicacoes.map((p) => p.data.ano))];
 ---
-<Cena idioma={idioma} receita="publicacoes" semente="Publicações" titulo={t.titulo} texto={t.texto} />
+<Cena idioma={idioma} secao="publicacoes" semente="Publicações" titulo={t.titulo} texto={t.texto} />
 {t.nota && <p class="caixa apoio">{t.nota}</p>}
 {anos.map((ano) => <Bloco denso titulo={String(ano)} id={`ano-${ano}`}><Publicacoes idioma={idioma} itens={publicacoes.filter((p) => p.data.ano === ano)} /></Bloco>)}
 <style>p { margin-bottom: 1rem; }</style>
