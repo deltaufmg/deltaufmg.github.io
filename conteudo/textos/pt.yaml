@@ -33,7 +33,7 @@ interface:
   voltar: Voltar ao início
 inicio:
   titulo: design, educação linguística e tecnologias digitais
-  texto: O delta é um laboratório de pesquisa da Faculdade de Letras da UFMG. Desenvolve pesquisa, ensino, extensão, inovação e divulgação científica na interseção entre essas áreas.
+  texto: O delta é um laboratório da Faculdade de Letras da UFMG dedicado ao estudo das relações entre design, linguagem e tecnologia. Seus projetos articulam pesquisa, ensino, extensão, inovação e divulgação científica.
   recursos: Recursos
   projetos: Projetos
   publicacoes: Publicações recentes
@@ -62,11 +62,14 @@ pesquisa:
   conexoes_resultado: Conteúdos ligados a {tema}
 publicacoes:
   titulo: publicações
-  texto: Produção científica de integrantes do laboratório, organizada por ano.
+  texto: Produção científica de integrantes do laboratório a partir de 2024, organizada por ano.
   nota: Esta lista está em organização e ainda não reúne toda a produção do laboratório.
 recursos:
   titulo: recursos
   texto: Ferramentas, zines e materiais para aprender e ensinar línguas.
+  filtro: Filtrar por tema
+  filtro_todos: Todos
+  filtro_resultado: "{n} em {tema}"
 ficha:
   coordenacao: Coordenação
   participantes: Participantes

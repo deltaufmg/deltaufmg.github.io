@@ -1,0 +1,45 @@
+---
+/** Botões de tema que filtram a lista logo abaixo. Só aparecem os temas que têm algum item. */
+import { temasEm } from '../lib/acervo';
+import { textos, traduz } from '../lib/idiomas';
+interface Props { idioma: string; itens: { temas?: string[] }[] }
+const { idioma, itens } = Astro.props;
+const t = textos(idioma);
+const usados = temasEm(idioma).filter((x) => itens.some((i) => i.temas?.includes(x.id)));
+const [um, varios] = t.contagem.recursos;
+---
+<div class="filtro" data-um={um} data-varios={varios} data-resultado={t.recursos.filtro_resultado} hidden>
+  <ul aria-label={t.recursos.filtro}>
+    <li><button type="button" data-tema="" aria-pressed="true"><span>{t.recursos.filtro_todos}</span></button></li>
+    {usados.map((x) => { const n = traduz(x.data.nome, idioma); return <li><button type="button" data-tema={x.id} aria-pressed="false" lang={n.lang}><span>{n.texto}</span></button></li>; })}
+  </ul>
+  <p class="apoio" aria-live="polite">{itens.length} {itens.length === 1 ? um : varios}</p>
+</div>
+<slot />
+
+<style>
+  .filtro { margin-bottom: var(--e3); padding-bottom: var(--e2); border-bottom: 1px solid var(--linha); }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-bottom: 0.75rem; }
+  button { min-height: 44px; text-align: left; line-height: 1.25; color: var(--apoio); transition: color var(--rapido); }
+  button:hover, [aria-pressed='true'] { color: var(--tinta); }
+  [aria-pressed='true'] span { text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: 0.28em; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.filtro').forEach((filtro) => {
+    const itens = [...filtro.parentElement!.querySelectorAll<HTMLElement>('[data-temas]')];
+    const botoes = [...filtro.querySelectorAll('button')];
+    const frase = filtro.querySelector('p')!;
+    const { um, varios, resultado } = filtro.dataset;
+    botoes.forEach((b) => b.addEventListener('click', () => {
+      const tema = b.dataset.tema!;
+      botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      itens.forEach((i) => { i.hidden = Boolean(tema) && !i.dataset.temas!.split(' ').includes(tema); });
+      const n = itens.filter((i) => !i.hidden).length;
+      const total = `${n} ${n === 1 ? um : varios}`;
+      frase.textContent = tema ? resultado!.replace('{n}', total).replace('{tema}', b.textContent!.trim()) : total;
+    }));
+    // Sem JavaScript, a lista aparece inteira e os botões não.
+    filtro.hidden = false;
+  });
+</script>

@@ -1,6 +1,6 @@
 nome_idioma: english
 subtitulo: Design, Language Education and Digital Technologies
-instituicao: School of Letters, Federal University of Minas Gerais (UFMG), Brazil
+instituicao: Faculty of Letters, Federal University of Minas Gerais (UFMG), Brazil
 menu:
   inicio: home
   laboratorio: laboratory
@@ -33,7 +33,7 @@ interface:
   voltar: Back to home
 inicio:
   titulo: design, language education and digital technologies
-  texto: delta is a research laboratory at the School of Letters, UFMG, Brazil. Its work spans research, teaching, outreach, innovation and science communication at the intersection of these fields.
+  texto: delta is a laboratory at the Faculty of Letters, UFMG, Brazil, dedicated to the study of the relations between design, language and technology. Its projects bring together research, teaching, outreach, innovation and science communication.
   recursos: Resources
   projetos: Projects
   publicacoes: Recent publications
@@ -45,7 +45,7 @@ laboratorio:
     - delta emerges from the need to explore the intersections between digital technologies and design in language teaching and learning. In an increasingly digitalised world, design goes beyond its traditional role and becomes an essential tool for developing pedagogical practices that enable teachers and learners to (re)construct meanings, languages and media.
     - By reflecting on the integration of design into educational practices, we seek to foster critical and engaged language education that values the autonomy and creativity of everyone involved. The laboratory brings together academic staff and undergraduate and graduate students in a collaborative space where design acts as a transformative resource for language education.
     - With a focus on the analysis of models, tools and experiences in design activities for integrating technologies into language learning, the laboratory aims to contribute to innovative pedagogical practices aligned with contemporary technological demands.
-    - We are based in room 3004 of the School of Letters at UFMG, home to the Special Projects Laboratory (Laboratório de Projetos Especiais). The space has computers, multimedia equipment and a suitable environment for meetings and collaborative activities. It is dedicated to the development of projects, the work of research groups and educational initiatives focused on digital culture, creativity and educational innovation.
+    - We are based in room 3004 of the Faculty of Letters at UFMG, home to the Special Projects Laboratory (Laboratório de Projetos Especiais). The space has computers, multimedia equipment and a suitable environment for meetings and collaborative activities. It is dedicated to the development of projects, the work of research groups and educational initiatives focused on digital culture, creativity and educational innovation.
   interesses: Research interests
   pessoas: People
   parcerias: Partnerships
@@ -62,11 +62,14 @@ pesquisa:
   conexoes_resultado: Content linked to {tema}
 publicacoes:
   titulo: publications
-  texto: Academic work by members of the laboratory, listed by year.
+  texto: Academic work by members of the laboratory from 2024 onwards, listed by year.
   nota: This list is being compiled and does not yet cover all of the laboratory’s output.
 recursos:
   titulo: resources
   texto: Tools, zines and materials for learning and teaching languages.
+  filtro: Filter by theme
+  filtro_todos: All
+  filtro_resultado: "{n} on {tema}"
 ficha:
   coordenacao: Coordination
   participantes: Participants
