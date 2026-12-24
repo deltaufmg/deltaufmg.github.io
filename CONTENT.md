@@ -55,7 +55,7 @@ O site mostra só publicações a partir do ano em `publicacoes_desde`, em `cont
 
 ## Temas
 
-Os códigos dos temas estão em `conteudo/temas.yaml`. A seção Explore por tema, em Pesquisa, é gerada a partir do campo `temas` de cada ficha. O filtro da página Recursos usa o mesmo campo.
+Os códigos dos temas estão em `conteudo/temas.yaml`. A seção Explore por tema, em Pesquisas, é gerada a partir do campo `temas` de cada ficha. O filtro da página Recursos usa o mesmo campo.
 
 ## Textos e idiomas
 

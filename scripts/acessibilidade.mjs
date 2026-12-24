@@ -21,7 +21,7 @@ const origem = `http://localhost:${servidor.address().port}${base}`;
 
 // Uma página de cada tipo, em cada idioma.
 const projeto = fichas('projetos')[0].id;
-const candidatas = ['/', '/laboratorio/', '/pesquisa/', '/publicacoes/', '/recursos/', `/pesquisa/${projeto}/`, '/pessoas/', '/pessoas/ronaldo-correa-gomes-junior/',
+const candidatas = ['/', '/laboratorio/', '/pesquisas/', '/publicacoes/', '/recursos/', `/pesquisas/${projeto}/`, '/pessoas/', '/pessoas/ronaldo-correa-gomes-junior/',
   '/en/', '/en/laboratory/', '/en/people/', '/en/research/', '/en/publications/', '/en/resources/', `/en/research/${projeto}/`, '/404.html'];
 const paginas = candidatas.filter((p) => existsSync(path.join(dist, p, p.endsWith('/') ? 'index.html' : '')));
 

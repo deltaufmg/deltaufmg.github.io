@@ -5,13 +5,13 @@ menu:
   inicio: início
   laboratorio: laboratório
   pessoas: pessoas
-  pesquisa: pesquisa
+  pesquisa: pesquisas
   publicacoes: publicações
   recursos: recursos
 rotas:
   laboratorio: laboratorio
   pessoas: pessoas
-  pesquisa: pesquisa
+  pesquisa: pesquisas
   publicacoes: publicacoes
   recursos: recursos
 interface:
@@ -54,7 +54,7 @@ pessoas:
   titulo: pessoas
   texto: Docentes, estudantes de graduação e de pós-graduação e colaboração externa do laboratório.
 pesquisa:
-  titulo: pesquisa
+  titulo: pesquisas
   texto: Projetos de pesquisa, ensino e extensão do laboratório e os temas que os atravessam.
   projetos: Projetos
   conexoes: Explore por tema
