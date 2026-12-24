@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Cena from '../components/Cena.astro';
+import Bloco from '../components/Bloco.astro';
+import Externo from '../components/Externo.astro';
+import { daPessoa, grupos, temPagina, type Pessoa } from '../lib/acervo';
+import { endereco, textos, traduz } from '../lib/idiomas';
+const { idioma } = Astro.props as { idioma: string };
+const t = textos(idioma);
+/** Quantos projetos, publicações e recursos estão ligados à pessoa; só o que existe nas fichas. */
+const ligacoes = (p: Pessoa) => {
+  const d = daPessoa(p);
+  return (['projetos', 'publicacoes', 'recursos'] as const)
+    .filter((k) => d[k].length)
+    .map((k) => ({ href: `${endereco(idioma, 'pessoas', p.id)}#${k}`, texto: `${d[k].length} ${t.contagem[k][d[k].length === 1 ? 0 : 1]}` }));
+};
+---
+<Cena idioma={idioma} receita="pessoas" semente="Pessoas" titulo={t.pessoas.titulo} texto={t.pessoas.texto} />
+{grupos.map(({ categoria, lista }) => (
+  <Bloco titulo={t.categorias[categoria]} id={categoria}>
+    <ul class="pessoas">
+      {lista.map((p) => (
+        <li>
+          {p.data.foto && <Image src={p.data.foto.arquivo} alt={traduz(p.data.foto.alt, idioma).texto} width={320} class="foto" />}
+          <p class="nome">
+            {temPagina(p) ? <a href={endereco(idioma, 'pessoas', p.id)}>{p.data.nome}</a>
+              : p.data.lattes ? <Externo idioma={idioma} href={p.data.lattes} texto={p.data.nome} />
+              : p.data.nome}
+          </p>
+          {p.data.lider && <p class="apoio">{t.interface.lider}</p>}
+          {ligacoes(p).length > 0 && <ul class="ligacoes">{ligacoes(p).map((l) => <li><a href={l.href}>{l.texto}<span class="oculto"> ({p.data.nome})</span></a></li>)}</ul>}
+        </li>
+      ))}
+    </ul>
+  </Bloco>
+))}
+<style>
+  .pessoas { display: grid; gap: 1.5rem 2.5rem; }
+  @media (min-width: 700px) { .pessoas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .foto { width: 160px; height: 160px; object-fit: cover; margin-bottom: 0.75rem; }
+  .nome { font-size: var(--t-item); line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
+  .nome :global(a) { color: inherit; text-decoration-color: var(--linha); transition: text-decoration-color var(--rapido); }
+  .nome :global(a:hover) { text-decoration-color: var(--acento); }
+  .ligacoes { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .ligacoes a { display: inline-flex; align-items: center; min-height: 32px; }
+</style>

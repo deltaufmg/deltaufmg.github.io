@@ -1,0 +1,112 @@
+nome_idioma: português
+subtitulo: Design, Educação Linguística e Tecnologias Digitais
+instituicao: Faculdade de Letras da Universidade Federal de Minas Gerais, Brasil
+menu:
+  inicio: início
+  laboratorio: laboratório
+  pessoas: pessoas
+  pesquisa: pesquisa
+  publicacoes: publicações
+  recursos: recursos
+rotas:
+  laboratorio: laboratorio
+  pessoas: pessoas
+  pesquisa: pesquisa
+  publicacoes: publicacoes
+  recursos: recursos
+interface:
+  pular: Ir para o conteúdo
+  menu_principal: Principal
+  escurecer: fundo escuro
+  clarear: fundo claro
+  pausar: Pausar o movimento da arte
+  mover: Retomar o movimento da arte
+  outro_idioma: English
+  escrever: Escreva para o laboratório
+  licenca: Conteúdo sob licença
+  ver_todos_recursos: Todos os recursos
+  ver_todos_projetos: Todos os projetos
+  externo: abre em outro site
+  lider: líder
+  nao_encontrada: página não encontrada
+  nao_encontrada_texto: O endereço pode ter mudado. As páginas do site continuam no menu.
+  voltar: Voltar ao início
+inicio:
+  titulo: design, educação linguística e tecnologias digitais
+  texto: O delta é um laboratório de pesquisa da Faculdade de Letras da UFMG. Desenvolve pesquisa, ensino, extensão, inovação e divulgação científica na interseção entre essas áreas.
+  recursos: Recursos
+  projetos: Projetos
+  publicacoes: Publicações recentes
+laboratorio:
+  titulo: laboratório
+  texto: O delta reúne docentes e estudantes de graduação e pós-graduação em torno do design e das tecnologias digitais na educação linguística.
+  sobre: Sobre
+  sobre_texto:
+    - O delta emerge da necessidade de explorar as interseções entre tecnologias digitais e design no ensino e aprendizagem de línguas. Em um mundo cada vez mais digitalizado, o design transcende seu papel tradicional, tornando-se uma ferramenta essencial para o desenvolvimento de práticas pedagógicas que capacitem professores e aprendizes a (re)construírem significados, linguagens e mídias.
+    - Ao refletir sobre a integração do design nas práticas educacionais, buscamos promover uma formação linguística crítica e engajada, valorizando a autonomia e a criatividade de todos os envolvidos. Esse laboratório visa congregar docentes e estudantes de graduação e pós-graduação, criando um espaço colaborativo onde o design atua como um recurso transformador para a educação linguística.
+    - Com foco na análise de modelos, ferramentas e experiências em atividades de design para a integração de tecnologias na aprendizagem de línguas, o laboratório pretende contribuir para a formulação de práticas pedagógicas inovadoras e alinhadas às demandas tecnológicas contemporâneas.
+    - Nossa sede está localizada na sala 3004 da Faculdade de Letras da UFMG, onde funciona o Laboratório de Projetos Especiais. O espaço conta com infraestrutura tecnológica que inclui computadores, recursos multimídia e ambiente adequado para reuniões e atividades colaborativas. É um ambiente dedicado ao desenvolvimento de projetos, à atuação de grupos de pesquisa e à realização de ações formativas voltadas à cultura digital, à criatividade e à inovação educacional.
+  interesses: Temas de interesse
+  pessoas: Pessoas
+  parcerias: Parcerias
+  contato: Contato
+pessoas:
+  titulo: pessoas
+  texto: Docentes, estudantes de graduação e de pós-graduação e colaboração externa do laboratório.
+pesquisa:
+  titulo: pesquisa
+  texto: Projetos de pesquisa, ensino e extensão do laboratório e os temas que os atravessam.
+  projetos: Projetos
+  conexoes: Explore por tema
+  conexoes_texto: Toque em um tema para ver os projetos, as publicações e os recursos do laboratório ligados a ele.
+  conexoes_resultado: Conteúdos ligados a {tema}
+publicacoes:
+  titulo: publicações
+  texto: Produção científica de integrantes do laboratório, organizada por ano.
+  nota: Esta lista está em organização e ainda não reúne toda a produção do laboratório.
+recursos:
+  titulo: recursos
+  texto: Ferramentas, zines e materiais para aprender e ensinar línguas.
+ficha:
+  coordenacao: Coordenação
+  participantes: Participantes
+  periodo: Período
+  financiamento: Financiamento
+  temas: Temas
+  projetos: Projetos
+  publicacoes: Publicações
+  recursos: Recursos
+  curriculo: Currículo Lattes
+categorias:
+  docente: Docentes
+  pos-graduacao: Pós-graduação
+  graduacao: Graduação
+  colaboracao: Colaboração externa
+  egresso: Egressos
+contagem:
+  projetos: [projeto, projetos]
+  publicacoes: [publicação, publicações]
+  recursos: [recurso, recursos]
+tipos:
+  pesquisa: Pesquisa
+  ensino: Ensino
+  extensao: Extensão
+  ensino-extensao: Ensino e extensão
+  artigo: Artigo
+  capitulo: Capítulo
+  livro: Livro
+  organizacao: Organização de livro
+  tese: Tese
+  dissertacao: Dissertação
+  anais: Trabalho em anais
+  preprint: Preprint
+  outro: Outra produção
+  ferramenta: Ferramenta
+  zine: Zine
+  formacao: Formação
+  material: Material didático
+  acervo: Acervo
+  divulgacao: Divulgação
+  dados: Dados de pesquisa
+  instrumento: Instrumento de pesquisa
+  video: Vídeo

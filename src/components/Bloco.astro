@@ -1,0 +1,14 @@
+---
+/** Seção com título à esquerda e conteúdo à direita. */
+interface Props { titulo: string; id?: string; denso?: boolean }
+const { titulo, id, denso = false } = Astro.props;
+---
+<section class:list={["caixa", { denso }]} id={id}>
+  <h2>{titulo}</h2>
+  <div><slot /></div>
+</section>
+<style>
+  section { display: grid; gap: 1.25rem 3rem; padding-block: var(--e5); }
+  .denso { padding-block: 1.6rem; }
+  @media (min-width: 900px) { section { grid-template-columns: 4fr 8fr; } }
+</style>

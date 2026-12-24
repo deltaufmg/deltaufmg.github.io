@@ -1,0 +1,108 @@
+---
+/** Abertura de todas as páginas: texto à esquerda, arte gerada à direita, até a borda da tela. */
+import { ALTURA, LARGURA, arte } from '../arte/arte.js';
+import { textos } from '../lib/idiomas';
+interface Props {
+  idioma: string;
+  titulo: string;
+  lang?: string;
+  texto?: string;
+  /** Texto de onde sai o desenho. Nas páginas principais é fixo: mudar o título não muda a arte. Nas fichas, é o título em português. */
+  semente: string;
+  /** Página principal, quando houver receita própria em src/arte/arte.js. */
+  receita?: string;
+}
+const { idioma, titulo, lang, texto, semente, receita = '' } = Astro.props;
+const obra = arte(semente, receita);
+const { html } = obra;
+const alinha = 'alinha' in obra ? obra.alinha : 'xMidYMid';
+const t = textos(idioma).interface;
+---
+<div class:list={['caixa cena', { capa: receita === 'inicio', ficha: !receita, sangra: alinha !== 'xMidYMid' }]}>
+  <div class="texto">
+    <slot />
+    <h1 lang={lang}>{titulo}</h1>
+    {texto && <p>{texto}</p>}
+  </div>
+  <div class="arte" data-semente={semente} data-receita={receita}>
+    <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio={`${alinha} slice`} aria-hidden="true">
+      <g set:html={html} />
+    </svg>
+    <button type="button" hidden data-pausar={t.pausar} data-mover={t.mover}>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="pausa" d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor" /><path class="toca" d="M4 2v12l9-6z" fill="currentColor" /></svg>
+      <span class="oculto"></span>
+    </button>
+  </div>
+</div>
+<style>
+  .cena { display: grid; gap: 1.6rem 3rem; padding-block: clamp(0.5rem, 2vw, 1.5rem) var(--e5); }
+  h1 { font-size: var(--t-cena); line-height: 1.05; letter-spacing: -0.04em; }
+  .capa h1 { font-size: var(--t-capa); }
+  .ficha h1 { font-size: var(--t-ficha); line-height: 1.12; letter-spacing: -0.03em; }
+  p { margin-top: 1.1rem; max-width: 34em; font-size: 1.125rem; }
+  .arte { position: relative; overflow: hidden; aspect-ratio: 5 / 4; }
+  .arte > svg { width: 100%; height: 100%; }
+  .arte :global(.fita) { transition: stroke 0.9s; }
+  button { position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; display: grid; place-items: center; background: var(--fundo); color: var(--tinta); }
+  button:focus-visible { outline-offset: -4px; }
+  button:not([data-parada]) .toca, button[data-parada] .pausa { display: none; }
+  @media (max-width: 859px) { .sangra .arte { margin-right: calc(-1 * var(--margem)); } }
+  @media (min-width: 860px) {
+    .cena { grid-template-columns: 4fr 8fr; }
+    .arte { aspect-ratio: auto; min-height: min(38rem, 54vw); margin-right: calc(-1 * max(var(--margem), (100vw - var(--largura)) / 2 + var(--margem))); }
+    .ficha .arte { min-height: min(28rem, 40vw); }
+    .arte > svg { position: absolute; inset: 0; }
+  }
+</style>
+
+<script>
+  import { arte } from '../arte/arte.js';
+
+  const CHAVE = 'delta-movimento';
+  const area = document.querySelector<HTMLElement>('.arte');
+  const botao = area?.querySelector('button');
+  const g = area?.querySelector('svg > g');
+
+  if (area && botao && g && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let parada = false;
+    try { parada = localStorage.getItem(CHAVE) === 'parado'; } catch {}
+    let visivel = true;
+    let quadro: ((t: number) => void) | undefined;
+    let tempo = 0;
+    let ultimo = 0;
+    let pedido = 0;
+
+    // Cerca de 30 quadros por segundo, só com a arte à vista e o movimento ligado.
+    const passo = (agora: number) => {
+      pedido = 0;
+      if (parada || !visivel || document.hidden) return;
+      if (agora - ultimo > 32) {
+        tempo += Math.min(60, agora - ultimo);
+        ultimo = agora;
+        quadro?.(tempo);
+      }
+      pedido = requestAnimationFrame(passo);
+    };
+    const segue = () => { if (!pedido) pedido = requestAnimationFrame(passo); };
+    const rotula = () => {
+      botao.toggleAttribute('data-parada', parada);
+      botao.querySelector('span')!.textContent = (parada ? botao.dataset.mover : botao.dataset.pausar) ?? '';
+    };
+
+    arte(area.dataset.semente!, area.dataset.receita).anima(g, (f: (t: number) => void) => { quadro = f; });
+    if (quadro) {
+      botao.hidden = false;
+      rotula();
+      botao.addEventListener('click', () => {
+        parada = !parada;
+        try { localStorage.setItem(CHAVE, parada ? 'parado' : 'ligado'); } catch {}
+        rotula();
+        segue();
+      });
+      const observador = new IntersectionObserver(([e]) => { visivel = e.isIntersecting; segue(); });
+      observador.observe(area);
+      document.addEventListener('visibilitychange', segue);
+      segue();
+    }
+  }
+</script>

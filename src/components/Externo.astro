@@ -1,0 +1,14 @@
+---
+/** Link para outro site. A seta fica presa à última palavra, para não sobrar sozinha na linha. */
+import { textos } from '../lib/idiomas';
+interface Props { idioma: string; href: string; texto: string; class?: string; lang?: string }
+const { idioma, href, texto, lang, class: classe } = Astro.props;
+const palavras = texto.split(' ');
+const fim = palavras.pop();
+const inicio = palavras.length ? `${palavras.join(' ')} ` : '';
+---
+<a href={href} class={classe}><span lang={lang}>{inicio}<span class="fim">{fim}<svg viewBox="0 0 10 10" width="0.55em" height="0.55em" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.1" /></svg></span></span><span class="oculto"> ({textos(idioma).interface.externo})</span></a>
+<style>
+  svg { display: inline-block; margin-left: 0.3em; vertical-align: 0.12em; }
+  @media (min-width: 500px) { .fim { white-space: nowrap; } }
+</style>

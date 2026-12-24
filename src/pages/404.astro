@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Cena from '../components/Cena.astro';
+import { endereco, textos } from '../lib/idiomas';
+const t = textos('pt').interface;
+const en = textos('en').interface;
+---
+<Base idioma="pt" titulo={t.nao_encontrada} descricao={t.nao_encontrada_texto}>
+  <Cena idioma="pt" semente="Página não encontrada" titulo={t.nao_encontrada} texto={t.nao_encontrada_texto} />
+  <p class="caixa"><a href={endereco('pt', 'inicio')}>{t.voltar}</a> · <a lang="en" href={endereco('en', 'inicio')}>{en.voltar}</a></p>
+</Base>

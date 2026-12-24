@@ -1,0 +1,52 @@
+---
+/** Gera todas as páginas em todos os idiomas a partir de conteudo/. */
+import Base from '../layouts/Base.astro';
+import Inicio from '../telas/Inicio.astro';
+import Laboratorio from '../telas/Laboratorio.astro';
+import Pessoas from '../telas/Pessoas.astro';
+import Pesquisa from '../telas/Pesquisa.astro';
+import Publicacoes from '../telas/Publicacoes.astro';
+import Recursos from '../telas/Recursos.astro';
+import Projeto from '../telas/Projeto.astro';
+import Pessoa from '../telas/Pessoa.astro';
+import { pessoas, projetos, temPagina } from '../lib/acervo';
+import { PADRAO, idiomas, secoes, textos, traduz, type Pagina } from '../lib/idiomas';
+
+interface Props { idioma: string; pagina: Pagina; item?: string }
+
+export function getStaticPaths() {
+  return idiomas.flatMap((idioma) => {
+    const paginas: { pagina: Pagina; item?: string }[] = [
+      { pagina: 'inicio' },
+      ...secoes.map((pagina) => ({ pagina })),
+      ...projetos.map((p) => ({ pagina: 'pesquisa' as const, item: p.id })),
+      ...pessoas.filter(temPagina).map((p) => ({ pagina: 'pessoas' as const, item: p.id })),
+    ];
+    return paginas.map(({ pagina, item }) => ({
+      params: {
+        rota: [idioma === PADRAO ? '' : idioma, pagina === 'inicio' ? '' : textos(idioma).rotas[pagina], item].filter(Boolean).join('/') || undefined,
+      },
+      props: { idioma, pagina, item },
+    }));
+  });
+}
+
+const { idioma, pagina, item } = Astro.props as Props;
+const t = textos(idioma);
+const projeto = pagina === 'pesquisa' && item ? projetos.find((p) => p.id === item) : undefined;
+const pessoa = pagina === 'pessoas' && item ? pessoas.find((p) => p.id === item) : undefined;
+const titulo = projeto ? traduz(projeto.data.titulo, idioma).texto : pessoa ? pessoa.data.nome : pagina === 'inicio' ? undefined : t[pagina].titulo;
+const descricao = projeto ? traduz(projeto.data.resumo, idioma).texto
+  : pessoa ? `${pessoa.data.nome}, delta – ${t.subtitulo}`
+  : t[pagina].texto;
+---
+<Base idioma={idioma} pagina={pagina} item={item} titulo={titulo} descricao={descricao}>
+  {projeto ? <Projeto idioma={idioma} projeto={projeto} />
+    : pessoa ? <Pessoa idioma={idioma} pessoa={pessoa} />
+    : pagina === 'laboratorio' ? <Laboratorio idioma={idioma} />
+    : pagina === 'pessoas' ? <Pessoas idioma={idioma} />
+    : pagina === 'pesquisa' ? <Pesquisa idioma={idioma} />
+    : pagina === 'publicacoes' ? <Publicacoes idioma={idioma} />
+    : pagina === 'recursos' ? <Recursos idioma={idioma} />
+    : <Inicio idioma={idioma} />}
+</Base>

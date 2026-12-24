@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import logo from '../assets/logo-delta.png';
+import Topo from '../components/Topo.astro';
+import Rodape from '../components/Rodape.astro';
+import { PADRAO, endereco, htmlLang, idiomas, site, textos, type Pagina } from '../lib/idiomas';
+
+interface Props { idioma: string; pagina?: Pagina; item?: string; titulo?: string; descricao: string }
+const { idioma, pagina, item, titulo, descricao } = Astro.props;
+const t = textos(idioma);
+const nome = `delta – ${t.subtitulo}`;
+const tituloCompleto = titulo ? `${titulo} | delta` : nome;
+const icone = await getImage({ src: logo, width: 64, format: 'png' });
+const imagem = await getImage({ src: logo, width: 630, format: 'png' });
+const absoluto = (caminho: string) => new URL(caminho, Astro.site).href;
+const dados = {
+  '@context': 'https://schema.org',
+  '@type': 'ResearchOrganization',
+  name: 'delta',
+  alternateName: nome,
+  url: absoluto(endereco(idioma, 'inicio')),
+  logo: absoluto(imagem.src),
+  email: site.email,
+  parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Universidade Federal de Minas Gerais' },
+};
+---
+<!doctype html>
+<html lang={htmlLang(idioma)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <script is:inline>try{const t=localStorage.getItem('delta-tema');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+    <link rel="icon" type="image/png" href={icone.src} />
+    {pagina ? (
+      <Fragment>
+        <link rel="canonical" href={absoluto(endereco(idioma, pagina, item))} />
+        {idiomas.map((i) => <link rel="alternate" hreflang={htmlLang(i)} href={absoluto(endereco(i, pagina, item))} />)}
+        <link rel="alternate" hreflang="x-default" href={absoluto(endereco(PADRAO, pagina, item))} />
+      </Fragment>
+    ) : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="delta" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:image" content={absoluto(imagem.src)} />
+    <meta property="og:locale" content={htmlLang(idioma).replace('-', '_')} />
+    <meta name="color-scheme" content="light dark" />
+    {pagina === 'inicio' && <script is:inline type="application/ld+json" set:html={JSON.stringify(dados)} />}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{t.interface.pular}</a>
+    <Topo idioma={idioma} pagina={pagina} item={item} />
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <Rodape idioma={idioma} />
+  </body>
+</html>
+<style>main { outline: 0; min-height: 50vh; }</style>

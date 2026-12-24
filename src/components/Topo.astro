@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-delta.png';
+import { endereco, htmlLang, idiomas, secoes, textos, type Pagina } from '../lib/idiomas';
+
+interface Props { idioma: string; pagina?: Pagina; item?: string }
+const { idioma, pagina, item } = Astro.props;
+const t = textos(idioma);
+const outros = idiomas.filter((i) => i !== idioma);
+---
+<header class="caixa topo">
+  <a class="marca" href={endereco(idioma, 'inicio')} aria-current={pagina === 'inicio' ? 'page' : undefined}>
+    <Image src={logo} alt="" width={46} height={46} densities={[1, 2, 3]} loading="eager" />
+    <span>delta</span>
+  </a>
+  <nav aria-label={t.interface.menu_principal}>
+    <ul>
+      {secoes.map((s) => (
+        <li><a href={endereco(idioma, s)} aria-current={s === pagina ? (item ? 'true' : 'page') : undefined}>{t.menu[s]}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="ajustes">
+    {outros.map((i) => (
+      <a href={endereco(i, pagina ?? 'inicio', item)} lang={htmlLang(i)} hreflang={htmlLang(i)}>{textos(i).nome_idioma}</a>
+    ))}
+    <button type="button" id="tema" hidden data-escurecer={t.interface.escurecer} data-clarear={t.interface.clarear}>
+      <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M9 1.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" /></svg>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .topo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 2.25rem; padding-block: 1.125rem; }
+  .marca { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; font-size: 1.7rem; letter-spacing: -0.03em; }
+  .marca img { width: 46px; height: 46px; }
+  .topo a { color: inherit; text-decoration: none; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  nav a, .ajustes a, .ajustes button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; border-bottom: 2px solid transparent; transition: border-color var(--rapido); }
+  nav a:hover, .ajustes a:hover, .ajustes button:hover { border-color: var(--linha); }
+  nav a[aria-current] { border-color: currentColor; }
+  .ajustes { display: flex; gap: 1.25rem; color: var(--apoio); }
+  :global(:root[data-theme='dark']) svg { transform: scaleX(-1); }
+  @media (max-width: 1000px) {
+    nav { order: 3; width: 100%; }
+    ul { gap: 0 1.15rem; }
+  }
+  @media (max-width: 480px) {
+    ul { justify-content: space-between; gap: 0 0.2rem; font-size: 0.875rem; letter-spacing: -0.015em; }
+  }
+  /* Telas muito estreitas: duas linhas iguais, para não sobrar um item sozinho. */
+  @media (max-width: 374px) {
+    ul { display: grid; grid-template-columns: repeat(3, auto); font-size: 0.97rem; }
+  }
+  @media (max-width: 480px) {
+    .ajustes button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ajustes button { min-width: 44px; justify-content: center; }
+  }
+</style>
+
+<script>
+  const raiz = document.documentElement;
+  const botao = document.querySelector<HTMLButtonElement>('#tema')!;
+  const sistema = matchMedia('(prefers-color-scheme: dark)');
+  const escuro = () => (raiz.dataset.theme ? raiz.dataset.theme === 'dark' : sistema.matches);
+  const rotula = () => {
+    botao.querySelector('span')!.textContent = (escuro() ? botao.dataset.clarear : botao.dataset.escurecer) ?? '';
+  };
+  botao.hidden = false;
+  rotula();
+  sistema.addEventListener('change', rotula);
+  botao.addEventListener('click', () => {
+    raiz.dataset.theme = escuro() ? 'light' : 'dark';
+    try { localStorage.setItem('delta-tema', raiz.dataset.theme); } catch {}
+    rotula();
+  });
+</script>
