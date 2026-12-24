@@ -1,0 +1,17 @@
+# Título original em inglês, mantido nos dois idiomas.
+titulo:
+  en: "AI Luminaries for UK–Brazil Transnational Education: Bilingual Training in Critical AI Literacies and Educator-Led AI Customisation"
+tipo: internacionalizacao
+# Coordenação a confirmar.
+equipe:
+  - instituicao: University of Leeds
+    participantes: [Antonio Martinez-Arboleda, Noorhan Abbas]
+  - instituicao: UFMG
+    participantes: [Ronaldo Corrêa Gomes Junior, Bárbara Malveira Orfanò]
+inicio: 2026
+financiamento: British Council – Going Global TNE
+resumo:
+  pt: Propõe um percurso bilíngue de formação, em inglês e português, para que docentes do ensino superior adaptem assistentes de inteligência artificial às suas disciplinas, os chamados Luminaries. A formação articula letramentos críticos em IA, apropriação tecnológica, abertura, computação verde, soberania digital e autonomia docente. Estão previstas três turmas, com até 60 participantes no total. A primeira, em inglês, adota a abordagem CLIL (aprendizagem integrada de conteúdo e língua) e faz a ponte para outras duas, em português, voltadas a áreas como ciências sociais, economia, ciências ambientais ou saúde pública. O projeto também prevê a publicação de guias, cadernos de atividades e modelos de assistentes como Recursos Educacionais Abertos, quando houver autorização, e a criação de um percurso de certificação na UFMG.
+  en: This project proposes a bilingual training pathway, in English and Portuguese, that enables university educators to customise AI assistants for their own subjects, known as Luminaries. The training brings together critical AI literacies, technological appropriation, openness, green computing, digital sovereignty and educator autonomy. Three cohorts are planned, with up to 60 participants in total. The first, taught in English, follows a CLIL (Content and Language Integrated Learning) approach and acts as a bridge to two Portuguese-medium cohorts in areas such as social sciences, economics, environmental science or public health. The project also plans to release tutor guides, participant workbooks and AI assistant templates as Open Educational Resources, where permissions allow, and to establish a certification pathway at UFMG.
+temas: [internacionalizacao, letramentos-ia, ia-educacao, formacao, rea]
+ordem: 3
