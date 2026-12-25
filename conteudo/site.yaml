@@ -1,5 +1,7 @@
 # Dados gerais do site. Textos das páginas ficam em conteudo/textos/.
 nome: delta
+# Como a instituição do delta aparece no campo equipe dos projetos. As outras instituições entram em Parcerias.
+instituicao: UFMG
 email: gpdeltaufmg@gmail.com
 # Aparecem no rodapé, ao lado do e-mail, nesta ordem.
 redes:
@@ -14,6 +16,7 @@ endereco:
 licenca:
   nome: CC BY-NC-ND 4.0
   url: https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br
+# Parcerias fora de projetos. As instituições e os financiamentos dos projetos aparecem sozinhos.
 parcerias:
   - nome: { pt: Área de Linguagem e Tecnologia da Faculdade de Letras, en: Language and Technology Area at the Faculty of Letters }
     url: https://sites.google.com/view/lingtec-ufmg

@@ -14,7 +14,7 @@ test('converte um artigo do Crossref', () => {
     author: [{ given: 'Ana', family: 'Souza', suffix: 'Junior' }, { name: 'Grupo X' }], issued: { 'date-parts': [[2024, 3]] },
     'container-title': ['Revista &amp; Teste'], volume: '17', page: '1-20',
   });
-  assert.deepEqual(p, { tipo: 'artigo', titulo: 'Título de teste: um subtítulo', idioma: 'pt', autores: ['Ana Souza Junior', 'Grupo X'], ano: 2024, veiculo: 'Revista & Teste', volume: '17', paginas: '1-20', doi: '10.1/abc' });
+  assert.deepEqual(p, { tipo: 'artigo', titulo: 'Título de teste: um subtítulo', idioma: 'pt', autores: ['Ana Souza Junior', 'Grupo X'], ano: 2024, publicado_em: '2024-03', veiculo: 'Revista & Teste', volume: '17', paginas: '1-20', doi: '10.1/abc' });
   assert.equal(nomeFicha(p), '2024-titulo-de-teste-um-subtitulo');
   assert.deepEqual(parse(ficha(p)).temas, []);
   assert.equal(typeof parse(ficha(p)).volume, 'string');
@@ -27,7 +27,7 @@ test('converte um registro do DataCite', () => {
 
 test('converte um registro do Zenodo', () => {
   const p = deZenodo({ doi: '10.5281/zenodo.2', metadata: { title: 'Guia', creators: [{ name: 'Souza, Ana' }], publication_date: '2026-01-02', resource_type: { type: 'publication', subtype: 'book' }, language: 'por', doi: '10.5281/zenodo.2' } });
-  assert.deepEqual(p, { tipo: 'livro', titulo: 'Guia', idioma: 'pt', autores: ['Ana Souza'], ano: 2026, veiculo: 'Zenodo', doi: '10.5281/zenodo.2' });
+  assert.deepEqual(p, { tipo: 'livro', titulo: 'Guia', idioma: 'pt', autores: ['Ana Souza'], ano: 2026, publicado_em: '2026-01-02', veiculo: 'Zenodo', doi: '10.5281/zenodo.2' });
 });
 
 test('lê as palavras-chave da página da revista e junta os idiomas', () => {

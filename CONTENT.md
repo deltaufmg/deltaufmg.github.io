@@ -36,6 +36,7 @@ titulo: "Título"
 idioma: pt       # idioma do título
 autores: [Nome Um, Nome Dois]
 ano: 2026
+publicado_em: "2026-03-15"  # opcional; data informada pela revista
 veiculo: "Nome da revista"
 volume: "1"
 doi: 10.xxxx/yyyy
@@ -44,6 +45,8 @@ palavras_chave:  # como estão no trabalho, em cada idioma
 temas: [formacao]
 projetos: [tecnologias-e-design]
 ```
+
+As listas vão do trabalho mais recente ao mais antigo. Dentro do ano, `publicado_em` define a ordem; trabalhos sem data vêm depois, em ordem alfabética. A importação por DOI preenche a data quando a revista informa o mês. A data não aparece no site.
 
 Livro organizado e seus capítulos: uma ficha para o livro e uma para cada capítulo assinado por alguém do delta. O campo `livro` do capítulo põe o capítulo abaixo do livro.
 
@@ -83,6 +86,8 @@ equipe:
     participantes: [Nome Completo, Nome Completo]
 ```
 
+As outras instituições de `equipe` e o `financiamento` aparecem sozinhos em Parcerias, na página Laboratório. Escreva o nome da instituição sempre do mesmo modo. Parceria fora de projetos entra em `parcerias`, em `conteudo/site.yaml`.
+
 Projeto com título só em outro idioma: preencha apenas esse idioma em `titulo` (por exemplo, `en`), e ele aparece igual em todas as páginas.
 
 A página projetos agrupa as fichas pelo `tipo`. O grupo aparece sozinho quando recebe o primeiro projeto. Projeto não tem página própria: as informações abrem em menu sanfona, e o link direto é `/projetos/#nome-do-arquivo`.
@@ -93,7 +98,7 @@ A página projetos agrupa as fichas pelo `tipo`. O grupo aparece sozinho quando 
 
 ## Temas
 
-Os códigos dos temas estão em `conteudo/temas.yaml`. A seção Explore por tema, na página Laboratório, é gerada a partir do campo `temas` de cada ficha.
+Os códigos dos temas estão em `conteudo/temas.yaml`. A seção Explore por tema, na página Laboratório, é gerada a partir do campo `temas` de cada ficha. Tema que nenhuma ficha usa aparece em uma frase abaixo da lista.
 
 ## Textos e idiomas
 

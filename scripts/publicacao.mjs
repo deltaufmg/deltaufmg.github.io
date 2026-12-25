@@ -44,14 +44,19 @@ export function limpaDoi(entrada) {
   return doi;
 }
 
+/** Data com mês, para ordenar a lista dentro do ano. Sem mês, ou de outro ano, fica de fora. */
+const dataDe = ([a, m, d] = [], ano) => (m && a === ano ? [a, m, d].filter(Boolean).map((n) => String(n).padStart(2, '0')).join('-') : undefined);
+
 export function deCrossref(m) {
   const pessoas = m.author?.length ? m.author : (m.editor ?? []);
+  const ano = (m['published-print'] ?? m.published ?? m.issued)?.['date-parts']?.[0]?.[0];
   return semVazios({
     tipo: TIPOS[m.type] ?? 'outro',
     titulo: limpa([m.title?.[0], m.subtitle?.[0]].filter(Boolean).join(': ')),
     idioma: idioma(m.language),
     autores: pessoas.map((a) => limpa(a.name ?? [a.given, a.family, a.suffix].filter(Boolean).join(' '))),
-    ano: (m['published-print'] ?? m.published ?? m.issued)?.['date-parts']?.[0]?.[0],
+    ano,
+    publicado_em: dataDe((m['published-print'] ?? m.published ?? m.issued)?.['date-parts']?.[0], ano),
     veiculo: limpa(m['container-title']?.[0]),
     volume: m.volume, numero: m.issue, paginas: m.page ?? m['article-number'],
     doi: m.DOI?.toLowerCase(),
@@ -83,6 +88,7 @@ export function deZenodo(r) {
     idioma: idioma(m.language),
     autores: m.creators.map((c) => limpa(nome(c.name))),
     ano: Number(m.publication_date?.slice(0, 4)) || undefined,
+    publicado_em: m.publication_date?.match(/^\d{4}-\d{2}(-\d{2})?$/)?.[0],
     veiculo: limpa(m.journal?.title ?? m.imprint?.publisher) ?? 'Zenodo',
     doi: (m.doi ?? r.doi).toLowerCase(),
     palavras_chave: palavras((m.keywords ?? []).map((k) => [idioma(m.language) ?? 'pt', k])),

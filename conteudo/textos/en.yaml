@@ -49,7 +49,7 @@ laboratorio:
   conexoes: Explore by theme
   conexoes_texto: Select a theme to see the laboratory’s projects, publications and resources linked to it.
   conexoes_resultado: Content linked to {tema}
-  interesses: Research interests
+  conexoes_outros: "Other research interests of the laboratory: {temas}."
   pessoas: People
   parcerias: Partnerships
   contato: Contact

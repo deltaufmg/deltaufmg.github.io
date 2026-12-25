@@ -21,6 +21,8 @@ export const htmlLang = (idioma: string) => (idioma === 'pt' ? 'pt-BR' : idioma)
 
 export const site = parse(siteYaml) as {
   nome: string;
+  /** Como o delta aparece no campo `equipe` dos projetos; as demais instituições são parceiras. */
+  instituicao: string;
   email: string;
   /** Perfis do delta mostrados no rodapé. */
   redes?: { nome: string; url: string }[];

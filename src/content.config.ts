@@ -59,6 +59,8 @@ const publicacoes = defineCollection({
     idioma: z.string().default('pt'),
     autores: z.array(z.string()).min(1),
     ano: z.number().int(),
+    /** Data informada pela revista, AAAA-MM-DD ou AAAA-MM. Só ordena a lista dentro do ano; não aparece no site. */
+    publicado_em: z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/)).optional(),
     /** Revista, anais ou, em capítulo avulso, título do livro. */
     veiculo: z.string().optional(),
     /** Capítulo de livro que também tem ficha: nome do arquivo do livro. */
