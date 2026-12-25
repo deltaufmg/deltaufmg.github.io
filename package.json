@@ -16,6 +16,7 @@
     "unidade": "node --test tests/*.test.mjs",
     "teste": "npm run validar && npm run unidade && npm run check && npm run build && npm run links",
     "previa": "npm run build && node scripts/previa.mjs",
+    "compartilhar": "node scripts/compartilhar.mjs",
     "importar": "node scripts/importar-doi.mjs"
   },
   "dependencies": {
