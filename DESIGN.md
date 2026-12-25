@@ -70,6 +70,10 @@ O código está em `src/arte/arte.js`. Um só fio percorre o site: **a resposta*
 - Nenhuma forma aparece cortada. Cada uma surge e some aos poucos, já inteira, antes de tocar a borda. Vale também para a arte parada, no celular e no computador.
 - A arte é decorativa: a informação fica no texto.
 
+## Imagem de compartilhamento
+
+Logo, nome e subtítulo à esquerda; a arte do início à direita, sobre fundo branco (1200 × 630). Uma por idioma, em `src/assets/compartilhar-<idioma>.png`. Se a logo, a arte ou o subtítulo mudar, `npm run compartilhar` gera todas de novo.
+
 ## Movimento
 
 `--rapido` (0,2 s) para estados e `--lento` (0,7 s) para o traçado das conexões. A arte se move devagar, para quando sai da tela e tem um botão de pausa, exigido pela WCAG 2.2.2. A preferência por menos movimento desliga tudo.
