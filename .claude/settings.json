@@ -10,16 +10,6 @@
             "statusMessage": "Preparing build session"
           }
         ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.claude/restaurar-skills.sh\"",
-            "timeout": 120,
-            "statusMessage": "Restaurando a taste-skill"
-          }
-        ]
       }
     ],
     "PostToolUse": [

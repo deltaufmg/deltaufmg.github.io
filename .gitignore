@@ -4,9 +4,6 @@ dist-previa/
 .astro/
 .DS_Store
 .env*
-# Skills restauradas por skills-lock.json e ajustes locais
-.agents/
-.claude/skills/design-taste-frontend
-.claude/skills/taste-copywriting
+# Ajustes locais do Impeccable
 .claude/settings.local.json
 .impeccable/config.local.json

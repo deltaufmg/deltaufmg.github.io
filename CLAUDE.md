@@ -18,12 +18,9 @@ Site do delta em Astro, estático, para GitHub Pages. O usuário administra o si
 - `SITE_URL` e `BASE_PATH` vêm do GitHub Pages; use sempre `endereco()` para links internos.
 - Importações automáticas entram por pull request, nunca direto no site.
 
-## Skills de design
+## Impeccable
 
-Instaladas a pedido do usuário: Impeccable, taste-skill (`design-taste-frontend` e `taste-copywriting`) e `frontend-design`.
+Skill de design instalada a pedido do usuário, em `.claude/skills/impeccable`. O contexto que ela lê está em PRODUCT.md.
 
-- O DESIGN.md aprovado e o CONTENT.md prevalecem sobre qualquer orientação dessas skills.
-- Para trabalho de design no site, use o Impeccable. As outras duas só quando o usuário as citar: elas partem de um visual novo.
-- Não aplique ao site: mínimo de oito seções, escolha de um dos oito estilos da `frontend-design`, retirada das linhas finas, textos só em inglês ou alemão.
-- Os achados automáticos do Impeccable são sugestões. Se contrariarem o DESIGN.md, mantenha o DESIGN.md e avise.
-- A taste-skill (122 MB) não fica no repositório. `.claude/restaurar-skills.sh` a baixa no início da sessão, na versão de `skills-lock.json`.
+- O DESIGN.md aprovado e o CONTENT.md prevalecem sobre qualquer orientação dela.
+- Os achados automáticos são sugestões. Se contrariarem o DESIGN.md, mantenha o DESIGN.md e avise.
