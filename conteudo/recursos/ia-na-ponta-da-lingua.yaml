@@ -1,9 +1,17 @@
 titulo: IA na ponta da língua
 tipo: zine
 descricao:
-  pt: Publicação em PDF sobre tecnologias digitais no ensino e na aprendizagem de línguas.
-  en: PDF in Portuguese on digital technologies in language teaching and learning.
+  pt: Guia para quem aprende línguas com apoio da inteligência artificial. Reúne ferramentas, perguntas para refletir antes do uso, o modelo L.I.V.R.E. para analisá-las e sugestões para estudar com autonomia.
+  en: A guide in Portuguese for people learning languages with the support of artificial intelligence. It brings together tools, questions to consider before using them, the L.I.V.R.E. model for analysing them and suggestions for autonomous study.
 url: https://drive.google.com/file/d/1ZPfRbbTNrAcpRKbbmXEy7wUagVnwAKwB/view?usp=sharing
+autores:
+  - Ronaldo Corrêa Gomes Junior
+  - Alice Brandão Azevedo Alves
+  - Carlos Henrique Rodrigues Valadares
+  - Cibele Cristiane Soares
+  - Elaine Teixeira da Silva
+  - Luciana de Oliveira Silva
+licenca: CC BY-NC-SA
 temas: [ia-educacao, educacao-linguistica]
 destaque: true
 ordem: 3
