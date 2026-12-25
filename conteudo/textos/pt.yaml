@@ -49,7 +49,7 @@ laboratorio:
   conexoes: Explore por tema
   conexoes_texto: Toque em um tema para ver os projetos, as publicações e os recursos do laboratório ligados a ele.
   conexoes_resultado: Conteúdos ligados a {tema}
-  interesses: Temas de interesse
+  conexoes_outros: "Outros temas de interesse do laboratório: {temas}."
   pessoas: Pessoas
   parcerias: Parcerias
   contato: Contato

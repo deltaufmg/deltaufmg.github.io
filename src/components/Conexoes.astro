@@ -8,7 +8,11 @@ import { endereco, enderecoProjeto, htmlLang, textos, traduz } from '../lib/idio
 
 const { idioma } = Astro.props as { idioma: string };
 const t = textos(idioma);
-const visiveis = temasEm(idioma).filter((x) => Object.values(doTema(x.id)).flat().length > 0);
+const temConteudo = (x: { id: string }) => Object.values(doTema(x.id)).flat().length > 0;
+const visiveis = temasEm(idioma).filter(temConteudo);
+// Tema ainda sem conteúdo fica em uma frase; passa à lista sozinho quando uma ficha o usar.
+const outros = temasEm(idioma).filter((x) => !temConteudo(x)).map((x) => traduz(x.data.nome, idioma).texto);
+const lista = new Intl.ListFormat(htmlLang(idioma), { type: 'conjunction' });
 const l = (x: string) => (x === idioma ? undefined : htmlLang(x));
 const grupos = [
   { titulo: t.ficha.projetos, itens: projetos.map((p) => ({ ...traduz(p.data.titulo, idioma), href: enderecoProjeto(idioma, p.id), temas: p.data.temas })) },
@@ -43,8 +47,10 @@ const ligada = (refs: { id: string }[]) => refs.some((r) => r.id === inicial?.id
     ))}
   </div>
 </div>
+{outros.length > 0 && <p class="outros apoio">{t.laboratorio.conexoes_outros.replace('{temas}', lista.format(outros))}</p>}
 
 <style>
+  .outros { margin-top: var(--e3); }
   .mapa { position: relative; display: grid; gap: var(--e3) 0; margin-top: var(--e3); }
   svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; display: none; }
   svg :global(.novo path) { stroke-dasharray: 1; animation: traca var(--lento); }

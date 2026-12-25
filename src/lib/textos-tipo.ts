@@ -9,7 +9,7 @@ export default interface Textos {
   rotas: Record<'laboratorio' | 'pessoas' | 'projetos' | 'publicacoes' | 'recursos', string>;
   interface: Grupo;
   inicio: Grupo;
-  laboratorio: Record<'titulo' | 'texto' | 'sobre' | 'conexoes' | 'conexoes_texto' | 'conexoes_resultado' | 'interesses' | 'pessoas' | 'parcerias' | 'contato', string> & { sobre_texto: string[] };
+  laboratorio: Record<'titulo' | 'texto' | 'sobre' | 'conexoes' | 'conexoes_texto' | 'conexoes_resultado' | 'conexoes_outros' | 'pessoas' | 'parcerias' | 'contato', string> & { sobre_texto: string[] };
   pessoas: Grupo;
   projetos: Grupo;
   publicacoes: Grupo;

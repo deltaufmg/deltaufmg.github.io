@@ -17,8 +17,9 @@ export const grupos = (['docente', 'pos-graduacao', 'graduacao', 'colaboracao', 
   .map((categoria) => ({ categoria, lista: pessoas.filter((p) => p.data.categoria === categoria) }))
   .filter((g) => g.lista.length);
 export const projetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
+/** Do mais recente ao mais antigo; no mesmo ano, quem não tem data vem depois, em ordem alfabética. */
 export const publicacoes = (await getCollection('publicacoes', (p) => p.data.ano >= (site.publicacoes_desde ?? 0))).sort(
-  (a, b) => b.data.ano - a.data.ano || alfabetica(a.data.titulo, b.data.titulo),
+  (a, b) => b.data.ano - a.data.ano || alfabetica(b.data.publicado_em ?? '', a.data.publicado_em ?? '') || alfabetica(a.data.titulo, b.data.titulo),
 );
 /** Livro de um capítulo, quando o livro também tem ficha. */
 export const livroDe = (d: Publicacao['data']) => publicacoes.find((p) => p.id === d.livro?.id);
@@ -51,6 +52,14 @@ export const temPagina = (p: Pessoa) => {
   const d = daPessoa(p);
   return Boolean(p.data.bio) || d.projetos.length + d.publicacoes.length + d.recursos.length > 0;
 };
+
+/** Instituições parceiras e seus projetos, a partir do campo `equipe` das fichas de projetos. */
+export const parceiras = [...new Set(projetos.flatMap((p) => p.data.equipe.map((e) => e.instituicao)))]
+  .filter((nome) => nome !== site.instituicao)
+  .sort(alfabetica)
+  .map((nome) => ({ nome, projetos: projetos.filter((p) => p.data.equipe.some((e) => e.instituicao === nome)) }));
+/** Projetos com financiamento informado. */
+export const financiados = projetos.filter((p) => p.data.financiamento);
 
 export const doProjeto = (p: Projeto) => ({
   publicacoes: publicacoes.filter((x) => inclui(x.data.projetos, p.id)),
