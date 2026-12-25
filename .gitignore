@@ -4,3 +4,6 @@ dist-previa/
 .astro/
 .DS_Store
 .env*
+# Ajustes locais do Impeccable
+.claude/settings.local.json
+.impeccable/config.local.json

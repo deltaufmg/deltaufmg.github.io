@@ -17,3 +17,10 @@ Site do delta em Astro, estático, para GitHub Pages. O usuário administra o si
 - Pessoas e publicações se ligam pelo nome (`variantes` cobre outras grafias).
 - `SITE_URL` e `BASE_PATH` vêm do GitHub Pages; use sempre `endereco()` para links internos.
 - Importações automáticas entram por pull request, nunca direto no site.
+
+## Impeccable
+
+Skill de design instalada a pedido do usuário, em `.claude/skills/impeccable`. O contexto que ela lê está em PRODUCT.md.
+
+- O DESIGN.md aprovado e o CONTENT.md prevalecem sobre qualquer orientação dela.
+- Os achados automáticos são sugestões. Se contrariarem o DESIGN.md, mantenha o DESIGN.md e avise.
