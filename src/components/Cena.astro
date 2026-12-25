@@ -9,9 +9,9 @@ interface Props {
   texto?: string;
   /** Texto de onde sai o desenho. Nas páginas principais é fixo: mudar o título não muda a arte. Nas fichas, é o título em português. */
   semente: string;
-  /** Seção da página: define a família da arte, em src/arte/arte.js. */
+  /** Seção da página: define o arranjo da arte, em src/arte/arte.js. */
   secao?: string;
-  /** Página de uma pessoa: herda a família da seção, com desenho próprio. */
+  /** Página de uma pessoa: tem um par próprio, tirado do nome. */
   ficha?: boolean;
 }
 const { idioma, titulo, lang, texto, semente, secao = '', ficha = false } = Astro.props;

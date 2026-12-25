@@ -47,23 +47,27 @@ Largura máxima de 77,5rem. Duas colunas na proporção 4:8 a partir de 860–90
 
 ## Arte
 
-O código está em `src/arte/arte.js`. Cada página principal tem a sua família, sem repetição:
+O código está em `src/arte/arte.js`. Um só fio percorre o site: **a resposta**. O elemento é uma metade de círculo feita de cinco faixas. A curva de uma metade termina onde começa a curva da outra.
 
-| Página | Família | Desenho |
-| --- | --- | --- |
-| Início | Emergência | Peças soltas que se organizam em flor, anel e onda e se desfazem |
-| Laboratório | Interseções | Círculos cujo encontro tem cor própria |
-| Pessoas | Redes | Núcleos que se aproximam, se ligam e se soltam |
-| Projetos | Conexões | Fitas que se cruzam e se refazem |
-| Publicações | Camadas | Folhas que deslizam umas sobre as outras e criam outra cor onde se cruzam |
-| Recursos | Encaixes | Peças iguais que formam uma figura, se soltam, giram e se encaixam de outro modo |
+- Linguagem: cada metade se dirige à outra e continua o que ela começou.
+- Tecnologia: a linha entre as metades é o meio; o que passa por ela segue em outra posição e com outra cor.
+- Design: deslocar e rearranjar as mesmas metades produz outras formas.
 
-- A página de uma pessoa herda a família da seção. As cores e o desenho saem do título, iguais em português e inglês.
-- Seção nova: enquanto não tiver família própria, o título escolhe uma das cinco famílias das páginas internas, e nada quebra. Para manter uma família por página, crie outra em `arte.js` e registre-a em `receitas`.
+| Página | Arranjo |
+| --- | --- |
+| Início | Um par que passa de círculo a espiral e, em seguida, assume o arranjo de cada página |
+| Laboratório | Dois diálogos lado a lado, com uma cor em comum |
+| Pessoas | Pares diferentes, cada um com o seu encaixe |
+| Projetos | Metades que retomam umas às outras em um percurso contínuo |
+| Publicações | Falas e respostas em linhas |
+| Recursos | As mesmas duas metades em várias combinações |
+
+- A página de uma pessoa tem um par próprio: cores, inclinação e encaixe saem do nome, iguais em português e inglês.
+- Seção nova: enquanto não tiver arranjo próprio, recebe um par tirado do título, e nada quebra. Para criar um arranjo, acrescente uma função em `arranjos`.
 - O desenho inicial é gerado na compilação e aparece sem JavaScript.
 - O fundo é transparente: a arte fica direto sobre a página, clara ou escura. Cor nova precisa aparecer bem nos dois.
-- Cinco paletas na constante `PALETAS`; as páginas principais têm receita própria em `receitas`.
-- Nenhuma forma aparece cortada. Cada uma surge e some aos poucos, já inteira, antes de tocar a borda. Vale também para a arte parada, no celular e no computador. Nas conexões, as fitas voltam na margem em curvas.
+- As mesmas seis cores em todo o site, na constante `CORES`.
+- Nenhuma forma aparece cortada. Cada uma surge e some aos poucos, já inteira, antes de tocar a borda. Vale também para a arte parada, no celular e no computador.
 - A arte é decorativa: a informação fica no texto.
 
 ## Movimento
