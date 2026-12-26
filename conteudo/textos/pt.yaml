@@ -44,10 +44,9 @@ laboratorio:
   texto: O delta reúne docentes e estudantes de graduação e pós-graduação em torno do design e das tecnologias digitais na educação linguística.
   sobre: Sobre
   sobre_texto:
-    - O delta emerge da necessidade de explorar as interseções entre tecnologias digitais e design no ensino e aprendizagem de línguas. Em um mundo cada vez mais digitalizado, o design transcende seu papel tradicional, tornando-se uma ferramenta essencial para o desenvolvimento de práticas pedagógicas que capacitem professores e aprendizes a (re)construírem significados, linguagens e mídias.
-    - Ao refletir sobre a integração do design nas práticas educacionais, buscamos promover uma formação linguística crítica e engajada, valorizando a autonomia e a criatividade de todos os envolvidos. Esse laboratório visa congregar docentes e estudantes de graduação e pós-graduação, criando um espaço colaborativo onde o design atua como um recurso transformador para a educação linguística.
-    - Com foco na análise de modelos, ferramentas e experiências em atividades de design para a integração de tecnologias na aprendizagem de línguas, o laboratório pretende contribuir para a formulação de práticas pedagógicas inovadoras e alinhadas às demandas tecnológicas contemporâneas.
-    - Nossa sede está localizada na sala 3004 da Faculdade de Letras da UFMG, onde funciona o Laboratório de Projetos Especiais. O espaço conta com infraestrutura tecnológica que inclui computadores, recursos multimídia e ambiente adequado para reuniões e atividades colaborativas. É um ambiente dedicado ao desenvolvimento de projetos, à atuação de grupos de pesquisa e à realização de ações formativas voltadas à cultura digital, à criatividade e à inovação educacional.
+    - "O delta parte das interseções entre design e tecnologias digitais no ensino e na aprendizagem de línguas. O design é entendido aqui para além de seu papel tradicional: orienta práticas pedagógicas em que professores e aprendizes (re)constroem significados, linguagens e mídias."
+    - "Docentes e estudantes de graduação e pós-graduação analisam modelos, ferramentas e experiências de design voltados à integração de tecnologias na aprendizagem de línguas. Esse trabalho busca uma formação linguística crítica e engajada, que valorize a autonomia e a criatividade de quem participa dela."
+    - "O delta tem sede na sala 3004 da Faculdade de Letras da UFMG, onde funciona o Laboratório de Projetos Especiais, com computadores, recursos multimídia e espaço para reuniões, grupos de pesquisa e ações formativas."
   conexoes: Explore por tema
   conexoes_texto: Toque em um tema para ver os projetos, as publicações e os recursos do laboratório ligados a ele.
   conexoes_resultado: Conteúdos ligados a {tema}

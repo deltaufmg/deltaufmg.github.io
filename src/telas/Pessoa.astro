@@ -23,7 +23,7 @@ const links = [
 <Cena idioma={idioma} secao="pessoas" ficha titulo={data.nome} semente={data.nome}><p class="caminho"><a href={endereco(idioma, 'pessoas')}>{t.pessoas.titulo}</a></p></Cena>
 <Bloco titulo={t.categorias[data.categoria]}>
   {data.foto && <Image src={data.foto.arquivo} alt={traduz(data.foto.alt, idioma).texto} width={480} class="foto" />}
-  {bio && <p class="medida bio" lang={bio.lang}>{bio.texto}</p>}
+  {bio && <p class="bio" lang={bio.lang}>{bio.texto}</p>}
   <ul class="links">{links.map(([nome, href]) => <li><Externo idioma={idioma} href={href} texto={nome} /></li>)}</ul>
 </Bloco>
 {ligados.projetos.length > 0 && <Bloco titulo={t.ficha.projetos} id="projetos"><Itens compacta idioma={idioma} itens={ligados.projetos.map((p) => itemProjeto(p, idioma))} /></Bloco>}
@@ -32,6 +32,6 @@ const links = [
 <style>
   .caminho { margin-bottom: 1.25rem; }
   .foto { width: min(320px, 100%); height: auto; margin-bottom: 1.5rem; }
-  .bio { margin-bottom: 1.25rem; }
+  .bio { margin-bottom: 1.25rem; max-width: 36em; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
   .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
 </style>

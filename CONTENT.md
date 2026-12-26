@@ -77,6 +77,8 @@ O site mostra só publicações a partir do ano em `publicacoes_desde`, em `cont
 
 `titulo` e `resumo` (pt e en), `tipo` (pesquisa, extensao, internacionalizacao, ensino ou ensino-extensao), `coordenacao` (uma ou mais pessoas, incluída a cocoordenação) e `participantes` (nomes dos arquivos de pessoas), `registro` (por exemplo, SIEX/UFMG e o número), `inicio`, `fim`, `financiamento`, `url`, `temas` e `ordem`.
 
+Quem participa ou participou de um projeto e não tem ficha em `conteudo/pessoas/` entra em `outros_participantes`, com o nome por extenso.
+
 Em projeto com outras instituições, use `equipe` no lugar de `coordenacao` e `participantes`. Os nomes são escritos por extenso, e quem está em `conteudo/pessoas/` ganha link sozinho:
 
 ```yaml

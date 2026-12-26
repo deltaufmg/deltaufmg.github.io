@@ -44,10 +44,9 @@ laboratorio:
   texto: delta brings together academic staff and undergraduate and graduate students around design and digital technologies in language education.
   sobre: About
   sobre_texto:
-    - delta emerges from the need to explore the intersections between digital technologies and design in language teaching and learning. In an increasingly digitalised world, design goes beyond its traditional role and becomes an essential tool for developing pedagogical practices that enable teachers and learners to (re)construct meanings, languages and media.
-    - By reflecting on the integration of design into educational practices, we seek to foster critical and engaged language education that values the autonomy and creativity of everyone involved. The laboratory brings together academic staff and undergraduate and graduate students in a collaborative space where design acts as a transformative resource for language education.
-    - With a focus on the analysis of models, tools and experiences in design activities for integrating technologies into language learning, the laboratory aims to contribute to innovative pedagogical practices aligned with contemporary technological demands.
-    - We are based in room 3004 of the Faculty of Letters at UFMG, home to the Special Projects Laboratory (Laboratório de Projetos Especiais). The space has computers, multimedia equipment and a suitable environment for meetings and collaborative activities. It is dedicated to the development of projects, the work of research groups and educational initiatives focused on digital culture, creativity and educational innovation.
+    - "delta starts from the intersections between design and digital technologies in language teaching and learning. Design is understood here beyond its traditional role: it guides pedagogical practices in which teachers and learners (re)construct meanings, languages and media."
+    - "Academic staff and undergraduate and graduate students analyse design models, tools and experiences for integrating technologies into language learning. This work seeks critical and engaged language education that values the autonomy and creativity of those who take part in it."
+    - "delta is based in room 3004 of the Faculty of Letters at UFMG, home to the Special Projects Laboratory (Laboratório de Projetos Especiais), with computers, multimedia equipment and space for meetings, research groups and educational activities."
   conexoes: Explore by theme
   conexoes_texto: Select a theme to see the laboratory’s projects, publications and resources linked to it.
   conexoes_resultado: Content linked to {tema}
