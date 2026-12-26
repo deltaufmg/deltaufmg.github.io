@@ -1,6 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { NOMES_DAS_CORES } from './lib/cores';
 
 /** Texto por idioma. O português é obrigatório; os demais entram quando houver tradução. */
 const texto = z.object({ pt: z.string() }).catchall(z.string());
@@ -19,7 +20,8 @@ const pessoas = defineCollection({
       lattes: z.url().optional(),
       orcid: z.string().regex(/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/).optional(),
       pagina: z.url().optional(),
-      foto: z.object({ arquivo: image(), alt: texto }).optional(),
+      /** Retrato recortado, com fundo transparente; `cor` escolhe a metade de baixo; sem ela, vale a primeira cor da arte da pessoa. */
+      foto: z.object({ arquivo: image(), cor: z.enum(NOMES_DAS_CORES).optional(), alt: texto }).optional(),
       bio: texto.optional(),
     }),
 });

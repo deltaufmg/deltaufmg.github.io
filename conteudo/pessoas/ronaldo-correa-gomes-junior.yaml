@@ -12,3 +12,9 @@ orcid: 0000-0003-4165-8629
 bio:
   pt: "Professor associado da Faculdade de Letras da UFMG, atua na graduação e no Programa de Pós-Graduação em Estudos Linguísticos, na linha Linguagem e Tecnologia. É doutor em Estudos Linguísticos pela UFMG, com período na University of Hong Kong, e especialista em Design Digital. Pesquisa letramentos críticos em inteligência artificial e a participação de professores e aprendizes de línguas no design de experiências de aprendizagem."
   en: "Associate Professor at the Faculty of Letters, UFMG, teaching at undergraduate level and in the Graduate Programme in Linguistic Studies, in the Language and Technology research line. Holds a PhD in Linguistic Studies from UFMG, with a research period at the University of Hong Kong, and a specialisation in Digital Design. Research focuses on critical AI literacies and on how language teachers and learners take part in the design of learning experiences."
+foto:
+  arquivo: ./ronaldo-correa-gomes-junior.webp
+  cor: violeta
+  alt:
+    pt: "Retrato de Ronaldo Gomes Junior, de óculos, barba, brincos de argola e gola alta preta."
+    en: "Portrait of Ronaldo Gomes Junior, with glasses, a beard, hoop earrings and a black turtleneck."
