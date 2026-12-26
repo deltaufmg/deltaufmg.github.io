@@ -47,6 +47,8 @@ h2 { font-weight: 400; font-size: var(--t-secao); line-height: 1.25; letter-spac
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  /* À parte: navegador que não conhece o seletor ignoraria a regra inteira. */
+  *::details-content { transition: none !important; }
 }
 @media print {
   .topo nav, .topo button, .pular { display: none; }
