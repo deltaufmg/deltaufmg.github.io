@@ -1,7 +1,15 @@
 @import '@fontsource-variable/albert-sans/index.css';
 @import './tokens.css';
 
-@view-transition { navigation: auto; }
+/* Entre as páginas: o topo fica, o texto troca e a arte se reorganiza (ver Cena.astro; ligada em Base.astro). Sem suporte no navegador, a arte faz a passagem do mesmo modo. */
+::view-transition { background: var(--fundo); }
+::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: var(--chega); }
+::view-transition-old(root) { animation: some 0.14s ease-in both; }
+::view-transition-new(root) { animation: surge 0.36s 0.13s var(--chega) both; }
+:root[data-passagem]::view-transition-old(arte) { display: none; }
+:root[data-passagem]::view-transition-new(arte) { animation: none; }
+@keyframes some { to { opacity: 0; } }
+@keyframes surge { from { opacity: 0; } }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: var(--e3); -webkit-text-size-adjust: 100%; }
@@ -21,6 +29,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 a { color: var(--acento); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; border-radius: 2px; }
+::selection { background: var(--acento); color: var(--fundo); }
 [hidden] { display: none !important; }
 
 h1 { font-weight: 300; font-size: var(--t-cena); line-height: 1; letter-spacing: -0.045em; margin-left: -0.05em; }
@@ -28,13 +37,15 @@ h2 { font-weight: 400; font-size: var(--t-secao); line-height: 1.25; letter-spac
 
 .caixa { width: 100%; max-width: var(--largura); margin-inline: auto; padding-inline: var(--margem); }
 .apoio { color: var(--apoio); }
+/* Link dentro de uma lista de dados: legível como link, sem disputar com o título. */
+.discreto { color: inherit; text-decoration-color: var(--apoio); transition: color var(--rapido), text-decoration-color var(--rapido); }
+.discreto:hover { color: var(--acento); text-decoration-color: currentColor; }
 .medida { max-width: 38em; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pular { position: absolute; left: var(--margem); top: -5rem; padding: 0.75rem 1rem; background: var(--tinta); color: var(--fundo); z-index: 2; }
 .pular:focus { top: 0.5rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @media print {

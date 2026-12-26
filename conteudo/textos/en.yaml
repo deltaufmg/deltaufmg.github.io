@@ -26,6 +26,8 @@ interface:
   licenca: Content licensed under
   ver_todos_recursos: All resources
   ver_todos_projetos: All projects
+  ver_todas_publicacoes: All publications
+  menu_rodape: Footer
   externo: opens on another site
   lider: head
   nao_encontrada: page not found

@@ -9,7 +9,8 @@
  * Cada página principal tem um arranjo; o início passa por todos.
  * arte() devolve { html, anima }:
  * - html: o desenho inicial, gerado na compilação; aparece mesmo sem JavaScript.
- * - anima(g, laco): põe em movimento o desenho que já está na página.
+ * - anima(g, laco, de): põe em movimento o desenho que já está na página e devolve uma função que informa onde está cada metade.
+ *   Com `de`, as metades da página anterior se reorganizam no arranjo desta: é a transição entre as páginas.
  * O fundo é transparente e nenhuma forma toca a borda da área.
  * O mesmo título produz sempre o mesmo desenho: página nova não pede arte feita à mão.
  */
@@ -128,6 +129,19 @@ const arranjos = {
     return dupla(156 + a * 216, 122 + b * 198, 82, ((a + b) % 4) * 45 + p * 90, [0, 1, 2, 1][a], c1, c2, i & 1);
   },
 };
+/** Leva a metade i do arranjo anterior ao atual, no instante t da passagem. */
+function passa(i, t, antes, agora) {
+  // A metade que sai encolhe onde está; a que entra cresce no seu lugar, depois que as outras se afastam.
+  if (agora[5]) return [antes[0], antes[1], antes[2] * (1 - suave(t / 1000)), antes[3], antes[4], antes[5]];
+  if (antes[5]) return [agora[0], agora[1], agora[2] * suave((t - 1300 - i * 18) / 1200), agora[3], agora[4]];
+  const m = suave((t - i * 18) / 2000);
+  const volta = ((((agora[3] - antes[3]) % 360) + 540) % 360) - 180;
+  return [mix(antes[0], agora[0], m), mix(antes[1], agora[1], m), mix(antes[2], agora[2], m), antes[3] + volta * m, agora[4]];
+}
+/** Duração de uma passagem; entre páginas, ela corre mais depressa. */
+const PASSAGEM = 3300;
+const PRESSA = 1.9;
+
 const PAGINAS = ['inicio', 'laboratorio', 'pessoas', 'projetos', 'publicacoes', 'recursos'];
 
 /** Páginas sem arranjo próprio e fichas de pessoas: um par, com cores, inclinação e encaixe tirados do título. */
@@ -147,14 +161,9 @@ function inicio(i, z) {
   const t = z - n * CICLO;
   // Cada arranjo conta o próprio tempo desde que entra: nenhuma metade muda de ponta durante a passagem.
   const agora = arranjos[PAGINAS[n % 6]](i, t);
-  if (n === 0 || t > 3300) return agora;
+  if (n === 0 || t > PASSAGEM) return agora;
   const antes = arranjos[PAGINAS[(n + 5) % 6]](i, t + CICLO);
-  // A metade que sai encolhe onde está; a que entra cresce no seu lugar, depois que as outras se afastam.
-  if (agora[5]) return [antes[0], antes[1], antes[2] * (1 - suave(t / 1000)), antes[3], antes[4]];
-  if (antes[5]) return [agora[0], agora[1], agora[2] * suave((t - 1300 - i * 18) / 1200), agora[3], agora[4]];
-  const m = suave((t - i * 18) / 2000);
-  const volta = ((((agora[3] - antes[3]) % 360) + 540) % 360) - 180;
-  return [mix(antes[0], agora[0], m), mix(antes[1], agora[1], m), mix(antes[2], agora[2], m), antes[3] + volta * m, agora[4]];
+  return passa(i, t, antes, agora);
 }
 
 const transforma = ([x, y, R, a]) => `translate(${n1(x)} ${n1(y)}) rotate(${n1(a)}) scale(${(R / 100).toFixed(3)})`;
@@ -165,25 +174,42 @@ export function arte(titulo, secao = '', ficha = false) {
   const onde = ficha || !arranjos[secao] ? par(titulo) : secao === 'inicio' ? inicio : arranjos[secao];
   // Só entram no desenho as metades que a página usa em algum momento.
   const total = onde === inicio ? METADES : Array.from({ length: METADES }, (_, i) => i).filter((i) => !onde(i, 0)[5]).length;
-  const html = Array.from({ length: total }, (_, i) => {
-    const metade = onde(i, 0);
+  const desenha = (quantas, pose) => Array.from({ length: quantas }, (_, i) => {
+    const metade = pose(i, 0);
     const faixas = Array.from({ length: FAIXAS }, (_, k) => {
       const r = ((k + 0.5) / FAIXAS) * 100;
       return `<path class="fita" fill="none" stroke-width="12.4" style="stroke:${corDaFaixa(metade[4], k)}" d="M${-r} .3V0A${r} ${r} 0 0 1 ${r} 0V.3"/>`;
     }).join('');
     return `<g transform="${transforma(metade)}">${faixas}</g>`;
   }).join('');
-  const anima = (g, laco) => {
+  const anima = (g, laco, de) => {
+    // Entre páginas nada surge do vazio: as metades que faltam saem de dentro das que já estão na tela e crescem a caminho do seu lugar; as que sobram fazem o percurso contrário.
+    const vindas = de?.filter((m) => !m[5]);
+    const passando = Boolean(vindas?.length);
+    const encolhida = ([x, y, , a], [, , , , cor]) => [x, y, 0, a, cor];
+    const usadas = Array.from({ length: METADES }, (_, i) => i).filter((i) => !onde(i, 0)[5]).length;
+    const antes = (i) => vindas[i] ?? encolhida(vindas[i % vindas.length], onde(i, 0));
+    const depois = (i, z) => (i < usadas ? onde(i, z) : encolhida(onde(i % usadas, z), vindas[i] ?? some(i)));
+    const pose = (i, z) => (!passando || z * PRESSA > PASSAGEM ? onde(i, z) : passa(i, z * PRESSA, antes(i), depois(i, z)));
+    if (passando) g.innerHTML = desenha(Math.max(total, vindas.length), antes);
     const nos = [...g.children];
-    const cores = nos.map((_, i) => String(onde(i, 0)[4]));
-    laco((z) => nos.forEach((no, i) => {
-      const metade = onde(i, z);
-      no.setAttribute('transform', transforma(metade));
-      const cor = String(metade[4]);
-      if (cores[i] === cor) return;
-      cores[i] = cor;
-      [...no.children].forEach((f, k) => { f.style.stroke = corDaFaixa(metade[4], k); });
-    }));
+    const cores = nos.map((_, i) => String((passando ? antes(i) : onde(i, 0))[4]));
+    let atuais = nos.map((_, i) => pose(i, 0));
+    laco((z) => {
+      // Terminada a passagem, saem as metades que só a página anterior usava.
+      if (nos.length > total && z * PRESSA > PASSAGEM) nos.splice(total).forEach((no) => no.remove());
+      atuais = nos.map((no, i) => {
+        const metade = pose(i, z);
+        no.setAttribute('transform', transforma(metade));
+        const cor = String(metade[4]);
+        if (cores[i] !== cor) {
+          cores[i] = cor;
+          [...no.children].forEach((f, k) => { f.style.stroke = corDaFaixa(metade[4], k); });
+        }
+        return metade;
+      });
+    });
+    return () => atuais.map(([x, y, R, a, cor]) => [x, y, R, a, cor, R < 1]);
   };
-  return { html, anima };
+  return { html: desenha(total, onde), anima };
 }

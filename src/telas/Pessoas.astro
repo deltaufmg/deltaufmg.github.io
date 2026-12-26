@@ -28,7 +28,7 @@ const ligacoes = (p: Pessoa) => {
               : p.data.nome}
           </p>
           {p.data.lider && <p class="apoio">{t.interface.lider}</p>}
-          {ligacoes(p).length > 0 && <ul class="ligacoes">{ligacoes(p).map((l) => <li><a href={l.href}>{l.texto}<span class="oculto"> ({p.data.nome})</span></a></li>)}</ul>}
+          {ligacoes(p).length > 0 && <ul class="ligacoes apoio">{ligacoes(p).map((l) => <li><a href={l.href} class="discreto">{l.texto}<span class="oculto"> ({p.data.nome})</span></a></li>)}</ul>}
         </li>
       ))}
     </ul>
