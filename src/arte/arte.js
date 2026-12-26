@@ -18,7 +18,7 @@ export const LARGURA = 960;
 export const ALTURA = 640;
 
 /** As mesmas seis cores em todo o site. Nenhuma representa uma área do laboratório. */
-const CORES = ['#1f5bff', '#ff5fae', '#ffb800', '#12a065', '#6b35e6', '#ff6a2b'];
+export const CORES = ['#1f5bff', '#ff5fae', '#ffb800', '#12a065', '#6b35e6', '#ff6a2b'];
 const [AZ, RO, AM, VE, VI, LA] = [0, 1, 2, 3, 4, 5];
 const METADES = 40;
 const FAIXAS = 5;

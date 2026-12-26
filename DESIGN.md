@@ -5,7 +5,7 @@ Direção aprovada: base clara e tipografia leve, com muito espaço em branco, e
 ## Princípios
 
 1. Sutileza: o laboratório reúne perspectivas diferentes de design. Nenhuma forma ou cor representa um eixo ou área.
-2. Um momento de cor por página: a arte da abertura. O restante é neutro.
+2. Um momento de cor por página: a arte da abertura. O restante é neutro. Na página de uma pessoa, o fundo do retrato repete uma das cores da arte.
 3. Conteúdo novo nunca exige arte nova.
 4. Listas e linhas finas no lugar de cards, sombras e botões arredondados.
 
@@ -70,6 +70,13 @@ O código está em `src/arte/arte.js`. Um só fio percorre o site: **a resposta*
 - As mesmas seis cores em todo o site, na constante `CORES`.
 - Nenhuma forma aparece cortada. Cada uma surge e some aos poucos, já inteira, antes de tocar a borda. Vale também para a arte parada, no celular e no computador.
 - A arte é decorativa: a informação fica no texto.
+
+## Retratos
+
+Na página de cada pessoa, o rosto recortado sobre uma cor lisa da arte (`CORES`), a pedido do laboratório. A cor é uma das duas do par que já está na abertura da página, para que retrato e arte formem um conjunto.
+
+- Quadrado, sem moldura nem canto arredondado. Da cabeça ao começo dos ombros: o lado mede 1,4 vez a altura do rosto (do topo da cabeça ao queixo), com 13% de folga acima.
+- Arquivo WebP com fundo transparente, até 800 px. O recorte não altera rosto, pele, cabelo nem roupa.
 
 ## Imagem de compartilhamento
 

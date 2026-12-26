@@ -5,3 +5,9 @@ lattes: http://lattes.cnpq.br/3330768452078808
 bio:
   pt: "Mestranda em Estudos Linguísticos na UFMG e licenciada em Letras – Inglês pela Unimontes. Pesquisa a inteligência artificial no ensino de língua inglesa em Minas Gerais, com atenção às desigualdades de infraestrutura."
   en: "Master’s student in Linguistic Studies at UFMG, with a teaching degree in English from Unimontes. Research addresses artificial intelligence in English language teaching in the state of Minas Gerais, with attention to inequalities in infrastructure."
+foto:
+  arquivo: ./roberta-carvalho-santana.webp
+  cor: laranja
+  alt:
+    pt: "Retrato de Roberta Santana, que sorri e tem cabelos escuros, longos e ondulados."
+    en: "Portrait of Roberta Santana, smiling, with long, dark, wavy hair."

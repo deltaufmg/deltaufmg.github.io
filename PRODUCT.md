@@ -40,7 +40,7 @@ Laboratório que atua na interseção entre design, educação linguística e te
 
 ## Evidence on Hand
 
-Pessoas, projetos, publicações e recursos reais em `conteudo/`. Não há fotos dos integrantes nem depoimentos. Nada disso deve ser inventado: campo sem fonte fica vazio.
+Pessoas, projetos, publicações e recursos reais em `conteudo/`. Parte dos integrantes já tem foto. Não há depoimentos. Nada disso deve ser inventado: campo sem fonte fica vazio.
 
 ## Product Principles
 
