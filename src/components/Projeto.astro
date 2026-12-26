@@ -17,7 +17,7 @@ const gente = (refs: { id: string }[]) => refs.map((r) => ({ nome: pessoas.find(
 const nomes = (lista: string[], instituicao = '') => lista.map((nome) => ({ nome, instituicao }));
 const equipes = [
   { titulo: t.ficha.coordenacao, lista: [...gente(data.coordenacao), ...data.equipe.flatMap((e) => nomes(e.coordenacao, e.instituicao))] },
-  { titulo: t.ficha.participantes, lista: gente(data.participantes) },
+  { titulo: t.ficha.participantes, lista: [...gente(data.participantes), ...nomes(data.outros_participantes)] },
   ...data.equipe.map((e) => ({ titulo: e.instituicao, lista: nomes(e.participantes) })),
 ].filter((e) => e.lista.length);
 const periodo = data.inicio && `${data.inicio}–${data.fim ?? ''}`;

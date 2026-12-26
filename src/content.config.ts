@@ -33,6 +33,8 @@ const projetos = defineCollection({
     resumo: texto,
     coordenacao: z.array(reference('pessoas')).default([]),
     participantes: z.array(reference('pessoas')).default([]),
+    /** Nomes por extenso de quem participa ou participou do projeto e não tem ficha em pessoas. */
+    outros_participantes: z.array(z.string()).default([]),
     /** Projeto com outras instituições: nomes por instituição. Quem está em pessoas ganha link pelo nome. */
     equipe: z.array(z.object({
       instituicao: z.string(),

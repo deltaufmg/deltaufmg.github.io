@@ -4,7 +4,9 @@ titulo:
 tipo: extensao
 registro: SIEX/UFMG 405410
 coordenacao: [ronaldo-correa-gomes-junior, carlos-henrique-rodrigues-valadares]
-participantes: [alice-brandao-azevedo-alves, elaine-teixeira-da-silva, mateus-alves-dos-santos]
+participantes: [alice-brandao-azevedo-alves, mateus-alves-dos-santos]
+# Participantes que não estão em conteudo/pessoas/.
+outros_participantes: [Elaine Teixeira da Silva]
 inicio: 2025
 fim: 2030
 resumo:
