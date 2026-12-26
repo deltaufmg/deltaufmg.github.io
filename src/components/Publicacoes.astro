@@ -33,7 +33,7 @@ const local = (d: Publicacao['data'], editora: (string | undefined)[]) =>
         <p class="titulo">{link ? <Externo idioma={idioma} href={link} lang={lang} texto={d.titulo} /> : <span lang={lang}>{d.titulo}</span>}</p>
         <p>{d.autores.map((a, i) => {
           const pessoa = pessoaPorNome(a);
-          return <Fragment>{pessoa && temPagina(pessoa) ? <a href={endereco(idioma, 'pessoas', pessoa.id)}>{a}</a> : a}{separador(i, d.autores.length)}</Fragment>;
+          return <Fragment>{pessoa && temPagina(pessoa) ? <a href={endereco(idioma, 'pessoas', pessoa.id)} class="discreto">{a}</a> : a}{separador(i, d.autores.length)}</Fragment>;
         })}</p>
         {dentroDoLivro ? d.paginas && <p class="apoio">p. {d.paginas}</p>
           : l ? <p class="apoio">{t.tipos[d.tipo]}. {t.publicacoes.em} <cite>{l.url && l.titulo ? <Externo idioma={idioma} href={l.url} texto={l.titulo} /> : l.titulo}</cite>{l.org.length > 0 && `, ${t.publicacoes.organizado_por} ${lista.format(l.org)}`}{resto && `. ${resto}`}</p>

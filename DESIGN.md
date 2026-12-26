@@ -25,7 +25,7 @@ Definidas em `src/styles/tokens.css`, com valores para fundo claro e escuro.
 | `--linha` | #dfe1e6 | #29303f | Divisões |
 | `--acento` | #0a55d6 | #7cb8ff | Links e foco |
 
-As cores `--logo-*` são só para desenho, nunca para texto. O site segue a preferência do sistema até que a pessoa escolha um fundo.
+As cores `--logo-*` são só para desenho, nunca para texto. O azul de `--acento` marca links de ação e títulos de livros. Nomes de pessoas, contagens e outros links em listas de dados usam a classe `discreto`: cor do texto, com sublinhado. O site segue a preferência do sistema até que a pessoa escolha um fundo.
 
 ## Tipografia
 
@@ -40,7 +40,8 @@ Largura máxima de 77,5rem. Duas colunas na proporção 4:8 a partir de 860–90
 ## Componentes
 
 - `Cena`: abertura de todas as páginas, com texto e arte lado a lado.
-- `Bloco`: seção com título à esquerda.
+- `Bloco`: seção com título à esquerda; em tela larga, o título acompanha a leitura.
+- `Rodape`: logo, instituição, seções do site, contato e redes, na mesma grade das páginas.
 - `Itens` e `Publicacoes`: listas.
 - `Conexoes`: seção Explore por tema, só na página Laboratório; abre com um tema escolhido e diz em uma frase o que está à mostra; as linhas usam as cores da logo e só aparecem para o tema escolhido.
 - `Externo`: link para outro site, com seta e aviso para leitores de tela.
@@ -77,6 +78,8 @@ Logo, nome e subtítulo à esquerda; a arte do início à direita, sobre fundo b
 ## Movimento
 
 `--rapido` (0,2 s) para estados e `--lento` (0,7 s) para o traçado das conexões. A arte se move devagar, para quando sai da tela e tem um botão de pausa, exigido pela WCAG 2.2.2. A preferência por menos movimento desliga tudo.
+
+**Passagem entre páginas.** É o único momento de movimento marcante, e também parte da resposta: as metades da arte de uma página se reorganizam no arranjo da seguinte. As que faltam saem de dentro das que já estão na tela; as que sobram se recolhem nelas. O topo fica no lugar, o traço do menu desliza até a nova seção e o texto troca em menos de meio segundo, sem esperar a arte. Ao trocar de idioma, a arte segue de onde estava. Arranjo novo entra na passagem sozinho. Quem pausou a arte vê só a troca do texto. O resto do site não ganha animação de entrada.
 
 ## Acessibilidade
 

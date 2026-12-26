@@ -19,7 +19,7 @@ const t = textos(idioma);
     {parceiras.map((i) => (
       <li>
         <p class="nome">{i.nome}</p>
-        <ul class="apoio">{i.projetos.map((p) => { const n = traduz(p.data.titulo, idioma); return <li><a href={enderecoProjeto(idioma, p.id)} lang={n.lang}>{n.texto}</a></li>; })}</ul>
+        <ul class="apoio">{i.projetos.map((p) => { const n = traduz(p.data.titulo, idioma); return <li><a href={enderecoProjeto(idioma, p.id)} class="discreto" lang={n.lang}>{n.texto}</a></li>; })}</ul>
       </li>
     ))}
     {site.parcerias.map((p) => <li class="nome"><Externo idioma={idioma} href={p.url} texto={traduz(p.nome, idioma).texto} /></li>)}
@@ -31,7 +31,7 @@ const t = textos(idioma);
       {financiados.map((p) => { const n = traduz(p.data.titulo, idioma); return (
         <li>
           <p class="nome">{p.data.financiamento}</p>
-          <p class="apoio"><a href={enderecoProjeto(idioma, p.id)} lang={n.lang}>{n.texto}</a></p>
+          <p class="apoio"><a href={enderecoProjeto(idioma, p.id)} class="discreto" lang={n.lang}>{n.texto}</a></p>
         </li>
       ); })}
     </ul>

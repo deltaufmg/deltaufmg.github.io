@@ -26,6 +26,8 @@ interface:
   licenca: Conteúdo sob licença
   ver_todos_recursos: Todos os recursos
   ver_todos_projetos: Todos os projetos
+  ver_todas_publicacoes: Todas as publicações
+  menu_rodape: Rodapé
   externo: abre em outro site
   lider: líder
   nao_encontrada: página não encontrada

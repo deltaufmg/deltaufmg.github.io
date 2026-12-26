@@ -10,5 +10,9 @@ const { titulo, id, denso = false } = Astro.props;
 <style>
   section { display: grid; gap: 1.25rem 3rem; padding-block: var(--e5); }
   .denso { padding-block: 1.6rem; }
-  @media (min-width: 900px) { section { grid-template-columns: 4fr 8fr; } }
+  @media (min-width: 900px) {
+    section { grid-template-columns: 4fr 8fr; }
+    /* Em seção longa, o título acompanha a leitura. */
+    h2 { position: sticky; top: var(--e3); align-self: start; }
+  }
 </style>

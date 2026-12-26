@@ -28,6 +28,16 @@ const t = textos(idioma).interface;
     <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <g set:html={html} />
     </svg>
+    {/* Antes de a página aparecer, a arte volta ao ponto em que estava na página anterior; o código abaixo a leva ao novo arranjo. */}
+    <script is:inline>
+      try {
+        const s = JSON.parse(sessionStorage.getItem('delta-arte'));
+        if (s && Date.now() - s.quando < 15000 && localStorage.getItem('delta-movimento') !== 'parado' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.querySelector('.arte svg > g').innerHTML = s.html;
+          document.documentElement.dataset.passagem = '';
+        }
+      } catch {}
+    </script>
     <button type="button" hidden data-pausar={t.pausar} data-mover={t.mover}>
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="pausa" d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor" /><path class="toca" d="M4 2v12l9-6z" fill="currentColor" /></svg>
       <span class="oculto"></span>
@@ -35,14 +45,15 @@ const t = textos(idioma).interface;
   </div>
 </div>
 <style>
-  .cena { display: grid; gap: 1.6rem 3rem; padding-block: clamp(0.5rem, 2vw, 1.5rem) var(--e5); }
+  .cena { display: grid; gap: 1.6rem 3rem; padding-block: clamp(0.5rem, 2vw, 1.5rem) var(--e3); }
   h1 { font-size: var(--t-cena); line-height: 1.05; letter-spacing: -0.04em; }
   .capa h1 { font-size: var(--t-capa); }
   .ficha h1 { font-size: var(--t-ficha); line-height: 1.12; letter-spacing: -0.03em; }
   p { margin-top: 1.1rem; max-width: 34em; font-size: 1.125rem; }
-  .arte { position: relative; align-self: start; }
+  .arte { position: relative; align-self: start; view-transition-name: arte; }
   .arte > svg { width: 100%; height: auto; }
   .arte :global(.fita) { transition: stroke 0.9s; }
+  :global([data-passagem]) .arte :global(.fita) { transition-duration: 0.4s; }
   button { position: absolute; left: -0.875rem; top: 100%; width: 44px; height: 44px; display: grid; place-items: center; color: var(--apoio); }
   button:hover { color: var(--tinta); }
   button:focus-visible { outline-offset: -4px; }
@@ -60,6 +71,7 @@ const t = textos(idioma).interface;
   const area = document.querySelector<HTMLElement>('.arte');
   const botao = area?.querySelector('button');
   const g = area?.querySelector('svg > g');
+  const raiz = document.documentElement;
 
   if (area && botao && g && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let parada = false;
@@ -87,7 +99,35 @@ const t = textos(idioma).interface;
       botao.querySelector('span')!.textContent = (parada ? botao.dataset.mover : botao.dataset.pausar) ?? '';
     };
 
-    arte(area.dataset.semente!, area.dataset.secao, 'ficha' in area.dataset).anima(g, (f: (t: number) => void) => { quadro = f; });
+    const desenho = arte(area.dataset.semente!, area.dataset.secao, 'ficha' in area.dataset);
+    let onde: () => unknown[];
+    /** Põe a arte em movimento a partir do que a página anterior deixou, se houver. */
+    const comeca = () => {
+      let antes: { semente: string; tempo: number; poses: unknown[] } | undefined;
+      try {
+        if ('passagem' in raiz.dataset) antes = JSON.parse(sessionStorage.getItem('delta-arte')!);
+        sessionStorage.removeItem('delta-arte');
+      } catch {}
+      // Mesma arte em outro idioma: segue de onde estava.
+      const mesma = antes?.semente === area.dataset.semente;
+      tempo = mesma ? antes!.tempo : 0;
+      if (mesma || !antes) g.innerHTML = desenho.html;
+      onde = desenho.anima(g, (f: (t: number) => void) => { quadro = f; }, mesma ? undefined : antes?.poses);
+      if (mesma) quadro?.(tempo);
+      setTimeout(() => delete raiz.dataset.passagem, 1000);
+    };
+    comeca();
+    addEventListener('pagehide', () => {
+      if (parada) return;
+      try { sessionStorage.setItem('delta-arte', JSON.stringify({ quando: Date.now(), semente: area.dataset.semente, tempo, poses: onde(), html: g.innerHTML })); } catch {}
+    });
+    // Ao voltar pelo navegador, a página reaparece como estava; a arte também faz a passagem.
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted || parada) return;
+      raiz.dataset.passagem = '';
+      comeca();
+      segue();
+    });
     if (quadro) {
       botao.hidden = false;
       rotula();

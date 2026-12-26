@@ -13,6 +13,7 @@ const t = textos(idioma);
 const nome = `delta – ${t.subtitulo.toLowerCase()}`;
 const tituloCompleto = titulo ? `${titulo} | delta` : nome;
 const icone = await getImage({ src: logo, width: 64, format: 'png' });
+const toque = await getImage({ src: logo, width: 180, height: 180, format: 'png', background: '#ffffff' });
 const imagem = await getImage({ src: logo, width: 630, format: 'png' });
 // Aparece quando alguém compartilha um link do site. Gerada por `npm run compartilhar`; idioma sem imagem usa a do português.
 const cartoes = import.meta.glob<ImageMetadata>('../assets/compartilhar-*.png', { import: 'default', eager: true });
@@ -38,7 +39,10 @@ const dados = {
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
     <script is:inline>try{const t=localStorage.getItem('delta-tema');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+    {/* Na própria página, e não na folha de estilo: o navegador precisa saber da transição antes do primeiro desenho. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <link rel="icon" type="image/png" href={icone.src} />
+    <link rel="apple-touch-icon" href={toque.src} />
     {pagina ? (
       <Fragment>
         <link rel="canonical" href={absoluto(endereco(idioma, pagina, item))} />
