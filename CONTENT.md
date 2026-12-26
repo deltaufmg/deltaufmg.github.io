@@ -21,11 +21,11 @@ Só `nome` e `categoria` são obrigatórios. Quem sai do grupo passa a `categori
 ```yaml
 foto:
   arquivo: ./nome-completo.webp  # na mesma pasta; rosto recortado, fundo transparente
-  cor: azul                      # azul, rosa, amarelo, verde, violeta ou laranja
+  cor: azul                      # opcional: azul, rosa, amarelo, verde, violeta ou laranja
   alt: { pt: Descrição da imagem, en: Image description }
 ```
 
-O site aplica a cor atrás do retrato; para trocar o fundo, basta mudar `cor`. Prefira uma das duas cores da arte que já aparece na página da pessoa e distribua as seis cores pela equipe. O enquadramento está em DESIGN.md. A foto aparece na página própria da pessoa, não na lista da página Pessoas.
+O site desenha as duas metades atrás do retrato, com as cores da arte da página da pessoa. `cor` escolhe qual delas fica embaixo, para variar entre pessoas com as mesmas cores. O enquadramento está em DESIGN.md. A foto aparece na página própria da pessoa, não na lista da página Pessoas.
 
 Todas as pessoas aparecem na página Pessoas, por categoria, com a contagem do que está ligado a cada uma. A pessoa ganha página própria quando houver minibiografia, projeto, publicação ou recurso ligado a ela. A ligação com publicações é feita pelo nome; outras formas do nome entram em `variantes`.
 

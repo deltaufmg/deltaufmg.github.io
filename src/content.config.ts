@@ -20,8 +20,8 @@ const pessoas = defineCollection({
       lattes: z.url().optional(),
       orcid: z.string().regex(/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/).optional(),
       pagina: z.url().optional(),
-      /** Retrato recortado, com fundo transparente; `cor` é o fundo que o site aplica. */
-      foto: z.object({ arquivo: image(), cor: z.enum(NOMES_DAS_CORES), alt: texto }).optional(),
+      /** Retrato recortado, com fundo transparente; `cor` escolhe a metade de baixo; sem ela, vale a primeira cor da arte da pessoa. */
+      foto: z.object({ arquivo: image(), cor: z.enum(NOMES_DAS_CORES).optional(), alt: texto }).optional(),
       bio: texto.optional(),
     }),
 });

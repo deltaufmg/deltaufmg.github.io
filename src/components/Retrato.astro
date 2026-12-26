@@ -1,0 +1,35 @@
+---
+/** Rosto recortado diante das duas metades da arte, cheias e deslocadas. As cores e a inclinação saem do nome da pessoa. */
+import type { CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { coresDoPar, giroDoRetrato } from '../arte/arte.js';
+import { cor } from '../lib/cores';
+import { traduz } from '../lib/idiomas';
+interface Props { idioma: string; nome: string; foto: NonNullable<CollectionEntry<'pessoas'>['data']['foto']> }
+const { idioma, nome, foto } = Astro.props;
+const alt = traduz(foto.alt, idioma);
+const imagem = await getImage({ src: foto.arquivo, width: Math.min(640, foto.arquivo.width) });
+
+const RAIO = 172;
+const DESVIO = 17;
+const LADO = 340;
+const giro = giroDoRetrato(nome);
+const par = coresDoPar(nome);
+const baixo = foto.cor ? cor(foto.cor) : par[0];
+const cima = par.find((c) => c !== baixo)!;
+const x = Math.cos((giro * Math.PI) / 180) * DESVIO;
+const y = Math.sin((giro * Math.PI) / 180) * DESVIO;
+const metades = [
+  { cor: cima, lugar: `translate(${200 - x} ${200 - y}) rotate(${giro})` },
+  { cor: baixo, lugar: `translate(${200 + x} ${200 + y}) rotate(${giro + 180})` },
+];
+---
+<svg viewBox="0 0 400 400" role="img" aria-label={alt.texto} lang={alt.lang}>
+  {metades.map((m) => <path transform={m.lugar} d={`M${-RAIO} .4A${RAIO} ${RAIO} 0 0 1 ${RAIO} .4Z`} fill={m.cor} />)}
+  {/* A cabeça fica livre; os ombros seguem a curva da metade de baixo. */}
+  <clipPath id="retrato"><circle cx={200 + x} cy={200 + y} r={RAIO} /><path d="M0 0H400V200H0z" /></clipPath>
+  <g clip-path="url(#retrato)"><image href={imagem.src} x={200 + x - LADO / 2} y={200 + y + RAIO - LADO} width={LADO} height={LADO} /></g>
+</svg>
+<style>
+  svg { display: block; width: min(300px, 100%); height: auto; }
+</style>

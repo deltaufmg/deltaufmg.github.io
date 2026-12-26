@@ -144,11 +144,22 @@ const PRESSA = 1.9;
 
 const PAGINAS = ['inicio', 'laboratorio', 'pessoas', 'projetos', 'publicacoes', 'recursos'];
 
+const duasCores = (r) => {
+  const c1 = Math.floor(r() * 6);
+  return [c1, (c1 + 1 + Math.floor(r() * 5)) % 6];
+};
+/** As duas cores do par de uma pessoa, para o retrato repetir as da arte. */
+export const coresDoPar = (titulo) => duasCores(sorteio('p' + titulo)).map((c) => CORES[c]);
+/** Inclinação do retrato: sai do nome e fica perto da horizontal, para os ombros caberem na metade de baixo. */
+export const giroDoRetrato = (titulo) => {
+  const r = sorteio('retrato ' + titulo);
+  return (r() < 0.5 ? -1 : 1) * (17 + r() * 12);
+};
+
 /** Páginas sem arranjo próprio e fichas de pessoas: um par, com cores, inclinação e encaixe tirados do título. */
 function par(titulo) {
   const r = sorteio('p' + titulo);
-  const c1 = Math.floor(r() * 6);
-  const c2 = (c1 + 1 + Math.floor(r() * 5)) % 6;
+  const [c1, c2] = duasCores(r);
   const giro = r() * 180;
   const inicio = 1 + Math.floor(r() * 2);
   const valores = r() > 0.5 ? [inicio, 0, 1, 3] : [inicio, 3, 1, 0];
