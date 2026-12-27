@@ -167,4 +167,9 @@ export function recursoZenodo(r) {
 }
 
 export const nomeFicha = (p) => `${p.ano}-${slug(p.titulo).split('-').slice(0, 6).join('-')}`;
+/** Troca o nome importado pela grafia da ficha da pessoa quando a diferença é só de acento: bases externas trazem "Junior" por "Júnior". */
+export const comGrafia = (p, nomes) => {
+  const grafia = new Map(nomes.map((n) => [slug(n), n]));
+  return { ...p, autores: p.autores.map((a) => grafia.get(slug(a)) ?? a) };
+};
 export const ficha = (p) => stringify({ ...p, temas: [] }, { lineWidth: 0 });

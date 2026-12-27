@@ -6,7 +6,7 @@ Site do delta em Astro, estático, para GitHub Pages. O usuário administra o si
 - Trabalhe em branch e abra pull request; publicar exige aprovação do usuário. A branch `main` publica sozinha.
 - Rode `npm run teste` e `npm run a11y` antes de propor mudanças. Informe o que foi testado.
 - Não invente pessoas, publicações, datas ou parcerias. Campo sem fonte fica vazio.
-- Confira nomes de autores importados: bases como OpenAlex costumam cortar "Junior".
+- Confira nomes de autores importados: bases como OpenAlex costumam cortar "Júnior" ou tirar o acento. A importação já corrige os acentos de quem tem ficha em `conteudo/pessoas/`.
 - Escreva "delta" em minúsculas, nunca "DELTA Lab". Português brasileiro e inglês sempre juntos.
 - Código e nomes de arquivos em português. Sem dependências novas sem necessidade.
 - Nada de credenciais, documentos internos ou dados pessoais no repositório.

@@ -7,7 +7,7 @@
 import { appendFileSync, existsSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { chaveTitulo, conteudo, fichas, lerYaml } from './comum.mjs';
-import { buscaDoi, doisDoOrcid, doZenodo, ficha, limpaDoi, nomeFicha } from './publicacao.mjs';
+import { buscaDoi, comGrafia, doisDoOrcid, doZenodo, ficha, limpaDoi, nomeFicha } from './publicacao.mjs';
 
 const argumentos = process.argv.slice(2);
 const novidades = argumentos.includes('--novidades');
@@ -15,6 +15,7 @@ const existentes = fichas('publicacoes').map((p) => p.dados);
 const conhecidos = new Set(existentes.map((p) => p.doi?.toLowerCase()).filter(Boolean));
 const titulos = new Set(existentes.map((p) => chaveTitulo(p.titulo)));
 const ignorados = new Set((lerYaml('ignorar.yaml').dois ?? []).map((d) => limpaDoi(d)));
+const nomes = fichas('pessoas').flatMap((p) => [...(p.dados.variantes ?? []), p.dados.nome]);
 const desde = lerYaml('site.yaml').publicacoes_desde ?? 0;
 const falhas = [];
 const novas = [];
@@ -31,7 +32,7 @@ if (novidades) {
       for (const r of await doZenodo(comunidade)) {
         const doi = r.url.replace('https://doi.org/', '');
         if (existem.has(r.url) || ignorados.has(doi)) continue;
-        writeFileSync(path.join(conteudo, 'recursos', `${nomeFicha(r)}.yaml`), ficha(r));
+        writeFileSync(path.join(conteudo, 'recursos', `${nomeFicha(r)}.yaml`), ficha(comGrafia(r, nomes)));
         novas.push(`Recurso: ${r.titulo} (${r.ano}), ${doi}`);
       }
     } catch (e) { falhas.push(`Zenodo: ${e.message}`); }
@@ -55,7 +56,7 @@ for (const entrada of new Set(entradas)) {
     if (titulos.has(chaveTitulo(p.titulo))) { console.log(`Já existe uma ficha com este título: ${p.titulo}`); continue; }
     let nome = nomeFicha(p);
     for (let n = 2; existsSync(path.join(conteudo, 'publicacoes', `${nome}.yaml`)); n++) nome = `${nomeFicha(p)}-${n}`;
-    writeFileSync(path.join(conteudo, 'publicacoes', `${nome}.yaml`), ficha(p));
+    writeFileSync(path.join(conteudo, 'publicacoes', `${nome}.yaml`), ficha(comGrafia(p, nomes)));
     conhecidos.add(doi);
     titulos.add(chaveTitulo(p.titulo));
     novas.push(`${p.titulo} (${p.ano}), ${doi}`);

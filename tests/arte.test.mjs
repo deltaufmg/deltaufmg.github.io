@@ -34,7 +34,7 @@ function dentro([x, y, R, a]) {
 }
 function mostra(secao, de) {
   const g = tela();
-  const a = secao === 'retrato' ? arte('Título', 'pessoas', true, '') : arte('Título', secao);
+  const a = secao === 'retrato' ? arte('Título', 'pessoas', true, true) : arte('Título', secao);
   g.innerHTML = a.html;
   let quadro;
   const poses = a.anima(g, (f) => { quadro = f; }, de);
@@ -62,5 +62,13 @@ test('no início, todos os arranjos e passagens cabem na área', () => {
   for (let z = 0; z <= 60000; z += 100) {
     quadro(z);
     for (const pose of poses()) assert.ok(dentro(pose), `forma cortada em ${z} ms: ${pose}`);
+  }
+});
+
+test('todo triângulo leva as três cores da logo', () => {
+  for (const secao of ['inicio', 'laboratorio', 'pessoas', 'publicacoes', 'recursos', '', 'retrato']) {
+    const { poses } = mostra(secao);
+    const usados = poses().filter((p) => !p[5]);
+    for (let i = 0; i < usados.length; i += 3) assert.deepEqual(usados.slice(i, i + 3).map((p) => p[4]).sort(), [0, 1, 2], secao);
   }
 });

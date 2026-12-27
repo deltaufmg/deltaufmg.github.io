@@ -8,20 +8,21 @@
  *
  * Os cantos não representam áreas do laboratório.
  * Cada página principal tem um arranjo; o início passa por todos.
- * arte() devolve { html, anima, fundo }:
+ * arte() devolve { html, anima }:
  * - html: o desenho inicial, gerado na compilação; aparece mesmo sem JavaScript.
  * - anima(g, laco, de): põe em movimento o desenho que já está na página e devolve uma função que informa onde está cada canto.
  *   Com `de`, os cantos da página anterior se reorganizam no arranjo desta: é a transição entre as páginas.
- * - fundo: na página com foto, a cor do triângulo liso atrás da pessoa.
  * O fundo é transparente e nenhuma forma toca a borda da área.
  * O mesmo título produz sempre o mesmo desenho: página nova não pede arte feita à mão.
  */
 export const LARGURA = 960;
 export const ALTURA = 640;
 
-/** As mesmas seis cores em todo o site. Nenhuma representa uma área do laboratório. */
-export const CORES = ['#1f5bff', '#ff5fae', '#ffb800', '#12a065', '#6b35e6', '#ff6a2b'];
-const [AZ, RO, AM, VE, VI, LA] = [0, 1, 2, 3, 4, 5];
+/**
+ * As três cores da logo, medidas no arquivo dela: azul, violeta e laranja. Todo triângulo do site leva as três, na ordem da logo:
+ * vértice de cima, direita e esquerda. Nenhuma representa uma área do laboratório.
+ */
+export const CORES = ['#01a2f5', '#6e16e8', '#fc8401'];
 const CANTOS = 63;
 const FAIXAS = 5;
 /** Tempo de cada arranjo no início, em milissegundos. */
@@ -88,39 +89,39 @@ const vai = (z, atraso, valores, ciclo = 5200) => {
   return mix(valores[q % valores.length], valores[(q + 1) % valores.length], p - q);
 };
 
-/** Um canto: [x, y, raio, ângulo, cor ou lista de cores por faixa, fora]. Fora: o arranjo não usa o canto. */
+/** Um canto: [x, y, raio, ângulo, cor, fora]. Fora: o arranjo não usa o canto. */
 const some = (i) => [LARGURA / 2, ALTURA / 2, 0, i * 120, 0, true];
 /** Um dos três cantos de um triângulo. O deslocamento é contado em faixas: em número inteiro, as curvas continuam umas nas outras. */
-function trio(x, y, R, giro, desloca, cores, j) {
+function trio(x, y, R, giro, desloca, j) {
   const k = (desloca * BASE * R) / 100 / FAIXAS / Math.sqrt(3);
   const a = (giro + 120 * j) / GRAUS;
-  return [x - Math.cos(a) * k, y - Math.sin(a) * k, R, giro + 120 * j, cores[j]];
+  return [x - Math.cos(a) * k, y - Math.sin(a) * k, R, giro + 120 * j, j];
 }
 
-/** Triângulos da página pessoas: x, y, raio, ângulo e as três cores. */
+/** Triângulos da página pessoas: x, y, raio e ângulo. */
 const GRUPOS = [
-  [170, 196, 128, 0, [VI, RO, AZ]],
-  [418, 150, 92, 180, [LA, AM, RO]],
-  [700, 196, 136, 0, [AZ, VE, LA]],
-  [312, 424, 118, 180, [RO, LA, AZ]],
-  [560, 452, 130, 0, [VE, AZ, LA]],
-  [800, 424, 112, 180, [AM, VI, AZ]],
-  [108, 470, 76, 0, [LA, VE, RO]],
+  [170, 196, 128, 0],
+  [418, 150, 92, 180],
+  [700, 196, 136, 0],
+  [312, 424, 118, 180],
+  [560, 452, 130, 0],
+  [800, 424, 112, 180],
+  [108, 470, 76, 0],
 ];
 
 /** Arranjos: dizem onde está o canto i no instante z. */
 const arranjos = {
-  /** Três cantos, seis cores: o triângulo se abre em espiral, gira e volta a apontar para cima. */
+  /** O triângulo se abre em espiral, gira e volta a apontar para cima. */
   inicio(i, z) {
     if (i > 2) return some(i);
-    return trio(LARGURA / 2, 332, 262, 120 * passo(z, 2600, 4200, 2600), vai(z, 900, [1, 2, 1, 0], 4200), [[AZ, RO, AM, VI, LA], [VE, AZ, RO, AM, VI], [LA, VI, AZ, RO, AM]], i);
+    return trio(LARGURA / 2, 332, 262, 120 * passo(z, 2600, 4200, 2600), vai(z, 900, [1, 2, 1, 0], 4200), i);
   },
 
-  /** Dois diálogos lado a lado, com uma cor em comum. */
+  /** Dois triângulos em diálogo, um para cada lado. */
   laboratorio(i, z) {
     if (i > 5) return some(i);
     const outro = i > 2;
-    return trio(outro ? 672 : 288, outro ? 276 : 364, 194, outro ? 180 : 0, vai(z, 1200 + outro * 2600, [1, 2, 3, 2]), outro ? [RO, AM, LA] : [AZ, RO, VI], i % 3);
+    return trio(outro ? 672 : 288, outro ? 276 : 364, 194, outro ? 180 : 0, vai(z, 1200 + outro * 2600, [1, 2, 3, 2]), i % 3);
   },
 
   /** Triângulos diferentes, cada um com o seu modo de se encaixar. Não representam pessoas do laboratório. */
@@ -128,8 +129,8 @@ const arranjos = {
     const n = Math.floor(i / 3);
     const grupo = GRUPOS[n];
     if (!grupo) return some(i);
-    const [x, y, R, giro, cores] = grupo;
-    return trio(x, y, R, giro + Math.sin(z / 5200 + n) * 7, vai(z, 700 + n * 900, n % 2 ? [1, 2, 1, 0] : [2, 1, 0, 1], 6300), cores, i % 3);
+    const [x, y, R, giro] = grupo;
+    return trio(x, y, R, giro + Math.sin(z / 5200 + n) * 7, vai(z, 700 + n * 900, n % 2 ? [1, 2, 1, 0] : [2, 1, 0, 1], 6300), i % 3);
   },
 
   /** Cada canto retoma o anterior, e o percurso continua. Surge em uma ponta e some na outra, sempre inteiro. */
@@ -143,7 +144,7 @@ const arranjos = {
     // De um canto ao seguinte, a distância é a que faz as faixas se encontrarem.
     const encaixe = (BASE / 100) * tamanho * (1 + (1 - CHEIO) / FAIXAS);
     const R = tamanho * suave(u / 0.7) * suave((8.3 - u) / 0.7);
-    return [LARGURA / 2 + (u - 4.15) * encaixe * Math.cos(30 / GRAUS), (linha ? 462 : 182) + ((vira ? -1 : 1) * encaixe) / 4, R, vira ? 180 : 0, linha ? [VE, AZ, VI][k % 3] : [LA, VI, RO][k % 3]];
+    return [LARGURA / 2 + (u - 4.15) * encaixe * Math.cos(30 / GRAUS), (linha ? 462 : 182) + ((vira ? -1 : 1) * encaixe) / 4, R, vira ? 180 : 0, k % 3];
   },
 
   /** Falas e respostas dispostas em linhas. */
@@ -153,8 +154,7 @@ const arranjos = {
     const k = n % 7;
     if (linha > 2) return some(i);
     const vira = (k + linha) % 2;
-    const cor = (k * 2 + linha * 5) % 9 === 4 ? RO : (k + linha * 2) % 5 === 1 ? VE : AZ;
-    return trio(138 + k * 114, 132 + linha * 190 + (vira ? -14 : 14), 78, vira ? 180 : 0, vai(z, 500 + linha * 1500 + k * 260, (k * 3 + linha) % 4 ? [0, 1] : [1, 0], 6400), [cor, cor, cor], i % 3);
+    return trio(138 + k * 114, 132 + linha * 190 + (vira ? -14 : 14), 78, vira ? 180 : 0, vai(z, 500 + linha * 1500 + k * 260, (k * 3 + linha) % 4 ? [0, 1] : [1, 0], 6400), i % 3);
   },
 
   /** Os mesmos três cantos em outras combinações. */
@@ -164,8 +164,7 @@ const arranjos = {
     const a = n % 4;
     const b = Math.floor(n / 4);
     const vira = (a + b) % 2;
-    const cores = [[AM, VE, LA], [AZ, AM, VI], [LA, AZ, RO], [VE, LA, RO]][(a + b) % 4];
-    return trio(150 + a * 220, 122 + b * 198 + (vira ? -8 : 8), 84, (vira ? 180 : 0) + ((a + b * 2) % 3) * 120 + 120 * passo(z, ((n * 5) % 12) * 430 + 400, 6800, 1700), [0, 1, 2, 1][a], cores, i % 3);
+    return trio(150 + a * 220, 122 + b * 198 + (vira ? -8 : 8), 84, (vira ? 180 : 0) + ((a + b * 2) % 3) * 120 + 120 * passo(z, ((n * 5) % 12) * 430 + 400, 6800, 1700), [0, 1, 2, 1][a], i % 3);
   },
 };
 /** Leva o canto i do arranjo anterior ao atual, no instante t da passagem. */
@@ -183,27 +182,9 @@ const PRESSA = 1.9;
 
 const PAGINAS = ['inicio', 'laboratorio', 'pessoas', 'projetos', 'publicacoes', 'recursos'];
 
-/** Três cores diferentes, tiradas do título. As duas primeiras são as que a pessoa já tinha. */
-function tresCores(titulo) {
-  const r = sorteio('p' + titulo);
-  const c1 = Math.floor(r() * 6);
-  const c2 = (c1 + 1 + Math.floor(r() * 5)) % 6;
-  const outras = [0, 1, 2, 3, 4, 5].filter((c) => c !== c1 && c !== c2);
-  return [c1, c2, outras[Math.floor(sorteio('terceira ' + titulo)() * 4)]];
-}
-/** Cores da página de pessoa com foto: a primeira é a do triângulo liso atrás dela. `escolhida` entra em segundo lugar. */
-function coresDoRetrato(titulo, escolhida) {
-  const cores = tresCores(titulo);
-  const c1 = CORES.includes(escolhida) ? CORES.indexOf(escolhida) : cores[0];
-  const [c2, c3] = cores.filter((c) => c !== c1);
-  return [c2, c1, c3];
-}
 /** A espiral fica ao lado do retrato, com o vértice para baixo, e balança de leve. */
-function aoLado(titulo, escolhida) {
-  const cores = coresDoRetrato(titulo, escolhida);
-  return (i, z) => (i < 3 ? trio(712, 262, 206, 180 + 5 * Math.sin(z / 2600), 1, cores, i) : some(i));
-}
-/** Triângulo liso que recebe a pessoa: contorno, eixo e ponto mais baixo. */
+const aoLado = (i, z) => (i < 3 ? trio(712, 262, 206, 180 + 5 * Math.sin(z / 2600), 1, i) : some(i));
+/** Triângulo que recebe a pessoa: contorno, os três cantos lisos, eixo e ponto mais baixo. */
 export const MOLDURA = (() => {
   const [cx, cy, e] = [258, 372, 2.5];
   const { raio, encontro: [ex, ey], meio: [mx, my] } = LADO;
@@ -211,18 +192,22 @@ export const MOLDURA = (() => {
     const a = g / GRAUS;
     const ponto = (x, y) => `${n1(cx + (x * Math.cos(a) - y * Math.sin(a)) * e)} ${n1(cy + (x * Math.sin(a) + y * Math.cos(a)) * e)}`;
     const arco = (r, x, y) => `A${n1(r * e)} ${n1(r * e)} 0 0 1 ${ponto(x, y)}`;
-    return `${g ? '' : ponto(-mx, my)}${arco(raio, -ex, ey)}${arco(CURVA * ESCALA, ex, ey)}${arco(raio, mx, my)}`;
+    return [ponto(-mx, my), `${arco(raio, -ex, ey)}${arco(CURVA * ESCALA, ex, ey)}${arco(raio, mx, my)}`];
   });
-  return { d: `M${lados.join('')}Z`, x: cx, pe: cy + BASE * e };
+  return {
+    contorno: `M${lados[0][0]}${lados.map((l) => l[1]).join('')}Z`,
+    cantos: lados.map(([de, curva], i) => ({ d: `M${cx} ${cy}L${de}${curva}Z`, cor: CORES[i] })),
+    x: cx,
+    pe: cy + BASE * e,
+  };
 })();
 
-/** Páginas sem arranjo próprio e fichas de pessoas: um triângulo, com cores, sentido da espiral e encaixe tirados do título. */
+/** Páginas sem arranjo próprio e fichas de pessoas: um triângulo, com sentido da espiral e encaixe tirados do título. */
 function proprio(titulo) {
   const r = sorteio('triângulo ' + titulo);
-  const cores = tresCores(titulo);
   const sentido = r() < 0.5 ? -1 : 1;
   const valores = r() < 0.5 ? [1, 2, 0] : [2, 1, 0];
-  return (i, z) => (i < 3 ? trio(LARGURA / 2, 335, 240, sentido * 120 * passo(z, 3400, 7800, 2600), sentido * vai(z, 1500, valores), cores, i) : some(i));
+  return (i, z) => (i < 3 ? trio(LARGURA / 2, 335, 240, sentido * 120 * passo(z, 3400, 7800, 2600), sentido * vai(z, 1500, valores), i) : some(i));
 }
 
 /** O início mostra a sua figura e depois a de cada página. */
@@ -237,24 +222,23 @@ function inicio(i, z) {
 }
 
 const transforma = ([x, y, R, a]) => `translate(${n1(x)} ${n1(y)}) rotate(${n1(a)}) scale(${(R / 100).toFixed(3)})`;
-const corDaFaixa = (cor, k) => CORES[Array.isArray(cor) ? cor[k] : cor];
 
 /**
  * Arte de uma página. A seção define o arranjo; numa ficha, o triângulo sai do título.
  * @param {string} titulo
  * @param {string} [secao]
  * @param {boolean} [ficha]
- * @param {string} [retrato] A ficha tem foto; pode trazer uma cor para a espiral.
+ * @param {boolean} [retrato] A ficha tem foto.
  */
-export function arte(titulo, secao = '', ficha = false, retrato) {
-  const onde = retrato !== undefined ? aoLado(titulo, retrato) : ficha || !arranjos[secao] ? proprio(titulo) : secao === 'inicio' ? inicio : arranjos[secao];
+export function arte(titulo, secao = '', ficha = false, retrato = false) {
+  const onde = retrato ? aoLado : ficha || !arranjos[secao] ? proprio(titulo) : secao === 'inicio' ? inicio : arranjos[secao];
   // Só entram no desenho os cantos que a página usa em algum momento.
   const total = onde === inicio ? CANTOS : Array.from({ length: CANTOS }, (_, i) => i).filter((i) => !onde(i, 0)[5]).length;
   const desenha = (quantas, pose) => Array.from({ length: quantas }, (_, i) => {
     const canto = pose(i, 0);
-    const faixas = Array.from({ length: FAIXAS }, (_, k) => {
+    const faixas = FITAS.map((d) => {
       // O contorno fino, da mesma cor, cobre a emenda entre os cantos.
-      return `<path class="fita" fill="currentColor" stroke="currentColor" stroke-width=".5" style="color:${corDaFaixa(canto[4], k)}" d="${FITAS[k]}"/>`;
+      return `<path class="fita" fill="currentColor" stroke="currentColor" stroke-width=".5" style="color:${CORES[canto[4]]}" d="${d}"/>`;
     }).join('');
     return `<g transform="${transforma(canto)}">${faixas}</g>`;
   }).join('');
@@ -269,7 +253,7 @@ export function arte(titulo, secao = '', ficha = false, retrato) {
     const pose = (i, z) => (!passando || z * PRESSA > PASSAGEM ? onde(i, z) : passa(i, z * PRESSA, antes(i), depois(i, z)));
     if (passando) g.innerHTML = desenha(Math.max(total, vindas.length), antes);
     const nos = [...g.children];
-    const cores = nos.map((_, i) => String((passando ? antes(i) : onde(i, 0))[4]));
+    const cores = nos.map((_, i) => (passando ? antes(i) : onde(i, 0))[4]);
     let atuais = nos.map((_, i) => pose(i, 0));
     laco((z) => {
       // Terminada a passagem, saem os cantos que só a página anterior usava.
@@ -277,16 +261,15 @@ export function arte(titulo, secao = '', ficha = false, retrato) {
       atuais = nos.map((no, i) => {
         const canto = pose(i, z);
         no.setAttribute('transform', transforma(canto));
-        const cor = String(canto[4]);
+        const cor = canto[4];
         if (cores[i] !== cor) {
           cores[i] = cor;
-          [...no.children].forEach((f, k) => { f.style.color = corDaFaixa(canto[4], k); });
+          [...no.children].forEach((f) => { f.style.color = CORES[canto[4]]; });
         }
         return canto;
       });
     });
     return () => atuais.map(([x, y, R, a, cor]) => [x, y, R, a, cor, R < 1]);
   };
-  const fundo = retrato === undefined ? undefined : CORES[coresDoRetrato(titulo, retrato)[0]];
-  return { html: desenha(total, onde), anima, fundo };
+  return { html: desenha(total, onde), anima };
 }
