@@ -1,13 +1,12 @@
 ---
-/** Pessoa à frente da espiral, dentro do desenho da abertura. A cabeça fica livre; os ombros seguem a curva da metade de baixo. */
+/** Pessoa à frente da espiral, dentro do desenho da abertura. A cabeça fica livre; os ombros seguem a base do triângulo. */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
-import { ALTURA, LARGURA } from '../arte/arte.js';
-interface Props { arquivo: ImageMetadata; ombros: number[] }
-const { arquivo, ombros: [x, y, raio] } = Astro.props;
+import { ALTURA, LARGURA, OMBROS } from '../arte/arte.js';
+interface Props { arquivo: ImageMetadata }
+const { arquivo } = Astro.props;
 const imagem = await getImage({ src: arquivo, width: Math.min(800, arquivo.width) });
-const LADO = 412;
+const LADO = 405;
 ---
-<clipPath id="ombros"><circle cx={x} cy={y} r={raio} /><path d={`M0 0H${LARGURA}V${ALTURA / 2}H0z`} /></clipPath>
-{/* A imagem desce um pouco além da curva, para cobri-la durante o balanço da espiral. */}
-<g class="pessoa" clip-path="url(#ombros)"><image href={imagem.src} x={x - LADO / 2} y={y + raio + 3 - LADO} width={LADO} height={LADO} /></g>
+<clipPath id="ombros"><path d={OMBROS.d} /><path d={`M0 0H${LARGURA}V${ALTURA / 2}H0z`} /></clipPath>
+<g class="pessoa" clip-path="url(#ombros)"><image href={imagem.src} x={OMBROS.x - LADO / 2} y={OMBROS.pe + 2 - LADO} width={LADO} height={LADO} /></g>

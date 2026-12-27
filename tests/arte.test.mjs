@@ -18,6 +18,20 @@ function tela() {
     },
   };
 }
+/** Pontos do contorno de fora de um canto, tirados do próprio desenho: as pontas das curvas e o vértice. */
+const contorno = (() => {
+  const d = [...arte('Título', 'laboratorio').html.matchAll(/ d="M([^L]*)L/g)][4][1];
+  return [[0, -100], ...d.split('A').map((t) => t.trim().split(' ').slice(-2).map(Number))];
+})();
+/** Folga para o arqueamento dos lados entre um ponto e outro. */
+const FOLGA = 4;
+function dentro([x, y, R, a]) {
+  const [c, s] = [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)];
+  return contorno.every(([px, py]) => {
+    const [qx, qy] = [x + ((px * c - py * s) * R) / 100, y + ((px * s + py * c) * R) / 100];
+    return qx >= FOLGA && qx <= LARGURA - FOLGA && qy >= FOLGA && qy <= ALTURA - FOLGA;
+  });
+}
 function mostra(secao, de) {
   const g = tela();
   const a = secao === 'retrato' ? arte('Título', 'pessoas', true, '') : arte('Título', secao);
@@ -36,11 +50,17 @@ for (const origem of secoes) for (const destino of secoes) {
     const parada = mostra(destino);
     for (let z = 0; z <= 2400; z += 80) {
       passagem.quadro(z);
-      for (const [x, y, R] of passagem.poses()) {
-        assert.ok(x - R >= 0 && x + R <= LARGURA && y - R >= 0 && y + R <= ALTURA, `forma cortada em ${z} ms`);
-      }
+      for (const pose of passagem.poses()) assert.ok(dentro(pose), `forma cortada em ${z} ms: ${pose}`);
     }
     parada.quadro(2400);
     assert.deepEqual(passagem.g.children.map((n) => n.transform), parada.g.children.map((n) => n.transform));
   });
 }
+
+test('no início, todos os arranjos e passagens cabem na área', () => {
+  const { quadro, poses } = mostra('inicio');
+  for (let z = 0; z <= 60000; z += 100) {
+    quadro(z);
+    for (const pose of poses()) assert.ok(dentro(pose), `forma cortada em ${z} ms: ${pose}`);
+  }
+});
