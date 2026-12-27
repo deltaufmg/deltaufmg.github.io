@@ -5,3 +5,9 @@ lattes: https://busca-cv-lattes.cnpq.br/curriculo/0851920222476581
 bio:
   pt: "Cursa Letras – Inglês na UFMG."
   en: "Undergraduate student in English at UFMG."
+foto:
+  arquivo: ./heitor-eduardo-da-cruz-clementino.webp
+  cor: azul
+  alt:
+    pt: "Retrato de Heitor Clementino, que sorri e usa óculos, camisa branca, gravata e suéter pretos."
+    en: "Portrait of Heitor Clementino, smiling, with glasses, a white shirt, and a black tie and jumper."
