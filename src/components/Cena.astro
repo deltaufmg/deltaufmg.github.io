@@ -16,12 +16,12 @@ interface Props {
   secao?: string;
   /** Página de uma pessoa: tem um triângulo próprio, tirado do nome. */
   ficha?: boolean;
-  /** Foto da pessoa: a espiral passa para trás do retrato. */
+  /** Foto da pessoa: fica em um triângulo liso, ao lado da espiral. */
   foto?: CollectionEntry<'pessoas'>['data']['foto'];
 }
 const { idioma, titulo, lang, texto, semente, secao = '', ficha = false, foto } = Astro.props;
 const retrato = foto && (foto.cor ? cor(foto.cor) : '');
-const { html } = arte(semente, secao, ficha, retrato);
+const { html, fundo } = arte(semente, secao, ficha, retrato);
 const alt = foto && traduz(foto.alt, idioma);
 const t = textos(idioma).interface;
 ---
@@ -34,7 +34,7 @@ const t = textos(idioma).interface;
   <div class="arte" data-semente={semente} data-secao={secao} data-ficha={ficha ? '' : undefined} data-retrato={retrato}>
     <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="xMidYMid meet" role={alt && 'img'} aria-label={alt?.texto} lang={alt?.lang} aria-hidden={alt ? undefined : 'true'}>
       <g set:html={html} />
-      {foto && <Retrato arquivo={foto.arquivo} />}
+      {foto && <Retrato arquivo={foto.arquivo} fundo={fundo} centro={foto.centro} />}
     </svg>
     {/* Antes de a página aparecer, a arte volta ao ponto em que estava na página anterior; o código abaixo a leva ao novo arranjo. */}
     <script is:inline>

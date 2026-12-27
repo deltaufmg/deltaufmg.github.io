@@ -75,10 +75,10 @@ Quando os três cantos se afastam por um número inteiro de faixas, as curvas se
 
 ## Retratos
 
-Quem tem foto aparece na abertura da própria página, à frente da espiral do site, que toma o lugar do triângulo próprio. O formato quadrado e o fundo de duas metades cheias foram recusados. As cores são as do triângulo da pessoa, com o vértice para cima.
+Quem tem foto aparece na abertura da própria página, em um triângulo de cor lisa, com a espiral ao lado, de vértice para baixo. É a mesma conversa da arte do laboratório: uma forma responde à outra. As três cores são as do triângulo da pessoa. Foram recusados o quadrado, as metades de círculo e a espiral atrás do rosto.
 
-- O rosto fica sempre inteiro, na frente da espiral. Os ombros assentam na base do triângulo, no intervalo entre as duas faixas de fora.
-- A espiral balança de leve, sem girar por trás do rosto, e obedece ao botão de pausa. Ao chegar de outra página, a espiral se forma e a pessoa aparece em seguida.
+- Nenhuma faixa passa por trás do rosto ou do cabelo. Os ombros seguem a base do triângulo.
+- A espiral balança de leve e obedece ao botão de pausa; a pessoa não se move. Ao chegar de outra página, a espiral se forma e a pessoa aparece em seguida.
 - Quem ainda não tem foto continua com o triângulo próprio.
 - Arquivo quadrado, WebP com fundo transparente, até 800 px. O lado mede 1,4 vez a altura do rosto (do topo da cabeça ao queixo), com 13% de folga acima.
 - O recorte não altera rosto, pele, cabelo nem roupa.

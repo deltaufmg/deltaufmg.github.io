@@ -8,6 +8,7 @@ bio:
 foto:
   arquivo: ./giovana-cristiny-galdino.webp
   cor: amarelo
+  centro: 0.465
   alt:
     pt: "Retrato de Giovana Galdino, de cabelos escuros, longos e lisos, com brincos compridos e colar fino."
     en: "Portrait of Giovana Galdino, with long, straight, dark hair, long earrings and a fine necklace."

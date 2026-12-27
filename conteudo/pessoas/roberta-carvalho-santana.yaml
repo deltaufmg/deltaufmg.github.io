@@ -8,6 +8,7 @@ bio:
 foto:
   arquivo: ./roberta-carvalho-santana.webp
   cor: laranja
+  centro: 0.485
   alt:
     pt: "Retrato de Roberta Santana, que sorri e tem cabelos escuros, longos e ondulados."
     en: "Portrait of Roberta Santana, smiling, with long, dark, wavy hair."
