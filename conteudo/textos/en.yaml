@@ -8,12 +8,14 @@ menu:
   projetos: projects
   publicacoes: publications
   recursos: resources
+  arte: make your art
 rotas:
   laboratorio: laboratory
   pessoas: people
   projetos: projects
   publicacoes: publications
   recursos: resources
+  arte: make-your-art
 interface:
   pular: Skip to content
   menu_principal: Main
@@ -36,6 +38,7 @@ interface:
 inicio:
   titulo: design, language education and digital technologies
   texto: delta is a laboratory at the Faculty of Letters, UFMG, Brazil, dedicated to the study of the relations between design, language and technology. Its projects bring together research, teaching, outreach, innovation and science communication.
+  arte: Make art from your name
   recursos: Resources
   projetos: Projects
   publicacoes: Recent publications
@@ -72,6 +75,25 @@ publicacoes:
 recursos:
   titulo: resources
   texto: Tools, zines, teaching materials and research instruments for language education.
+arte:
+  titulo: make your art
+  texto: Type your name to get delta’s spiral drawn from its letters, ready to download.
+  nome: Your name
+  privacidade: Your name stays on your device. Nothing is sent or stored.
+  formato: Format
+  quadrado: square
+  vertical: vertical, for stories
+  fundo: Background
+  claro: light
+  escuro: dark
+  baixar: Download image
+  compartilhar: Share
+  baixada: Image created. Look for it in your downloads.
+  erro: The image could not be created. Try again or open this page in another browser.
+  alt: Spiral of coloured ribbons drawn from the letters of {nome}
+  como: How the drawing takes shape
+  como_texto: Each letter adds half a turn to the spiral, sets a colour and changes the tilt of the drawing. Letters alternate between the two arms of the spiral, like a turn and its response. The same name always makes the same artwork, and short names repeat until the figure is complete.
+  sem_script: To make your artwork, turn on JavaScript in your browser.
 ficha:
   coordenacao: Coordination
   registro: Registration

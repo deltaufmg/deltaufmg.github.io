@@ -10,7 +10,9 @@ const { idioma } = Astro.props as { idioma: string };
 const t = textos(idioma);
 const destaques = recursos.filter((r) => r.data.destaque).map((r) => ({ ...itemRecurso(r, idioma), id: undefined }));
 ---
-<Cena idioma={idioma} secao="inicio" semente="Design, educação linguística e tecnologias digitais" titulo={t.inicio.titulo} texto={t.inicio.texto} />
+<Cena idioma={idioma} secao="inicio" semente="Design, educação linguística e tecnologias digitais" titulo={t.inicio.titulo} texto={t.inicio.texto}>
+  <p slot="depois" class="mais"><a href={endereco(idioma, 'arte')}>{t.inicio.arte}</a></p>
+</Cena>
 <Bloco titulo={t.inicio.projetos}>
   <Itens idioma={idioma} itens={projetos.slice(0, 2).map((p) => itemProjeto(p, idioma, true))} />
   {projetos.length > 2 && <p class="mais"><a href={endereco(idioma, 'projetos')}>{t.interface.ver_todos_projetos}</a></p>}

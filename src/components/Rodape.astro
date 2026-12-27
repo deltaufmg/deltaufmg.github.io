@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-delta.png';
-import { endereco, secoes, site, textos } from '../lib/idiomas';
+import { avulsas, endereco, secoes, site, textos } from '../lib/idiomas';
 const { idioma } = Astro.props as { idioma: string };
 const t = textos(idioma);
 ---
@@ -10,7 +10,7 @@ const t = textos(idioma);
   <div class="dados">
     <p class="nome">delta – {t.subtitulo.toLowerCase()}<br /><span class="apoio">{t.instituicao}</span></p>
     <nav aria-label={t.interface.menu_rodape}>
-      <ul>{secoes.map((s) => <li><a class="discreto" href={endereco(idioma, s)}>{t.menu[s]}</a></li>)}</ul>
+      <ul>{[...secoes, ...avulsas].map((s) => <li><a class="discreto" href={endereco(idioma, s)}>{t.menu[s]}</a></li>)}</ul>
     </nav>
     <ul>
       <li><a class="discreto" href={`mailto:${site.email}`}>{site.email}</a></li>

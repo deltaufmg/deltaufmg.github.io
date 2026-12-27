@@ -71,6 +71,17 @@ O código está em `src/arte/arte.js`. Um só fio percorre o site: **a resposta*
 - Nenhuma forma aparece cortada. Cada uma surge e some aos poucos, já inteira, antes de tocar a borda. Vale também para a arte parada, no celular e no computador.
 - A arte é decorativa: a informação fica no texto.
 
+## Crie sua arte
+
+Página em que a pessoa digita o nome e baixa a espiral feita com as letras dele. O código está em `src/arte/nome.js`; a página, em `src/telas/Arte.astro`.
+
+- As letras se alternam entre os dois braços da espiral. Cada uma acrescenta meia volta, define uma cor e muda a inclinação. Nome com menos de oito letras se repete.
+- O mesmo nome gera sempre a mesma arte. Acentos e maiúsculas não mudam o desenho, só o nome escrito. Mudar `GRUPOS` ou o cálculo do giro muda as artes que as pessoas já baixaram.
+- As cores são as de `CORES`. A imagem traz o nome, o endereço do site e a logo, sem alteração, em fundo claro ou escuro.
+- Formatos: 1080 × 1080 e 1080 × 1920.
+- O nome não sai do navegador: não vai para o endereço da página, não é guardado nem enviado.
+- Fica fora do menu principal; o início e o rodapé levam a ela.
+
 ## Retratos
 
 Quem tem foto aparece na abertura da própria página, à frente da espiral do site, que toma o lugar do par próprio. O formato quadrado e o fundo de duas metades cheias foram recusados. As cores são as do par da pessoa; a inclinação sai do nome.

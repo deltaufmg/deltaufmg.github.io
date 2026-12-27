@@ -8,12 +8,14 @@ menu:
   projetos: projetos
   publicacoes: publicações
   recursos: recursos
+  arte: crie sua arte
 rotas:
   laboratorio: laboratorio
   pessoas: pessoas
   projetos: projetos
   publicacoes: publicacoes
   recursos: recursos
+  arte: crie-sua-arte
 interface:
   pular: Ir para o conteúdo
   menu_principal: Principal
@@ -36,6 +38,7 @@ interface:
 inicio:
   titulo: design, educação linguística e tecnologias digitais
   texto: O delta é um laboratório da Faculdade de Letras da UFMG dedicado ao estudo das relações entre design, linguagem e tecnologia. Seus projetos articulam pesquisa, ensino, extensão, inovação e divulgação científica.
+  arte: Crie sua arte com o seu nome
   recursos: Recursos
   projetos: Projetos
   publicacoes: Publicações recentes
@@ -72,6 +75,25 @@ publicacoes:
 recursos:
   titulo: recursos
   texto: Ferramentas, zines, materiais de ensino e instrumentos de pesquisa em educação linguística.
+arte:
+  titulo: crie sua arte
+  texto: Digite seu nome e receba a espiral do delta desenhada com as letras dele, para baixar.
+  nome: Seu nome
+  privacidade: O nome fica no seu aparelho. Nada é enviado nem guardado.
+  formato: Formato
+  quadrado: quadrado
+  vertical: vertical, para stories
+  fundo: Fundo
+  claro: claro
+  escuro: escuro
+  baixar: Baixar imagem
+  compartilhar: Compartilhar
+  baixada: Imagem criada. Procure por ela nos downloads.
+  erro: Não foi possível gerar a imagem. Tente de novo ou abra a página em outro navegador.
+  alt: Espiral de fitas coloridas feita com as letras de {nome}
+  como: Como o desenho se forma
+  como_texto: Cada letra acrescenta meia volta à espiral, define uma cor e muda a inclinação do desenho. As letras se alternam entre os dois braços da espiral, como fala e resposta. O mesmo nome gera sempre a mesma arte, e nomes curtos se repetem até completar a figura.
+  sem_script: Para criar sua arte, ative o JavaScript no navegador.
 ficha:
   coordenacao: Coordenação
   registro: Registro

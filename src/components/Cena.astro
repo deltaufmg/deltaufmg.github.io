@@ -30,6 +30,7 @@ const t = textos(idioma).interface;
     <slot />
     <h1 lang={lang}>{titulo}</h1>
     {texto && <p>{texto}</p>}
+    <slot name="depois" />
   </div>
   <div class="arte" data-semente={semente} data-secao={secao} data-ficha={ficha ? '' : undefined} data-retrato={retrato}>
     <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="xMidYMid meet" role={alt && 'img'} aria-label={alt?.texto} lang={alt?.lang} aria-hidden={alt ? undefined : 'true'}>

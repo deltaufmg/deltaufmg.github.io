@@ -6,7 +6,7 @@ export default interface Textos {
   subtitulo: string;
   instituicao: string;
   menu: Grupo;
-  rotas: Record<'laboratorio' | 'pessoas' | 'projetos' | 'publicacoes' | 'recursos', string>;
+  rotas: Record<'laboratorio' | 'pessoas' | 'projetos' | 'publicacoes' | 'recursos' | 'arte', string>;
   interface: Grupo;
   inicio: Grupo;
   laboratorio: Record<'titulo' | 'texto' | 'sobre' | 'conexoes' | 'conexoes_texto' | 'conexoes_resultado' | 'conexoes_outros' | 'pessoas' | 'parcerias' | 'contato', string> & { sobre_texto: string[] };
@@ -14,6 +14,7 @@ export default interface Textos {
   projetos: Grupo;
   publicacoes: Grupo;
   recursos: Grupo;
+  arte: Grupo;
   ficha: Grupo;
   categorias: Grupo;
   /** Singular e plural. */

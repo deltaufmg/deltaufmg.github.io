@@ -1,0 +1,276 @@
+---
+/** Crie sua arte: quem visita digita o nome e baixa a espiral feita com as letras dele. O desenho está em src/arte/nome.js. */
+import { getImage } from 'astro:assets';
+import logo from '../assets/logo-delta.png';
+import { FORMATOS, LADO, LOGO, MARGEM, espiral, larguraDaFita, meiaVolta, passoDaVolta, tamanhoDoNome } from '../arte/nome.js';
+import { site, textos } from '../lib/idiomas';
+const { idioma } = Astro.props as { idioma: string };
+const t = textos(idioma).arte;
+const selo = await getImage({ src: logo, width: LOGO * 2, format: 'png' });
+const endereco = Astro.site?.host ?? '';
+const nome = site.nome;
+const { cores, giro } = espiral(nome)!;
+const f = FORMATOS.quadrado;
+const volta = passoDaVolta(f.raio, cores.length);
+---
+<div class="caixa oficina" id="oficina" data-exemplo={nome} data-alt={t.alt} data-baixada={t.baixada} data-erro={t.erro}>
+  <div class="abertura">
+    <h1>{t.titulo}</h1>
+    <p>{t.texto}</p>
+    <noscript><p class="apoio">{t.sem_script}</p></noscript>
+  </div>
+  <div class="peca">
+    <svg viewBox={`0 0 ${LADO} ${f.altura}`} role="img" aria-label={t.alt.replace('{nome}', nome)}>
+      <rect class="papel" width={LADO} height={f.altura} />
+      <g fill="none" stroke-width={larguraDaFita(volta).toFixed(2)} transform={`translate(${LADO / 2} ${f.y}) rotate(${giro})`}>
+        {cores.map((cor, i) => <path d={meiaVolta(i, volta)} stroke={cor} />)}
+      </g>
+      <text class="nome" x={MARGEM} y={f.nome} font-size={tamanhoDoNome(nome).toFixed(1)}>{nome}</text>
+      <text class="endereco" x={MARGEM} y={f.endereco} font-size="28">{endereco}</text>
+      <image href={selo.src} x={LADO - MARGEM - LOGO + 10} y={f.endereco - LOGO + 14} width={LOGO} height={LOGO} />
+    </svg>
+  </div>
+  <form>
+    <div class="campo">
+      <label for="nome">{t.nome}</label>
+      <input id="nome" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="privacidade" />
+      <p id="privacidade" class="nota apoio">{t.privacidade}</p>
+    </div>
+    <fieldset>
+      <legend>{t.formato}</legend>
+      <label><input type="radio" name="formato" value="quadrado" checked /><span>{t.quadrado}</span></label>
+      <label><input type="radio" name="formato" value="vertical" /><span>{t.vertical}</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>{t.fundo}</legend>
+      <label><input type="radio" name="fundo" value="light" checked /><span>{t.claro}</span></label>
+      <label><input type="radio" name="fundo" value="dark" /><span>{t.escuro}</span></label>
+    </fieldset>
+    <div class="acoes">
+      <button type="submit">{t.baixar}</button>
+      <button type="button" id="compartilhar" hidden>{t.compartilhar}</button>
+    </div>
+    <p class="nota" role="status"></p>
+  </form>
+  <div class="como">
+    <h2>{t.como}</h2>
+    <p>{t.como_texto}</p>
+  </div>
+</div>
+
+<style>
+  .oficina { display: grid; gap: 1.6rem 3rem; padding-block: clamp(0.5rem, 2vw, 1.5rem) var(--e3); }
+  h1 { font-size: var(--t-cena); line-height: 1.05; letter-spacing: -0.04em; }
+  .abertura p { margin-top: 1.1rem; max-width: 34em; font-size: 1.125rem; }
+  .nota { font-size: var(--t-nota); }
+
+  .peca { view-transition-name: arte; }
+  .peca svg { width: auto; max-width: 100%; max-height: min(42rem, 82vh); margin-inline: auto; border: 1px solid var(--linha); }
+  .papel { fill: var(--fundo); }
+  text { font-family: var(--fonte); fill: var(--tinta); }
+  .nome { font-weight: 300; letter-spacing: -0.03em; }
+  .endereco { fill: var(--apoio); }
+
+  form { display: grid; gap: 1.5rem; align-content: start; }
+  .campo { display: grid; gap: 0.35rem; }
+  label[for='nome'], legend { font-weight: 500; }
+  #nome { width: 100%; min-height: 3.5rem; padding: 0; border: 0; border-bottom: 1px solid var(--apoio); border-radius: 0; background: none; color: inherit; font: 300 var(--t-destaque) / 1.3 var(--fonte); letter-spacing: -0.03em; }
+  #nome:focus-visible { outline: 0; border-color: var(--acento); box-shadow: 0 1px 0 var(--acento); }
+
+  fieldset { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; }
+  fieldset label { position: relative; display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; }
+  fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  fieldset span { padding-block: 0.15rem; border-bottom: 2px solid transparent; color: var(--apoio); transition: border-color var(--rapido), color var(--rapido); }
+  fieldset label:hover span { border-color: var(--linha); }
+  fieldset input:checked + span { color: var(--tinta); border-color: currentColor; }
+  fieldset input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 4px; border-radius: 2px; }
+
+  .acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .acoes button { min-height: 48px; padding: 0 1.4rem; border: 1px solid var(--tinta); transition: background var(--rapido), color var(--rapido); }
+  .acoes button[type='submit'] { background: var(--tinta); color: var(--fundo); }
+  .acoes button:hover { background: var(--acento); border-color: var(--acento); color: var(--fundo); }
+  .acoes button:disabled { opacity: 0.55; cursor: default; }
+  [role='status']:empty { display: none; }
+
+  .como { padding-top: var(--e3); border-top: 1px solid var(--linha); }
+  .como p { margin-top: 0.6rem; max-width: 38em; }
+
+  @media (min-width: 860px) {
+    .oficina { grid-template-columns: 4fr 8fr; grid-template-rows: auto auto 1fr; }
+    .peca { grid-area: 1 / 2 / 4 / 3; }
+    .abertura, form, .como { grid-column: 1; }
+  }
+  @media (forced-colors: active) {
+    fieldset input:checked + span { border-color: Highlight; }
+  }
+</style>
+<noscript><style is:inline>#oficina form { display: none; }</style></noscript>
+
+<script>
+  import { FORMATOS, LADO, LOGO, MARGEM, espiral, larguraDaFita, meiaVolta, parteTracada, passoDaVolta, tamanhoDoNome } from '../arte/nome.js';
+
+  // A arte da página anterior não faz a passagem até aqui; sem isto, reapareceria na página seguinte.
+  try { sessionStorage.removeItem('delta-arte'); } catch {}
+
+  const oficina = document.querySelector<HTMLElement>('#oficina')!;
+  const busca = <T extends Element>(s: string) => oficina.querySelector<T>(s)!;
+  const [svg, papel, g] = [busca<SVGSVGElement>('.peca svg'), busca<SVGRectElement>('.papel'), busca<SVGGElement>('.peca g')];
+  const [linhaNome, linhaEndereco, selo] = [busca<SVGTextElement>('.nome'), busca<SVGTextElement>('.endereco'), busca<SVGImageElement>('.peca image')];
+  const [campo, form, aviso] = [busca<HTMLInputElement>('#nome'), busca<HTMLFormElement>('form'), busca<HTMLElement>('[role=status]')];
+  const compartilhar = busca<HTMLButtonElement>('#compartilhar');
+  const parado = matchMedia('(prefers-reduced-motion: reduce)');
+  const pincel = document.createElement('canvas').getContext('2d')!;
+  const familia = getComputedStyle(document.body).fontFamily;
+  const letra = (peso: number, tamanho: number) => `${peso} ${tamanho}px ${familia}`;
+
+  /** O que está escrito; sem letras, vale o exemplo. */
+  const escrito = () => {
+    const nome = campo.value.trim().replace(/\s+/g, ' ');
+    return espiral(nome) ? nome : oficina.dataset.exemplo!;
+  };
+  const formato = () => FORMATOS[new FormData(form).get('formato') as keyof typeof FORMATOS];
+  const mede = (texto: string, tamanho: number) => {
+    pincel.font = letra(300, tamanho);
+    pincel.letterSpacing = `${-0.03 * tamanho}px`;
+    return pincel.measureText(texto).width;
+  };
+
+  // Estado do desenho na tela; durante a animação, `total` de letras é fracionário.
+  let { giro } = espiral(oficina.dataset.exemplo!)!;
+  let total = g.children.length;
+  let quadro = 0;
+
+  const traca = () => {
+    const volta = passoDaVolta(formato().raio, total);
+    g.setAttribute('transform', `translate(${LADO / 2} ${formato().y}) rotate(${giro.toFixed(2)})`);
+    g.setAttribute('stroke-width', larguraDaFita(volta).toFixed(2));
+    [...g.children].forEach((p, i) => {
+      const parte = parteTracada(i, total);
+      p.setAttribute('d', parte ? meiaVolta(i, volta, parte) : '');
+    });
+  };
+
+  /** Redesenha com o nome atual: as letras novas se traçam a partir da ponta; as que saem se recolhem. */
+  const atualiza = () => {
+    const nome = escrito();
+    const alvo = espiral(nome)!;
+    const f = formato();
+    const quantas = alvo.cores.length;
+    while (g.children.length < quantas) g.append(document.createElementNS(svg.namespaceURI, 'path'));
+    alvo.cores.forEach((cor, i) => g.children[i].setAttribute('stroke', cor));
+
+    svg.setAttribute('viewBox', `0 0 ${LADO} ${f.altura}`);
+    svg.setAttribute('aria-label', oficina.dataset.alt!.replace('{nome}', () => nome));
+    papel.setAttribute('height', String(f.altura));
+    linhaNome.textContent = nome;
+    linhaNome.setAttribute('font-size', tamanhoDoNome(nome, mede).toFixed(1));
+    linhaNome.setAttribute('y', String(f.nome));
+    linhaEndereco.setAttribute('y', String(f.endereco));
+    selo.setAttribute('y', String(f.endereco - LOGO + 14));
+
+    const [totalAntes, giroAntes] = [total, giro];
+    const volteio = ((((alvo.giro - giro) % 360) + 540) % 360) - 180;
+    const inicio = performance.now();
+    cancelAnimationFrame(quadro);
+    const passo = (agora: number) => {
+      const u = parado.matches ? 1 : Math.min(1, Math.max(0, (agora - inicio) / 700));
+      const m = 1 - (1 - u) ** 3;
+      total = totalAntes + (quantas - totalAntes) * m;
+      giro = giroAntes + volteio * m;
+      if (u === 1) {
+        giro = alvo.giro;
+        [...g.children].slice(quantas).forEach((p) => p.remove());
+      }
+      traca();
+      if (u < 1) quadro = requestAnimationFrame(passo);
+    };
+    passo(inicio);
+  };
+
+  /** A mesma arte da tela, em PNG. */
+  const imagem = async (): Promise<File> => {
+    const nome = escrito();
+    const f = formato();
+    const { cores, giro: inclinacao } = espiral(nome)!;
+    const tela = document.createElement('canvas');
+    tela.width = LADO;
+    tela.height = f.altura;
+    const c = tela.getContext('2d')!;
+    const marca = new Image();
+    marca.src = selo.href.baseVal;
+    await Promise.all([marca.decode(), document.fonts.load(letra(300, 84), nome), document.fonts.load(letra(400, 28))]);
+
+    c.fillStyle = getComputedStyle(papel).fill;
+    c.fillRect(0, 0, LADO, f.altura);
+    const volta = passoDaVolta(f.raio, cores.length);
+    c.save();
+    c.translate(LADO / 2, f.y);
+    c.rotate((inclinacao * Math.PI) / 180);
+    c.lineWidth = larguraDaFita(volta);
+    cores.forEach((cor, i) => {
+      c.strokeStyle = cor;
+      c.stroke(new Path2D(meiaVolta(i, volta)));
+    });
+    c.restore();
+    const tamanho = tamanhoDoNome(nome, mede);
+    c.font = letra(300, tamanho);
+    c.letterSpacing = `${-0.03 * tamanho}px`;
+    c.fillStyle = getComputedStyle(linhaNome).fill;
+    c.fillText(nome, MARGEM, f.nome);
+    c.font = letra(400, 28);
+    c.letterSpacing = '0px';
+    c.fillStyle = getComputedStyle(linhaEndereco).fill;
+    c.fillText(linhaEndereco.textContent!, MARGEM, f.endereco);
+    c.drawImage(marca, selo.x.baseVal.value, f.endereco - LOGO + 14, LOGO, LOGO);
+
+    const png = await new Promise<Blob>((ok, falha) => tela.toBlob((b) => (b ? ok(b) : falha(new Error('sem imagem'))), 'image/png'));
+    const arquivo = nome.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return new File([png], `arte-${arquivo || 'delta'}.png`, { type: 'image/png' });
+  };
+  const comImagem = async (faz: (arquivo: File) => unknown) => {
+    aviso.textContent = '';
+    try { await faz(await imagem()); } catch (e) {
+      // Fechar a janela de compartilhamento não é erro.
+      if ((e as Error).name !== 'AbortError') aviso.textContent = oficina.dataset.erro!;
+    }
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    comImagem((arquivo) => {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(arquivo);
+      link.download = arquivo.name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+      aviso.textContent = oficina.dataset.baixada!;
+    });
+  });
+  if (navigator.canShare?.({ files: [new File([''], 'arte.png', { type: 'image/png' })] })) {
+    compartilhar.hidden = false;
+    compartilhar.addEventListener('click', () => comImagem((arquivo) => navigator.share({ files: [arquivo] })));
+  }
+
+  // O fundo da imagem acompanha o do site até que a pessoa escolha um.
+  let escolheu = false;
+  const sistema = matchMedia('(prefers-color-scheme: dark)');
+  const fundo = (valor?: string) => {
+    if (escolheu) return;
+    const tema = valor ?? document.documentElement.dataset.theme ?? (sistema.matches ? 'dark' : 'light');
+    busca<HTMLInputElement>(`[name=fundo][value=${tema}]`).checked = true;
+    svg.style.colorScheme = tema;
+  };
+  sistema.addEventListener('change', () => fundo());
+  new MutationObserver(() => fundo()).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  form.addEventListener('change', (e) => {
+    const { name, value } = e.target as HTMLInputElement;
+    if (name === 'fundo') { fundo(value); escolheu = true; svg.style.colorScheme = value; }
+    if (name === 'formato') atualiza();
+  });
+  campo.addEventListener('input', () => { aviso.textContent = ''; atualiza(); });
+
+  fundo();
+  atualiza();
+  document.fonts.load(letra(300, 84)).then(atualiza);
+</script>

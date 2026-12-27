@@ -22,7 +22,7 @@ const origem = `http://localhost:${servidor.address().port}${base}`;
 // Uma página de cada tipo, em cada idioma; a de projetos também com um item aberto.
 const projeto = fichas('projetos')[0].id;
 const candidatas = ['/', '/laboratorio/', '/projetos/', '/publicacoes/', '/recursos/', `/projetos/#${projeto}`, '/pessoas/', '/pessoas/ronaldo-correa-gomes-junior/',
-  '/en/', '/en/laboratory/', '/en/people/', '/en/projects/', '/en/publications/', '/en/resources/', `/en/projects/#${projeto}`, '/404.html'];
+  '/crie-sua-arte/', '/en/make-your-art/', '/en/', '/en/laboratory/', '/en/people/', '/en/projects/', '/en/publications/', '/en/resources/', `/en/projects/#${projeto}`, '/404.html'];
 const paginas = candidatas.filter((p) => { const c = p.split('#')[0]; return existsSync(path.join(dist, c, c.endsWith('/') ? 'index.html' : '')); });
 
 const navegador = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});

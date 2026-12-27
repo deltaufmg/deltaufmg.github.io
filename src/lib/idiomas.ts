@@ -44,7 +44,9 @@ export function traduz(valor: Traduzivel, idioma: string): { texto: string; lang
 
 export const secoes = ['laboratorio', 'pessoas', 'projetos', 'publicacoes', 'recursos'] as const;
 export type Secao = (typeof secoes)[number];
-export type Pagina = 'inicio' | Secao;
+/** Páginas fora do menu principal; aparecem no início e no rodapé. */
+export const avulsas = ['arte'] as const;
+export type Pagina = 'inicio' | Secao | (typeof avulsas)[number];
 
 /** Endereço de um projeto: a página projetos, com o item já aberto. */
 export const enderecoProjeto = (idioma: string, id: string) => `${endereco(idioma, 'projetos')}#${id}`;
