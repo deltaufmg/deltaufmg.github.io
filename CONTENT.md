@@ -11,6 +11,7 @@ nome: Nome Completo
 categoria: graduacao        # docente, pos-graduacao, graduacao, colaboracao ou egresso
 lattes: http://lattes.cnpq.br/0000000000000000
 orcid: 0000-0000-0000-0000  # permite buscar publicações novas
+pagina: https://exemplo.com/  # opcional: página pessoal
 bio:
   pt: Texto breve.
   en: Short text.
