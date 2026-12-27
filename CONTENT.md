@@ -21,12 +21,11 @@ Só `nome` e `categoria` são obrigatórios. Quem sai do grupo passa a `categori
 ```yaml
 foto:
   arquivo: ./nome-completo.webp  # na mesma pasta; rosto recortado, fundo transparente
-  cor: azul                      # opcional: azul, rosa, amarelo, verde, violeta ou laranja
   centro: 0.5                    # opcional: centro da cabeça na largura da foto, se ela não estiver no meio
   alt: { pt: Descrição da imagem, en: Image description }
 ```
 
-Com foto, a pessoa aparece em um triângulo de cor lisa, com a espiral ao lado. Sem foto, a página mostra só a arte. `cor` escolhe uma das cores da espiral; o fundo recebe outra cor da pessoa. O enquadramento está em DESIGN.md. A foto aparece na página própria da pessoa, não na lista da página Pessoas.
+Com foto, a pessoa aparece em um triângulo com as três cores da logo, com a espiral ao lado. Sem foto, a página mostra só a arte. O enquadramento está em DESIGN.md. A foto aparece na página própria da pessoa, não na lista da página Pessoas.
 
 Todas as pessoas aparecem na página Pessoas, por categoria, com a contagem do que está ligado a cada uma. A pessoa ganha página própria quando houver minibiografia, projeto, publicação ou recurso ligado a ela. A ligação com publicações é feita pelo nome; outras formas do nome entram em `variantes`.
 

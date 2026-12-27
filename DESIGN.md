@@ -51,7 +51,7 @@ Largura máxima de 77,5rem. Duas colunas na proporção 4:8 a partir de 860–90
 O código está em `src/arte/arte.js`. Um só fio percorre o site: **a resposta, em três cantos**. O elemento é um canto de triângulo feito de cinco faixas. Três cantos iguais formam um triângulo de lados arqueados e vértices curvos, na família das curvas da logo. Nenhum canto representa uma área do laboratório.
 
 - Linguagem: cada canto continua o que o anterior começou.
-- Tecnologia: a linha entre os cantos é o meio; o que passa por ela segue em outra posição e com outra cor.
+- Tecnologia: a linha entre os cantos é o meio; o que passa por ela segue em outra posição.
 - Design: deslocar e rearranjar os mesmos cantos produz triângulos, espirais, ondas e percursos.
 
 Quando os três cantos se afastam por um número inteiro de faixas, as curvas se reencontram em espiral. O triângulo gira em passos de um terço de volta e sempre termina com um vértice para cima. Círculos não voltam às artes.
@@ -59,23 +59,23 @@ Quando os três cantos se afastam por um número inteiro de faixas, as curvas se
 | Página | Arranjo |
 | --- | --- |
 | Início | Um triângulo que se abre em espiral e, em seguida, assume o arranjo de cada página |
-| Laboratório | Dois diálogos lado a lado, com uma cor em comum |
+| Laboratório | Dois triângulos em diálogo, um para cada lado |
 | Pessoas | Triângulos diferentes, cada um com o seu encaixe |
 | Projetos | Cantos que retomam uns aos outros em um percurso contínuo |
 | Publicações | Falas e respostas em linhas |
 | Recursos | Os mesmos três cantos em várias combinações |
 
-- A página de uma pessoa tem um triângulo próprio: cores, sentido da espiral e encaixe saem do nome, iguais em português e inglês.
+- A página de uma pessoa tem um triângulo próprio: sentido da espiral e encaixe saem do nome, iguais em português e inglês.
 - Seção nova: enquanto não tiver arranjo próprio, recebe um triângulo tirado do título, e nada quebra. Para criar um arranjo, acrescente uma função em `arranjos`.
 - O desenho inicial é gerado na compilação e aparece sem JavaScript.
 - O fundo é transparente: a arte fica direto sobre a página, clara ou escura. Cor nova precisa aparecer bem nos dois.
-- As mesmas seis cores em todo o site, na constante `CORES`.
+- Todo triângulo leva as três cores da logo, uma em cada canto, na ordem dela: azul em cima, violeta à direita e laranja à esquerda. Elas foram medidas no arquivo da logo e ficam na constante `CORES`. Nenhuma outra cor entra na arte. Quando o triângulo gira, as cores giram com ele.
 - Nenhuma forma aparece cortada. Cada uma surge e some aos poucos, já inteira, antes de tocar a borda. Vale também para a arte parada, no celular e no computador.
 - A arte é decorativa: a informação fica no texto.
 
 ## Retratos
 
-Quem tem foto aparece na abertura da própria página, em um triângulo de cor lisa, com a espiral ao lado, de vértice para baixo. É a mesma conversa da arte do laboratório: uma forma responde à outra. As três cores são as do triângulo da pessoa. Foram recusados o quadrado, as metades de círculo e a espiral atrás do rosto.
+Quem tem foto aparece na abertura da própria página, em um triângulo liso, com a espiral ao lado, de vértice para baixo. É a mesma conversa da arte do laboratório: uma forma responde à outra. Os dois levam as três cores da logo; no triângulo liso, cada canto tem uma. Foram recusados o quadrado, as metades de círculo e a espiral atrás do rosto.
 
 - Nenhuma faixa passa por trás do rosto ou do cabelo. Os ombros seguem a base do triângulo.
 - A espiral balança de leve e obedece ao botão de pausa; a pessoa não se move. Ao chegar de outra página, a espiral se forma e a pessoa aparece em seguida.

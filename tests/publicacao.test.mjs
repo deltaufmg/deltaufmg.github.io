@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parse } from 'yaml';
-import { deCrossref, deDatacite, deZenodo, ficha, limpaDoi, nomeFicha, palavrasDaPagina } from '../scripts/publicacao.mjs';
+import { comGrafia, deCrossref, deDatacite, deZenodo, ficha, limpaDoi, nomeFicha, palavrasDaPagina } from '../scripts/publicacao.mjs';
 
 test('aceita DOI em diferentes formatos', () => {
   for (const d of ['10.1590/ABC.1', 'https://doi.org/10.1590/abc.1', 'doi: 10.1590/abc.1', 'http://dx.doi.org/10.1590/abc.1']) assert.equal(limpaDoi(d), '10.1590/abc.1');
@@ -38,4 +38,9 @@ test('lê as palavras-chave da página da revista e junta os idiomas', () => {
   // Listas de tamanhos diferentes não formam pares: nada é adivinhado.
   assert.deepEqual(palavrasDaPagina(meta('citation_keywords', 'en', 'a; b') + meta('citation_keywords', 'pt', 'c')), [{ en: 'a' }, { en: 'b' }]);
   assert.equal(palavrasDaPagina('<html></html>'), undefined);
+});
+
+test('nomes importados sem acento recebem a grafia da ficha', () => {
+  const p = comGrafia({ autores: ['Ana Souza Junior', 'Bia Lima'] }, ['Ana Souza Júnior']);
+  assert.deepEqual(p.autores, ['Ana Souza Júnior', 'Bia Lima']);
 });

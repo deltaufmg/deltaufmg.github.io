@@ -1,11 +1,10 @@
-nome: Ronaldo Corrêa Gomes Junior
+nome: Ronaldo Corrêa Gomes Júnior
 categoria: docente
 lider: true
 lattes: http://lattes.cnpq.br/6357439967840461
 variantes:
   - Ronaldo Corrêa Gomes
-  - Ronaldo Corrêa Gomes Júnior
-  - Ronaldo Gomes Junior
+  - Ronaldo Gomes Júnior
   - Ronaldo Gomes Jr
 orcid: 0000-0003-4165-8629
 # Resumida do Currículo Lattes, consultado em 26/12/2026.
@@ -14,7 +13,6 @@ bio:
   en: "Associate Professor at the Faculty of Letters, UFMG, teaching at undergraduate level and in the Graduate Programme in Linguistic Studies, in the Language and Technology research line. Holds a PhD in Linguistic Studies from UFMG, with a research period at the University of Hong Kong, and a specialisation in Digital Design. Research focuses on critical AI literacies and on how language teachers and learners take part in the design of learning experiences."
 foto:
   arquivo: ./ronaldo-correa-gomes-junior.webp
-  cor: violeta
   alt:
-    pt: "Retrato de Ronaldo Gomes Junior, de óculos, barba, brincos de argola e gola alta preta."
-    en: "Portrait of Ronaldo Gomes Junior, with glasses, a beard, hoop earrings and a black turtleneck."
+    pt: "Retrato de Ronaldo Gomes Júnior, de óculos, barba, brincos de argola e gola alta preta."
+    en: "Portrait of Ronaldo Gomes Júnior, with glasses, a beard, hoop earrings and a black turtleneck."

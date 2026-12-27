@@ -3,7 +3,6 @@
 import { ALTURA, LARGURA, arte } from '../arte/arte.js';
 import Retrato from './Retrato.astro';
 import type { CollectionEntry } from 'astro:content';
-import { cor } from '../lib/cores';
 import { textos, traduz } from '../lib/idiomas';
 interface Props {
   idioma: string;
@@ -16,12 +15,11 @@ interface Props {
   secao?: string;
   /** Página de uma pessoa: tem um triângulo próprio, tirado do nome. */
   ficha?: boolean;
-  /** Foto da pessoa: fica em um triângulo liso, ao lado da espiral. */
+  /** Foto da pessoa: fica em um triângulo, ao lado da espiral. */
   foto?: CollectionEntry<'pessoas'>['data']['foto'];
 }
 const { idioma, titulo, lang, texto, semente, secao = '', ficha = false, foto } = Astro.props;
-const retrato = foto && (foto.cor ? cor(foto.cor) : '');
-const { html, fundo } = arte(semente, secao, ficha, retrato);
+const { html } = arte(semente, secao, ficha, Boolean(foto));
 const alt = foto && traduz(foto.alt, idioma);
 const t = textos(idioma).interface;
 ---
@@ -31,10 +29,10 @@ const t = textos(idioma).interface;
     <h1 lang={lang}>{titulo}</h1>
     {texto && <p>{texto}</p>}
   </div>
-  <div class="arte" data-semente={semente} data-secao={secao} data-ficha={ficha ? '' : undefined} data-retrato={retrato}>
+  <div class="arte" data-semente={semente} data-secao={secao} data-ficha={ficha ? '' : undefined} data-retrato={foto ? '' : undefined}>
     <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="xMidYMid meet" role={alt && 'img'} aria-label={alt?.texto} lang={alt?.lang} aria-hidden={alt ? undefined : 'true'}>
       <g set:html={html} />
-      {foto && <Retrato arquivo={foto.arquivo} fundo={fundo} centro={foto.centro} />}
+      {foto && <Retrato arquivo={foto.arquivo} centro={foto.centro} />}
     </svg>
     {/* Antes de a página aparecer, a arte volta ao ponto em que estava na página anterior; o código abaixo a leva ao novo arranjo. */}
     <script is:inline>
@@ -110,7 +108,7 @@ const t = textos(idioma).interface;
       botao.querySelector('span')!.textContent = (parada ? botao.dataset.mover : botao.dataset.pausar) ?? '';
     };
 
-    const desenho = arte(area.dataset.semente!, area.dataset.secao, 'ficha' in area.dataset, area.dataset.retrato);
+    const desenho = arte(area.dataset.semente!, area.dataset.secao, 'ficha' in area.dataset, 'retrato' in area.dataset);
     let onde: () => unknown[];
     /** Põe a arte em movimento a partir do que a página anterior deixou, se houver. */
     const comeca = () => {

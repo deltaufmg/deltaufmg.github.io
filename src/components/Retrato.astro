@@ -1,23 +1,22 @@
 ---
-/** Pessoa em um triângulo de cor lisa, ao lado da espiral, dentro do desenho da abertura. A cabeça fica livre; os ombros seguem a base do triângulo. */
+/** Pessoa em um triângulo com as três cores da logo, ao lado da espiral, dentro do desenho da abertura. A cabeça fica livre; os ombros seguem a base do triângulo. */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { ALTURA, LARGURA, MOLDURA } from '../arte/arte.js';
 interface Props {
   arquivo: ImageMetadata;
-  /** Cor do triângulo. */
-  fundo?: string;
   /** Onde está o centro da cabeça na largura da foto, de 0 a 1. */
   centro: number;
 }
-const { arquivo, fundo, centro } = Astro.props;
+const { arquivo, centro } = Astro.props;
 const imagem = await getImage({ src: arquivo, width: Math.min(800, arquivo.width) });
 const LADO = 436;
-const { d, x, pe } = MOLDURA;
+const { contorno, cantos, x, pe } = MOLDURA;
 ---
-<clipPath id="ombros"><path d={d} /><path d={`M0 0H${LARGURA}V${ALTURA * 0.7}H0z`} /></clipPath>
+<clipPath id="ombros"><path d={contorno} /><path d={`M0 0H${LARGURA}V${ALTURA * 0.7}H0z`} /></clipPath>
 <g class="pessoa">
-  <path d={d} fill={fundo} />
+  {/* O contorno fino, da mesma cor, cobre a emenda entre os cantos. */}
+  {cantos.map(({ d, cor }) => <path d={d} fill={cor} stroke={cor} stroke-width="0.7" />)}
   {/* A imagem desce um pouco além do contorno, para cobri-lo por inteiro. */}
   <g clip-path="url(#ombros)"><image href={imagem.src} x={x - LADO * centro} y={pe + 3 - LADO} width={LADO} height={LADO} /></g>
 </g>
