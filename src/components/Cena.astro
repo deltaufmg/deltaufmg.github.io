@@ -1,7 +1,10 @@
 ---
 /** Abertura de todas as páginas: texto à esquerda, arte gerada à direita. As formas aparecem sempre inteiras. */
 import { ALTURA, LARGURA, arte } from '../arte/arte.js';
-import { textos } from '../lib/idiomas';
+import Retrato from './Retrato.astro';
+import type { CollectionEntry } from 'astro:content';
+import { cor } from '../lib/cores';
+import { textos, traduz } from '../lib/idiomas';
 interface Props {
   idioma: string;
   titulo: string;
@@ -13,9 +16,13 @@ interface Props {
   secao?: string;
   /** Página de uma pessoa: tem um par próprio, tirado do nome. */
   ficha?: boolean;
+  /** Foto da pessoa: a espiral passa para trás do retrato. */
+  foto?: CollectionEntry<'pessoas'>['data']['foto'];
 }
-const { idioma, titulo, lang, texto, semente, secao = '', ficha = false } = Astro.props;
-const { html } = arte(semente, secao, ficha);
+const { idioma, titulo, lang, texto, semente, secao = '', ficha = false, foto } = Astro.props;
+const retrato = foto && (foto.cor ? cor(foto.cor) : '');
+const { html, ombros } = arte(semente, secao, ficha, retrato);
+const alt = foto && traduz(foto.alt, idioma);
 const t = textos(idioma).interface;
 ---
 <div class:list={['caixa cena', { capa: secao === 'inicio', ficha: ficha || !secao }]}>
@@ -24,9 +31,10 @@ const t = textos(idioma).interface;
     <h1 lang={lang}>{titulo}</h1>
     {texto && <p>{texto}</p>}
   </div>
-  <div class="arte" data-semente={semente} data-secao={secao} data-ficha={ficha ? '' : undefined}>
-    <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <div class="arte" data-semente={semente} data-secao={secao} data-ficha={ficha ? '' : undefined} data-retrato={retrato}>
+    <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="xMidYMid meet" role={alt && 'img'} aria-label={alt?.texto} lang={alt?.lang} aria-hidden={alt ? undefined : 'true'}>
       <g set:html={html} />
+      {foto && <Retrato arquivo={foto.arquivo} ombros={ombros()} />}
     </svg>
     {/* Antes de a página aparecer, a arte volta ao ponto em que estava na página anterior; o código abaixo a leva ao novo arranjo. */}
     <script is:inline>
@@ -54,6 +62,9 @@ const t = textos(idioma).interface;
   .arte > svg { width: 100%; height: auto; }
   .arte :global(.fita) { transition: stroke 0.9s; }
   :global([data-passagem]) .arte :global(.fita) { transition-duration: 0.4s; }
+  /* Na passagem entre páginas, a pessoa aparece depois que a espiral se forma. */
+  .arte :global(.pessoa) { transition: opacity 0.5s; }
+  :global([data-passagem]) .arte :global(.pessoa) { opacity: 0; transition: none; }
   button { position: absolute; left: -0.875rem; top: 100%; width: 44px; height: 44px; display: grid; place-items: center; color: var(--apoio); }
   button:hover { color: var(--tinta); }
   button:focus-visible { outline-offset: -4px; }
@@ -90,6 +101,7 @@ const t = textos(idioma).interface;
         tempo += Math.min(60, agora - ultimo);
         ultimo = agora;
         quadro?.(tempo);
+        acompanha();
       }
       pedido = requestAnimationFrame(passo);
     };
@@ -99,8 +111,16 @@ const t = textos(idioma).interface;
       botao.querySelector('span')!.textContent = (parada ? botao.dataset.mover : botao.dataset.pausar) ?? '';
     };
 
-    const desenho = arte(area.dataset.semente!, area.dataset.secao, 'ficha' in area.dataset);
+    const desenho = arte(area.dataset.semente!, area.dataset.secao, 'ficha' in area.dataset, area.dataset.retrato);
+    const curva = area.querySelector('#ombros circle');
     let onde: () => unknown[];
+    /** Os ombros seguem a curva da espiral. */
+    const acompanha = () => {
+      if (!curva) return;
+      const [x, y] = desenho.ombros(tempo);
+      curva.setAttribute('cx', x.toFixed(1));
+      curva.setAttribute('cy', y.toFixed(1));
+    };
     /** Põe a arte em movimento a partir do que a página anterior deixou, se houver. */
     const comeca = () => {
       let antes: { semente: string; tempo: number; poses: unknown[] } | undefined;
@@ -114,6 +134,7 @@ const t = textos(idioma).interface;
       if (mesma || !antes) g.innerHTML = desenho.html;
       onde = desenho.anima(g, (f: (t: number) => void) => { quadro = f; }, mesma ? undefined : antes?.poses);
       if (mesma) quadro?.(tempo);
+      acompanha();
       setTimeout(() => delete raiz.dataset.passagem, 1000);
     };
     comeca();

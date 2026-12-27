@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ALTURA, LARGURA, arte } from '../src/arte/arte.js';
 
-const secoes = ['inicio', 'laboratorio', 'pessoas', 'projetos', 'publicacoes', 'recursos', ''];
+const secoes = ['inicio', 'laboratorio', 'pessoas', 'projetos', 'publicacoes', 'recursos', '', 'retrato'];
 
 /** Um elemento de página de mentira, com o mínimo que a arte usa. */
 function tela() {
@@ -20,7 +20,7 @@ function tela() {
 }
 function mostra(secao, de) {
   const g = tela();
-  const a = arte('Título', secao);
+  const a = secao === 'retrato' ? arte('Título', 'pessoas', true, '') : arte('Título', secao);
   g.innerHTML = a.html;
   let quadro;
   const poses = a.anima(g, (f) => { quadro = f; }, de);

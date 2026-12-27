@@ -5,7 +5,7 @@ Direção aprovada: base clara e tipografia leve, com muito espaço em branco, e
 ## Princípios
 
 1. Sutileza: o laboratório reúne perspectivas diferentes de design. Nenhuma forma ou cor representa um eixo ou área.
-2. Um momento de cor por página: a arte da abertura. O restante é neutro. Na página de uma pessoa, o fundo do retrato repete as cores da arte.
+2. Um momento de cor por página: a arte da abertura. O restante é neutro.
 3. Conteúdo novo nunca exige arte nova.
 4. Listas e linhas finas no lugar de cards, sombras e botões arredondados.
 
@@ -73,9 +73,11 @@ O código está em `src/arte/arte.js`. Um só fio percorre o site: **a resposta*
 
 ## Retratos
 
-Na página de cada pessoa, o rosto recortado diante de duas metades de círculo, cheias e deslocadas como na arte (`Retrato`). O formato quadrado foi recusado. As cores são as do par que está na abertura da página; a inclinação sai do nome.
+Quem tem foto aparece na abertura da própria página, à frente da espiral do site, que toma o lugar do par próprio. O formato quadrado e o fundo de duas metades cheias foram recusados. As cores são as do par da pessoa; a inclinação sai do nome.
 
-- O rosto fica sempre inteiro, na frente das metades. Os ombros seguem a curva da metade de baixo.
+- O rosto fica sempre inteiro, na frente da espiral. Os ombros seguem a curva da metade de baixo.
+- A espiral balança de leve, sem girar por trás do rosto, e obedece ao botão de pausa. Ao chegar de outra página, a espiral se forma e a pessoa aparece em seguida.
+- Quem ainda não tem foto continua com o par próprio.
 - Arquivo quadrado, WebP com fundo transparente, até 800 px. O lado mede 1,4 vez a altura do rosto (do topo da cabeça ao queixo), com 13% de folga acima.
 - O recorte não altera rosto, pele, cabelo nem roupa.
 
