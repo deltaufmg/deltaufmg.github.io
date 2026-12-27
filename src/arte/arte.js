@@ -8,10 +8,11 @@
  *
  * Os cantos não representam áreas do laboratório.
  * Cada página principal tem um arranjo; o início passa por todos.
- * arte() devolve { html, anima }:
+ * arte() devolve { html, anima, fundo }:
  * - html: o desenho inicial, gerado na compilação; aparece mesmo sem JavaScript.
  * - anima(g, laco, de): põe em movimento o desenho que já está na página e devolve uma função que informa onde está cada canto.
  *   Com `de`, os cantos da página anterior se reorganizam no arranjo desta: é a transição entre as páginas.
+ * - fundo: na página com foto, a cor do triângulo liso atrás da pessoa.
  * O fundo é transparente e nenhuma forma toca a borda da área.
  * O mesmo título produz sempre o mesmo desenho: página nova não pede arte feita à mão.
  */
@@ -190,28 +191,30 @@ function tresCores(titulo) {
   const outras = [0, 1, 2, 3, 4, 5].filter((c) => c !== c1 && c !== c2);
   return [c1, c2, outras[Math.floor(sorteio('terceira ' + titulo)() * 4)]];
 }
-/** Página de pessoa com foto: a espiral fica atrás do retrato, com o vértice para cima, e balança de leve. `baixo` escolhe a cor de um dos cantos de baixo. */
-const RETRATO = { x: LARGURA / 2, y: 350, R: 318 };
-function atras(titulo, baixo) {
+/** Cores da página de pessoa com foto: a primeira é a do triângulo liso atrás dela. `escolhida` entra em segundo lugar. */
+function coresDoRetrato(titulo, escolhida) {
   const cores = tresCores(titulo);
-  const c1 = CORES.includes(baixo) ? CORES.indexOf(baixo) : cores[0];
+  const c1 = CORES.includes(escolhida) ? CORES.indexOf(escolhida) : cores[0];
   const [c2, c3] = cores.filter((c) => c !== c1);
-  return (i, z) => (i < 3 ? trio(RETRATO.x, RETRATO.y, RETRATO.R, 3.5 * Math.sin(z / 2600), 1, [c2, c1, c3], i) : some(i));
+  return [c2, c1, c3];
 }
-/** Recorte dos ombros e pé da foto: o retrato assenta no intervalo entre as duas faixas de fora. */
-export const OMBROS = {
-  d: `M${[0, 120, 240].map((g) => {
-    const e = (RETRATO.R / 100) * ((FAIXAS - 1) / FAIXAS);
-    const ponto = ([x, y]) => {
-      const a = g / GRAUS;
-      return `${n1(RETRATO.x + (x * Math.cos(a) - y * Math.sin(a)) * e)} ${n1(RETRATO.y + (x * Math.sin(a) + y * Math.cos(a)) * e)}`;
-    };
-    const { raio, encontro: [ex, ey], meio: [mx, my] } = LADO;
-    return `${g ? '' : ponto([-mx, my])}A${n1(raio * e)} ${n1(raio * e)} 0 0 1 ${ponto([-ex, ey])}A${n1(CURVA * ESCALA * e)} ${n1(CURVA * ESCALA * e)} 0 0 1 ${ponto([ex, ey])}A${n1(raio * e)} ${n1(raio * e)} 0 0 1 ${ponto([mx, my])}`;
-  }).join('')}Z`,
-  x: RETRATO.x,
-  pe: RETRATO.y + (BASE / 100) * RETRATO.R * ((FAIXAS - 1) / FAIXAS),
-};
+/** A espiral fica ao lado do retrato, com o vértice para baixo, e balança de leve. */
+function aoLado(titulo, escolhida) {
+  const cores = coresDoRetrato(titulo, escolhida);
+  return (i, z) => (i < 3 ? trio(712, 262, 206, 180 + 5 * Math.sin(z / 2600), 1, cores, i) : some(i));
+}
+/** Triângulo liso que recebe a pessoa: contorno, eixo e ponto mais baixo. */
+export const MOLDURA = (() => {
+  const [cx, cy, e] = [258, 372, 2.5];
+  const { raio, encontro: [ex, ey], meio: [mx, my] } = LADO;
+  const lados = [0, 120, 240].map((g) => {
+    const a = g / GRAUS;
+    const ponto = (x, y) => `${n1(cx + (x * Math.cos(a) - y * Math.sin(a)) * e)} ${n1(cy + (x * Math.sin(a) + y * Math.cos(a)) * e)}`;
+    const arco = (r, x, y) => `A${n1(r * e)} ${n1(r * e)} 0 0 1 ${ponto(x, y)}`;
+    return `${g ? '' : ponto(-mx, my)}${arco(raio, -ex, ey)}${arco(CURVA * ESCALA, ex, ey)}${arco(raio, mx, my)}`;
+  });
+  return { d: `M${lados.join('')}Z`, x: cx, pe: cy + BASE * e };
+})();
 
 /** Páginas sem arranjo próprio e fichas de pessoas: um triângulo, com cores, sentido da espiral e encaixe tirados do título. */
 function proprio(titulo) {
@@ -241,10 +244,10 @@ const corDaFaixa = (cor, k) => CORES[Array.isArray(cor) ? cor[k] : cor];
  * @param {string} titulo
  * @param {string} [secao]
  * @param {boolean} [ficha]
- * @param {string} [retrato] A ficha tem foto; pode trazer a cor de um dos cantos de baixo.
+ * @param {string} [retrato] A ficha tem foto; pode trazer uma cor para a espiral.
  */
 export function arte(titulo, secao = '', ficha = false, retrato) {
-  const onde = retrato !== undefined ? atras(titulo, retrato) : ficha || !arranjos[secao] ? proprio(titulo) : secao === 'inicio' ? inicio : arranjos[secao];
+  const onde = retrato !== undefined ? aoLado(titulo, retrato) : ficha || !arranjos[secao] ? proprio(titulo) : secao === 'inicio' ? inicio : arranjos[secao];
   // Só entram no desenho os cantos que a página usa em algum momento.
   const total = onde === inicio ? CANTOS : Array.from({ length: CANTOS }, (_, i) => i).filter((i) => !onde(i, 0)[5]).length;
   const desenha = (quantas, pose) => Array.from({ length: quantas }, (_, i) => {
@@ -284,5 +287,6 @@ export function arte(titulo, secao = '', ficha = false, retrato) {
     });
     return () => atuais.map(([x, y, R, a, cor]) => [x, y, R, a, cor, R < 1]);
   };
-  return { html: desenha(total, onde), anima };
+  const fundo = retrato === undefined ? undefined : CORES[coresDoRetrato(titulo, retrato)[0]];
+  return { html: desenha(total, onde), anima, fundo };
 }
