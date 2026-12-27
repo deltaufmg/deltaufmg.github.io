@@ -25,7 +25,7 @@ foto:
   alt: { pt: Descrição da imagem, en: Image description }
 ```
 
-O site desenha as duas metades atrás do retrato, com as cores da arte da página da pessoa. `cor` escolhe qual delas fica embaixo, para variar entre pessoas com as mesmas cores. O enquadramento está em DESIGN.md. A foto aparece na página própria da pessoa, não na lista da página Pessoas.
+Com foto, a espiral da abertura da página fica atrás do retrato, com as cores da pessoa. Sem foto, a página mostra só a arte. `cor` escolhe qual delas fica embaixo, para variar entre pessoas com as mesmas cores. O enquadramento está em DESIGN.md. A foto aparece na página própria da pessoa, não na lista da página Pessoas.
 
 Todas as pessoas aparecem na página Pessoas, por categoria, com a contagem do que está ligado a cada uma. A pessoa ganha página própria quando houver minibiografia, projeto, publicação ou recurso ligado a ela. A ligação com publicações é feita pelo nome; outras formas do nome entram em `variantes`.
 

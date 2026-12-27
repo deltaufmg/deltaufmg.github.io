@@ -7,8 +7,9 @@
  * - Design: deslocar e rearranjar as mesmas metades produz círculos, espirais, ondas e percursos.
  *
  * Cada página principal tem um arranjo; o início passa por todos.
- * arte() devolve { html, anima }:
+ * arte() devolve { html, ombros, anima }:
  * - html: o desenho inicial, gerado na compilação; aparece mesmo sem JavaScript.
+ * - ombros(z): na página com retrato, centro e raio da curva que recorta os ombros no instante z.
  * - anima(g, laco, de): põe em movimento o desenho que já está na página e devolve uma função que informa onde está cada metade.
  *   Com `de`, as metades da página anterior se reorganizam no arranjo desta: é a transição entre as páginas.
  * O fundo é transparente e nenhuma forma toca a borda da área.
@@ -148,13 +149,18 @@ const duasCores = (r) => {
   const c1 = Math.floor(r() * 6);
   return [c1, (c1 + 1 + Math.floor(r() * 5)) % 6];
 };
-/** As duas cores do par de uma pessoa, para o retrato repetir as da arte. */
-export const coresDoPar = (titulo) => duasCores(sorteio('p' + titulo)).map((c) => CORES[c]);
-/** Inclinação do retrato: sai do nome e fica perto da horizontal, para os ombros caberem na metade de baixo. */
-export const giroDoRetrato = (titulo) => {
+/**
+ * Página de pessoa com foto: a espiral fica atrás do retrato, com as cores do par da pessoa. `baixo` escolhe a cor da metade de baixo.
+ * A inclinação sai do nome e fica perto da horizontal, para os ombros caberem na metade de baixo; a espiral balança de leve em torno dela.
+ */
+function atras(titulo, baixo) {
+  const cores = duasCores(sorteio('p' + titulo));
+  const c1 = CORES.includes(baixo) ? CORES.indexOf(baixo) : cores[0];
+  const c2 = cores.find((c) => c !== c1);
   const r = sorteio('retrato ' + titulo);
-  return (r() < 0.5 ? -1 : 1) * (17 + r() * 12);
-};
+  const giro = (r() < 0.5 ? -1 : 1) * (17 + r() * 8);
+  return (i, z) => (i < 2 ? dupla(LARGURA / 2, ALTURA / 2, 250, giro + 6 * Math.sin(z / 2600), 1, c2, c1, i) : some(i));
+}
 
 /** Páginas sem arranjo próprio e fichas de pessoas: um par, com cores, inclinação e encaixe tirados do título. */
 function par(titulo) {
@@ -180,9 +186,15 @@ function inicio(i, z) {
 const transforma = ([x, y, R, a]) => `translate(${n1(x)} ${n1(y)}) rotate(${n1(a)}) scale(${(R / 100).toFixed(3)})`;
 const corDaFaixa = (cor, k) => CORES[Array.isArray(cor) ? cor[k] : cor];
 
-/** Arte de uma página. A seção define o arranjo; numa ficha, o par sai do título. */
-export function arte(titulo, secao = '', ficha = false) {
-  const onde = ficha || !arranjos[secao] ? par(titulo) : secao === 'inicio' ? inicio : arranjos[secao];
+/**
+ * Arte de uma página. A seção define o arranjo; numa ficha, o par sai do título.
+ * @param {string} titulo
+ * @param {string} [secao]
+ * @param {boolean} [ficha]
+ * @param {string} [retrato] A ficha tem foto; pode trazer a cor da metade de baixo.
+ */
+export function arte(titulo, secao = '', ficha = false, retrato) {
+  const onde = retrato !== undefined ? atras(titulo, retrato) : ficha || !arranjos[secao] ? par(titulo) : secao === 'inicio' ? inicio : arranjos[secao];
   // Só entram no desenho as metades que a página usa em algum momento.
   const total = onde === inicio ? METADES : Array.from({ length: METADES }, (_, i) => i).filter((i) => !onde(i, 0)[5]).length;
   const desenha = (quantas, pose) => Array.from({ length: quantas }, (_, i) => {
@@ -222,5 +234,10 @@ export function arte(titulo, secao = '', ficha = false) {
     });
     return () => atuais.map(([x, y, R, a, cor]) => [x, y, R, a, cor, R < 1]);
   };
-  return { html: desenha(total, onde), anima };
+  /** A borda de fora da última faixa da metade de baixo. */
+  const ombros = (z = 0) => {
+    const [x, y, R] = onde(1, z);
+    return [x, y, R * 0.962];
+  };
+  return { html: desenha(total, onde), ombros, anima };
 }
