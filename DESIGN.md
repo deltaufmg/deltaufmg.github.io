@@ -48,23 +48,25 @@ Largura máxima de 77,5rem. Duas colunas na proporção 4:8 a partir de 860–90
 
 ## Arte
 
-O código está em `src/arte/arte.js`. Um só fio percorre o site: **a resposta**. O elemento é uma metade de círculo feita de cinco faixas. A curva de uma metade termina onde começa a curva da outra.
+O código está em `src/arte/arte.js`. Um só fio percorre o site: **a resposta, em três cantos**. O elemento é um canto de triângulo feito de cinco faixas. Três cantos iguais formam um triângulo de lados arqueados e vértices curvos, na família das curvas da logo. Nenhum canto representa uma área do laboratório.
 
-- Linguagem: cada metade se dirige à outra e continua o que ela começou.
-- Tecnologia: a linha entre as metades é o meio; o que passa por ela segue em outra posição e com outra cor.
-- Design: deslocar e rearranjar as mesmas metades produz outras formas.
+- Linguagem: cada canto continua o que o anterior começou.
+- Tecnologia: a linha entre os cantos é o meio; o que passa por ela segue em outra posição e com outra cor.
+- Design: deslocar e rearranjar os mesmos cantos produz triângulos, espirais, ondas e percursos.
+
+Quando os três cantos se afastam por um número inteiro de faixas, as curvas se reencontram em espiral. O triângulo gira em passos de um terço de volta e sempre termina com um vértice para cima. Círculos não voltam às artes.
 
 | Página | Arranjo |
 | --- | --- |
-| Início | Um par que passa de círculo a espiral e, em seguida, assume o arranjo de cada página |
+| Início | Um triângulo que se abre em espiral e, em seguida, assume o arranjo de cada página |
 | Laboratório | Dois diálogos lado a lado, com uma cor em comum |
-| Pessoas | Pares diferentes, cada um com o seu encaixe |
-| Projetos | Metades que retomam umas às outras em um percurso contínuo |
+| Pessoas | Triângulos diferentes, cada um com o seu encaixe |
+| Projetos | Cantos que retomam uns aos outros em um percurso contínuo |
 | Publicações | Falas e respostas em linhas |
-| Recursos | As mesmas duas metades em várias combinações |
+| Recursos | Os mesmos três cantos em várias combinações |
 
-- A página de uma pessoa tem um par próprio: cores, inclinação e encaixe saem do nome, iguais em português e inglês.
-- Seção nova: enquanto não tiver arranjo próprio, recebe um par tirado do título, e nada quebra. Para criar um arranjo, acrescente uma função em `arranjos`.
+- A página de uma pessoa tem um triângulo próprio: cores, sentido da espiral e encaixe saem do nome, iguais em português e inglês.
+- Seção nova: enquanto não tiver arranjo próprio, recebe um triângulo tirado do título, e nada quebra. Para criar um arranjo, acrescente uma função em `arranjos`.
 - O desenho inicial é gerado na compilação e aparece sem JavaScript.
 - O fundo é transparente: a arte fica direto sobre a página, clara ou escura. Cor nova precisa aparecer bem nos dois.
 - As mesmas seis cores em todo o site, na constante `CORES`.
@@ -73,11 +75,11 @@ O código está em `src/arte/arte.js`. Um só fio percorre o site: **a resposta*
 
 ## Retratos
 
-Quem tem foto aparece na abertura da própria página, à frente da espiral do site, que toma o lugar do par próprio. O formato quadrado e o fundo de duas metades cheias foram recusados. As cores são as do par da pessoa; a inclinação sai do nome.
+Quem tem foto aparece na abertura da própria página, à frente da espiral do site, que toma o lugar do triângulo próprio. O formato quadrado e o fundo de duas metades cheias foram recusados. As cores são as do triângulo da pessoa, com o vértice para cima.
 
-- O rosto fica sempre inteiro, na frente da espiral. Os ombros seguem a curva da metade de baixo.
+- O rosto fica sempre inteiro, na frente da espiral. Os ombros assentam na base do triângulo, no intervalo entre as duas faixas de fora.
 - A espiral balança de leve, sem girar por trás do rosto, e obedece ao botão de pausa. Ao chegar de outra página, a espiral se forma e a pessoa aparece em seguida.
-- Quem ainda não tem foto continua com o par próprio.
+- Quem ainda não tem foto continua com o triângulo próprio.
 - Arquivo quadrado, WebP com fundo transparente, até 800 px. O lado mede 1,4 vez a altura do rosto (do topo da cabeça ao queixo), com 13% de folga acima.
 - O recorte não altera rosto, pele, cabelo nem roupa.
 
@@ -89,7 +91,7 @@ Logo, nome e subtítulo à esquerda; a arte do início à direita, sobre fundo b
 
 `--rapido` (0,2 s) para estados e `--lento` (0,7 s) para o traçado das conexões. A arte se move devagar, para quando sai da tela e tem um botão de pausa, exigido pela WCAG 2.2.2. A preferência por menos movimento desliga tudo.
 
-**Passagem entre páginas.** É o único momento de movimento marcante, e também parte da resposta: as metades da arte de uma página se reorganizam no arranjo da seguinte. As que faltam saem de dentro das que já estão na tela; as que sobram se recolhem nelas. O topo fica no lugar, o traço do menu desliza até a nova seção e o texto troca em menos de meio segundo, sem esperar a arte. Ao trocar de idioma, a arte segue de onde estava. Arranjo novo entra na passagem sozinho. Quem pausou a arte vê só a troca do texto. O resto do site não ganha animação de entrada.
+**Passagem entre páginas.** É o único momento de movimento marcante, e também parte da resposta: os cantos da arte de uma página se reorganizam no arranjo da seguinte. Os que faltam saem de dentro dos que já estão na tela; os que sobram se recolhem neles. O topo fica no lugar, o traço do menu desliza até a nova seção e o texto troca em menos de meio segundo, sem esperar a arte. Ao trocar de idioma, a arte segue de onde estava. Arranjo novo entra na passagem sozinho. Quem pausou a arte vê só a troca do texto. O resto do site não ganha animação de entrada.
 
 ## Acessibilidade
 

@@ -14,14 +14,14 @@ interface Props {
   semente: string;
   /** Seção da página: define o arranjo da arte, em src/arte/arte.js. */
   secao?: string;
-  /** Página de uma pessoa: tem um par próprio, tirado do nome. */
+  /** Página de uma pessoa: tem um triângulo próprio, tirado do nome. */
   ficha?: boolean;
   /** Foto da pessoa: a espiral passa para trás do retrato. */
   foto?: CollectionEntry<'pessoas'>['data']['foto'];
 }
 const { idioma, titulo, lang, texto, semente, secao = '', ficha = false, foto } = Astro.props;
 const retrato = foto && (foto.cor ? cor(foto.cor) : '');
-const { html, ombros } = arte(semente, secao, ficha, retrato);
+const { html } = arte(semente, secao, ficha, retrato);
 const alt = foto && traduz(foto.alt, idioma);
 const t = textos(idioma).interface;
 ---
@@ -34,7 +34,7 @@ const t = textos(idioma).interface;
   <div class="arte" data-semente={semente} data-secao={secao} data-ficha={ficha ? '' : undefined} data-retrato={retrato}>
     <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="xMidYMid meet" role={alt && 'img'} aria-label={alt?.texto} lang={alt?.lang} aria-hidden={alt ? undefined : 'true'}>
       <g set:html={html} />
-      {foto && <Retrato arquivo={foto.arquivo} ombros={ombros()} />}
+      {foto && <Retrato arquivo={foto.arquivo} />}
     </svg>
     {/* Antes de a página aparecer, a arte volta ao ponto em que estava na página anterior; o código abaixo a leva ao novo arranjo. */}
     <script is:inline>
@@ -60,7 +60,7 @@ const t = textos(idioma).interface;
   p { margin-top: 1.1rem; max-width: 34em; font-size: 1.125rem; }
   .arte { position: relative; align-self: start; view-transition-name: arte; }
   .arte > svg { width: 100%; height: auto; }
-  .arte :global(.fita) { transition: stroke 0.9s; }
+  .arte :global(.fita) { transition: color 0.9s; }
   :global([data-passagem]) .arte :global(.fita) { transition-duration: 0.4s; }
   /* Na passagem entre páginas, a pessoa aparece depois que a espiral se forma. */
   .arte :global(.pessoa) { transition: opacity 0.5s; }
@@ -101,7 +101,6 @@ const t = textos(idioma).interface;
         tempo += Math.min(60, agora - ultimo);
         ultimo = agora;
         quadro?.(tempo);
-        acompanha();
       }
       pedido = requestAnimationFrame(passo);
     };
@@ -112,15 +111,7 @@ const t = textos(idioma).interface;
     };
 
     const desenho = arte(area.dataset.semente!, area.dataset.secao, 'ficha' in area.dataset, area.dataset.retrato);
-    const curva = area.querySelector('#ombros circle');
     let onde: () => unknown[];
-    /** Os ombros seguem a curva da espiral. */
-    const acompanha = () => {
-      if (!curva) return;
-      const [x, y] = desenho.ombros(tempo);
-      curva.setAttribute('cx', x.toFixed(1));
-      curva.setAttribute('cy', y.toFixed(1));
-    };
     /** Põe a arte em movimento a partir do que a página anterior deixou, se houver. */
     const comeca = () => {
       let antes: { semente: string; tempo: number; poses: unknown[] } | undefined;
@@ -134,7 +125,6 @@ const t = textos(idioma).interface;
       if (mesma || !antes) g.innerHTML = desenho.html;
       onde = desenho.anima(g, (f: (t: number) => void) => { quadro = f; }, mesma ? undefined : antes?.poses);
       if (mesma) quadro?.(tempo);
-      acompanha();
       setTimeout(() => delete raiz.dataset.passagem, 1000);
     };
     comeca();
